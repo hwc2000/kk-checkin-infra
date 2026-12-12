@@ -122,6 +122,8 @@ async def lifespan(_: FastAPI):
         connection_class=SecretAwareConnection,
         min_size=1,
         max_size=int(os.getenv("DB_POOL_MAX", "4")),
+        # v3: 연결을 빌려줄 때마다 살아 있는지 확인. DB 재시작·장애 전환·강제 종료로 끊긴 연결을 쓰다가 500이 나는 것을 막는다 (S4에서 발견)
+        check=ConnectionPool.check_connection,
         open=True,
     )
     with pool.connection() as conn:

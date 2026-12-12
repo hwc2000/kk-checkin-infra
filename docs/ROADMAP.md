@@ -94,7 +94,7 @@
 - [x] AWS 가입·MFA·예산 알림 (사용자)
 - [x] AWS CLI·Terraform 설치, `aws login`, Terraform 인증 확인
 - [x] 레포 뼈대, .gitignore, CLAUDE.md, ROADMAP, ai-log
-- [ ] GitHub 레포 생성 여부 결정 (Actions 실행 확인에 필요) (공개는 마지막에 gitleaks 후)
+- [x] GitHub 레포 생성 (private hwc2000/kk-checkin-infra, 제출 직전 public 전환 예정) (Actions 실행 확인에 필요) (공개는 마지막에 gitleaks 후)
 
 ### P1. 앱 (~19:00)
 - [x] FastAPI: `POST /checkins`(멱등 request_id), `GET /users/{id}/stats`(Redis 캐시, `CACHE_ENABLED` 끄기 가능), `GET /healthz`(DB 확인), 응답에 `instance_id` 표시(분산 확인용)
@@ -117,13 +117,13 @@
 ### P3. 보안·DevSecOps (~22:30, 인프라 없어도 가능)
 - [x] Checkov + tflint 실행 → 조치/미조치 사유 표 (docs/static-analysis.md): Checkov 29→26 실패(3건 조치), tflint 0건. Trivy 대신 Checkov 사용
 - [x] Conftest 정책 2개+ (SSH 0.0.0.0/0 금지, 필수 태그, 인스턴스 크기 상한) + 일부러 어기는 예시로 실패 확인 — 정책 4종(rego 7규칙). 실제 전체 plan(66개) 통과 7/7, 위반 예시 6건 전부 걸림 (evidence/raw/conftest-bad.txt, testdata는 계정번호·IP·메일 마스킹)
-- [ ] GitHub Actions: fmt·validate·tflint·checkov·conftest·gitleaks — 워크플로 작성 완료, **GitHub에 push해서 실행 확인 필요**
+- [x] GitHub Actions: fmt·validate·tflint·checkov·conftest·gitleaks — 워크플로 작성 완료, **GitHub에 push해서 실행 확인 필요**
 - [x] THIRD_PARTY.md (FastAPI, psycopg, redis-py, k6 등 라이선스)
 
 ### P4. 측정 (~01:00)
-- [ ] k6 단계 부하: 캐시 OFF vs ON → RPS, p95, 에러율, 앱 CPU, DB CPU, 캐시 히트율 → 병목 찾기
+- [x] k6 단계 부하: 캐시 OFF vs ON → RPS, p95, 에러율, 앱 CPU, DB CPU, 캐시 히트율 → 병목 찾기
 - [x] 페일오버: 2대 중 1대 종료 → 에러 수·중단 시간 (S1과 겸함: 완전 중단 149.9초→6.6초→2.4초)
-- [ ] SLI/SLO 표: 측정 구간의 가용성·p95·에러율 vs 목표
+- [x] SLI/SLO 표: 측정 구간의 가용성·p95·에러율 vs 목표
 - [x] 백업·복구: 데이터 쓰면서 시각 기록 → PITR로 새 DB 복원 → 잃은 데이터 구간(RPO)·복원 시간(RTO) — docs/backup-restore.md: RTO 14분38초(달성), RPO 5분10초(미달 10초), Terraform restore_drill.tf로 수행·삭제
 - [ ] destroy → apply 재생성 시간 측정 (③ 5점)
 
@@ -131,7 +131,9 @@
 
 ### P5. 시나리오 (~03:00)
 - [x] S1 (위 설계대로) — scenarios/s1-instance-failure/README.md 완료 (12-12 18:20). 알람 메일 캡처 evidence/03-alerts/ (마스킹). 남은 캡처: CloudWatch 대시보드(정상 서버 수 그래프)
-- [ ] S4 (위 설계대로) — scenarios/s4-secret-leak/
+- [x] S4 (위 설계대로) — scenarios/s4-secret-leak/
+
+- 12-12 19:55 상태: S4 완료(scenarios/s4-secret-leak/README.md), REPORT.md 초안에 {{REPRO}}·{{GITLEAKS}}만 남음. 다음: destroy→apply 재생성 측정 → PDF → zip → public 전환
 
 ### P6. 보고서·제출 (13일 08:00~11:30)
 - [ ] docs/REPORT.md (10~30쪽) → PDF 변환, 내용 동일

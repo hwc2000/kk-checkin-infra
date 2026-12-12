@@ -1,0 +1,59 @@
+19:12:55 === BEFORE: 나가는 통신 전부 허용, 외부 통신 알람 없음, 커밋 훅 없음 ===
+commit ok: 60e3a4a temp debug config
+19:12:55 INCIDENT 1: 더미 AWS 키가 훅 없이 커밋됨
+[90m7:12PM[0m [33mWRN[0m [1mleaks found: 1[0m
+19:12:55 CI(gitleaks 이력 검사)가 push 이후에 발견 — 이미 이력에 들어간 뒤
+19:12:55 INCIDENT 2: 앱 서버에서 외부 80번 포트로 가짜 데이터 전송
+19:12:58 beacon from i-063ee20d09c3d4d35 -> ALB:80/exfil
+RESULT HTTPError HTTP Error 404: Not Found
+elapsed 0.02s
+
+19:13:56 FOUND in flow logs (1 rows):
+  2026-12-12 10:13:03.000 (UTC) app-subnet -> <외부 IP> port 80 ACCEPT  (비콘 19:12:58 → 로그 기록 19:13:03, 조회 가능 19:13:56. 알람 없음 = 사람이 찾아봐야만 앎)
+19:14:35 DECLARE: SEV2 — 앱 서버 침해 의심. 서버가 읽을 수 있던 DB 비밀번호를 유출로 간주
+19:14:47 RESPOND 1: DB 비밀번호 즉시 교체 (rotate-secret)
+19:14:53 rotation finished (AWSPENDING 없음), last rotated: 2026-12-12T17:33:27.972000+09:00
+19:14:53 새 DB 연결을 강제로 만들기 위한 짧은 부하 (200 RPS, 약 3분)
+    http_req_failed................: 0.00%  0 out of 39874
+    http_reqs......................: 39874  137.465411/s
+총 요청 805, 실패 0 (0.00%)
+처리한 서버별 요청 수: {'i-06e2ca8b520d06abe': 399, 'i-063ee20d09c3d4d35': 406}
+성공 요청 지연 p50 410ms, p95 443ms
+19:20:12 rotation 실제 완료 시각 19:15:56 (CloudTrail RotateSecret 19:14:49) — 그동안 실패 0건. 단, 기존 연결이 유지돼 비밀번호 재읽기 경로는 아직 안 탐
+19:20:30 VERIFY: DB에서 앱 연결을 모두 끊음 → 앱이 옛 비밀번호로 재접속을 시도하게 만듦
+Success [(16,)] 
+총 요청 221, 실패 0 (0.00%)
+처리한 서버별 요청 수: {'i-063ee20d09c3d4d35': 117, 'i-06e2ca8b520d06abe': 104}
+성공 요청 지연 p50 558ms, p95 788ms
+  app log: 19:20:38 re-reading secret (stream 3955671a)
+  app log: 19:20:38 re-reading secret (stream 3955671a)
+  app log: 19:20:38 re-reading secret (stream d95cdab2)
+  app log: 19:20:39 re-reading secret (stream d95cdab2)
+  app log: 19:20:40 re-reading secret (stream 3955671a)
+19:23:30 RESPOND 2 (Terraform): 나가는 통신 HTTPS·DB·Redis만, 외부 통신 알람 추가, v3 이미지 → 롤링 교체로 침해 의심 서버 전부 교체
+Apply complete! Resources: 5 added, 2 changed, 1 destroyed.
+19:29:54 instance refresh: Successful
+총 요청 819, 실패 0 (0.00%)
+처리한 서버별 요청 수: {'i-06e2ca8b520d06abe': 301, 'i-063ee20d09c3d4d35': 20, 'i-0453fb5af9a5800cb': 387, 'i-05786e388b1eb0384': 111}
+성공 요청 지연 p50 627ms, p95 791ms
+19:31:42 === AFTER: 같은 사고를 다시 재현 ===
+19:31:42 VERIFY 1: 같은 비정상 외부 통신(80번)
+19:31:45 beacon from i-0453fb5af9a5800cb -> ALB:80/exfil
+RESULT URLError <urlopen error timed out>
+elapsed 10.02s
+
+19:32:01 VERIFY 2: DB 연결 강제 종료 재시험 (v3: 빌려주기 전 연결 확인)
+Success [(8,)] 
+19:33:52 직후 캐시 미스 위주 요청 120건 상태코드:     120 200 
+19:33:52 VERIFY 3: 개발자 PC에 커밋 훅 설치 후 같은 더미 키 커밋
+[90m7:33PM[0m [33mWRN[0m [1mleaks found: 1[0m
+commits in repo: 0
+19:45:17 FIX: 알람 평가 창 1분→최근 5분 중 1개 (늦게 도착한 Flow Logs 지표 대응)
+19:46:27 VERIFY 1-2: 비콘 재시도 (알람 시간 측정)
+19:46:31 beacon from i-0453fb5af9a5800cb -> ALB:80/exfil
+RESULT URLError <urlopen error timed out>
+elapsed 10.02s
+
+19:48:23 unexpected-egress: ALARM (96s after beacon)
+19:48:51 CLEANUP: S4 재현용 ALB 허용 규칙(NAT EIP) 제거
+19:50:56 NOTE: 설치한 훅이 과제 레포 커밋에서도 1건 차단 — S4 문서에 적은 더미 키 문자열. 문서에서는 줄여 쓰는 것으로 수정

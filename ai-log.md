@@ -33,4 +33,14 @@
    - 틀린 점: ElastiCache의 CacheHits·CPU 지표는 복제 그룹이 아니라 **노드(`CacheClusterId` = kk-checkin-cache-001)** 단위로 나옴 → 그래프와 측정값이 "no data"
    - 알아낸 방법: 부하 테스트 뒤 측정 스크립트가 ALB·EC2·RDS는 값을 냈는데 Redis만 "no data" → 차원을 바꿔 다시 조회하니 값이 나옴 (히트 최대 3,822/분)
    - 고친 것: Terraform에서 `tolist(aws_elasticache_replication_group.main.member_clusters)[0]`를 차원으로 사용 (하드코딩 대신 자원 속성 참조)
-4. **(진행 중 추가 예정)**
+4. **끊긴 DB 연결을 그대로 빌려줘서 500 에러** (12-12 19:20, S4 중)
+   - AI가 만든 것: DB 연결 풀(psycopg_pool)을 기본 설정으로 생성. 비밀번호 교체 대응 코드만 넣고 "교체 중에도 서비스가 멈추지 않는다"고 설명함
+   - 틀린 점: 비밀번호 재읽기는 동작했지만(앱 로그 `re-reading secret` 5건), DB 쪽에서 연결이 끊기면 풀이 **죽은 연결을 확인 없이 요청에 빌려줘서** 그 분에 서버 5xx 9건 발생. DB 재시작·장애 전환 때도 똑같이 일어날 문제
+   - 알아낸 방법: 프로브는 0건 실패(캐시 HIT 경로라 DB를 안 탐)였지만, ALB 지표 `HTTPCode_Target_5XX_Count`를 분 단위로 다시 보니 19:20에 9건 → 프로브만 믿으면 놓칠 뻔함
+   - 고친 것: `check=ConnectionPool.check_connection` (빌려주기 전에 확인) → v3 배포 후 같은 시험 재실행
+5. **외부 통신 알람이 울리지 않음 — 늦게 도착하는 로그를 고려하지 않음** (12-12 19:34, S4 중)
+   - AI가 만든 것: Flow Logs 지표 필터 + 알람(최근 1분, 1회). 필터 패턴은 `test-metric-filter`로 시험해 맞는 줄만 걸리는 것까지 확인함
+   - 틀린 점: 패턴은 맞았고 지표도 19:31에 2로 찍혔지만, **알람은 10분 넘게 OK**. Flow Logs가 1~2분 늦게 도착해 지표가 과거 시각에 기록되는데, 알람은 최근 1분만 평가해서 늦게 온 값을 영영 보지 않음
+   - 알아낸 방법: 알람 상태(OK) ↔ Logs Insights(REJECT 2줄 있음) ↔ 지표 데이터(19:31=2.0)를 차례로 비교해 "필터는 맞고 평가 창이 문제"로 좁힘
+   - 고친 것: `evaluation_periods = 5`, `datapoints_to_alarm = 1` (최근 5분 중 1개) → 재시험 결과는 scenarios/s4-secret-leak
+6. **(진행 중 추가 예정)**

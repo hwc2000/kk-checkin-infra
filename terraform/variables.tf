@@ -51,9 +51,9 @@ variable "cpu_target_percent" {
 }
 
 variable "image_tag" {
-  description = "배포할 앱 이미지 태그 (ECR). v2 = DB 비밀번호 교체 대응 + 연결 상한"
+  description = "배포할 앱 이미지 태그 (ECR). v2 = DB 비밀번호 교체 대응 + 연결 상한, v3 = 연결 확인 후 대여"
   type        = string
-  default     = "v2"
+  default     = "v3"
 }
 
 variable "cache_enabled" {
@@ -91,9 +91,9 @@ variable "redis_node_type" {
 }
 
 variable "app_egress_restricted" {
-  description = "앱 서버의 나가는 통신 제한. false=전부 허용(초기 기본값), true=HTTPS·DB·Redis만 (S4 대응으로 변경)"
+  description = "앱 서버의 나가는 통신 제한. false=전부 허용(S4 이전), true=HTTPS·DB·Redis만 (S4 대응으로 변경)"
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "enable_flow_logs" {

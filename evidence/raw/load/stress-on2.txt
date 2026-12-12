@@ -1,0 +1,44 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{kind:stats}
+    ✓ 'p(95)<300' p(95)=241.64ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 158999  548.279264/s
+    checks_succeeded...: 100.00% 158999 out of 158999
+    checks_failed......: 0.00%   0 out of 158999
+
+    ✓ stats 200
+    ✓ checkin 201
+
+    CUSTOM
+    by_instance....................: 111548 384.653082/s
+    cache_hit......................: 64.78% 72265 out of 111548
+
+    HTTP
+    http_req_duration..............: avg=184.46ms p(50)=200.42ms p(90)=219.38ms p(95)=243.36ms p(99)=360.13ms max=703.59ms
+      { expected_response:true }...: avg=184.46ms p(50)=200.42ms p(90)=219.38ms p(95)=243.36ms p(99)=360.13ms max=703.59ms
+      { kind:stats }...............: avg=183.76ms p(50)=200.42ms p(90)=218.54ms p(95)=241.64ms p(99)=356.84ms max=669.8ms 
+    http_req_failed................: 0.00%  0 out of 158999
+    http_reqs......................: 158999 548.279264/s
+
+    EXECUTION
+    dropped_iterations.............: 275    0.948288/s
+    iteration_duration.............: avg=185.06ms p(50)=200.8ms  p(90)=219.66ms p(95)=245.92ms p(99)=372.14ms max=1.6s    
+    iterations.....................: 158999 548.279264/s
+    vus............................: 0      min=0               max=309
+    vus_max........................: 325    min=100             max=325
+
+    NETWORK
+    data_received..................: 81 MB  279 kB/s
+    data_sent......................: 28 MB  97 kB/s
+
+
+
