@@ -1,0 +1,1876 @@
+data.aws_caller_identity.current: Reading...
+data.aws_availability_zones.available: Reading...
+data.aws_elb_service_account.main: Reading...
+data.aws_ssm_parameter.al2023: Reading...
+data.aws_elb_service_account.main: Read complete after 0s [id=783225319266]
+aws_ecr_repository.app: Refreshing state... [id=kk-checkin]
+data.aws_caller_identity.current: Read complete after 1s [id=************]
+data.aws_ssm_parameter.al2023: Read complete after 1s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]
+data.aws_availability_zones.available: Read complete after 1s [id=ap-southeast-2]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # aws_autoscaling_group.app will be created
+  + resource "aws_autoscaling_group" "app" {
+      + arn                              = (known after apply)
+      + availability_zones               = (known after apply)
+      + default_cooldown                 = (known after apply)
+      + default_instance_warmup          = 120
+      + desired_capacity                 = 2
+      + enabled_metrics                  = [
+          + "GroupDesiredCapacity",
+          + "GroupInServiceInstances",
+        ]
+      + force_delete                     = false
+      + force_delete_warm_pool           = false
+      + health_check_grace_period        = 120
+      + health_check_type                = "ELB"
+      + id                               = (known after apply)
+      + ignore_failed_scaling_activities = false
+      + load_balancers                   = (known after apply)
+      + max_size                         = 4
+      + metrics_granularity              = "1Minute"
+      + min_size                         = 2
+      + name                             = "kk-checkin-app"
+      + name_prefix                      = (known after apply)
+      + predicted_capacity               = (known after apply)
+      + protect_from_scale_in            = false
+      + region                           = "ap-southeast-2"
+      + service_linked_role_arn          = (known after apply)
+      + target_group_arns                = (known after apply)
+      + vpc_zone_identifier              = (known after apply)
+      + wait_for_capacity_timeout        = "10m"
+      + warm_pool_size                   = (known after apply)
+
+      + availability_zone_distribution (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + instance_lifecycle_policy (known after apply)
+
+      + instance_refresh {
+          + strategy = "Rolling"
+
+          + preferences {
+              + max_healthy_percentage       = 100
+              + min_healthy_percentage       = 50
+              + scale_in_protected_instances = "Ignore"
+              + skip_matching                = false
+              + standby_instances            = "Ignore"
+            }
+        }
+
+      + launch_template {
+          + id      = (known after apply)
+          + name    = (known after apply)
+          + version = (known after apply)
+        }
+
+      + mixed_instances_policy (known after apply)
+
+      + tag {
+          + key                 = "Name"
+          + propagate_at_launch = true
+          + value               = "kk-checkin-app"
+        }
+
+      + traffic_source (known after apply)
+    }
+
+  # aws_autoscaling_policy.cpu will be created
+  + resource "aws_autoscaling_policy" "cpu" {
+      + arn                     = (known after apply)
+      + autoscaling_group_name  = "kk-checkin-app"
+      + enabled                 = true
+      + id                      = (known after apply)
+      + metric_aggregation_type = (known after apply)
+      + name                    = "kk-checkin-cpu-target"
+      + policy_type             = "TargetTrackingScaling"
+      + region                  = "ap-southeast-2"
+
+      + target_tracking_configuration {
+          + disable_scale_in = false
+          + target_value     = 60
+
+          + predefined_metric_specification {
+              + predefined_metric_type = "ASGAverageCPUUtilization"
+            }
+        }
+    }
+
+  # aws_cloudwatch_dashboard.main will be created
+  + resource "aws_cloudwatch_dashboard" "main" {
+      + dashboard_arn  = (known after apply)
+      + dashboard_body = (known after apply)
+      + dashboard_name = "kk-checkin"
+      + id             = (known after apply)
+      + region         = "ap-southeast-2"
+    }
+
+  # aws_cloudwatch_log_group.app will be created
+  + resource "aws_cloudwatch_log_group" "app" {
+      + arn                         = (known after apply)
+      + deletion_protection_enabled = (known after apply)
+      + id                          = (known after apply)
+      + log_group_class             = (known after apply)
+      + name                        = "/kk-checkin/app"
+      + name_prefix                 = (known after apply)
+      + region                      = "ap-southeast-2"
+      + retention_in_days           = 14
+      + skip_destroy                = false
+      + tags_all                    = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+    }
+
+  # aws_cloudwatch_log_group.flow[0] will be created
+  + resource "aws_cloudwatch_log_group" "flow" {
+      + arn                         = (known after apply)
+      + deletion_protection_enabled = (known after apply)
+      + id                          = (known after apply)
+      + log_group_class             = (known after apply)
+      + name                        = "/kk-checkin/vpc-flow"
+      + name_prefix                 = (known after apply)
+      + region                      = "ap-southeast-2"
+      + retention_in_days           = 14
+      + skip_destroy                = false
+      + tags_all                    = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+    }
+
+  # aws_cloudwatch_metric_alarm.db_cpu will be created
+  + resource "aws_cloudwatch_metric_alarm" "db_cpu" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_description                     = "DB CPU 80% 초과 (병목 후보)"
+      + alarm_name                            = "kk-checkin-db-cpu"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = {
+          + "DBInstanceIdentifier" = "kk-checkin-db"
+        }
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 3
+      + id                                    = (known after apply)
+      + metric_name                           = "CPUUtilization"
+      + namespace                             = "AWS/RDS"
+      + period                                = 60
+      + region                                = "ap-southeast-2"
+      + statistic                             = "Average"
+      + tags_all                              = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + threshold                             = 80
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_cloudwatch_metric_alarm.elb_5xx will be created
+  + resource "aws_cloudwatch_metric_alarm" "elb_5xx" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_description                     = "ALB 5xx(대상 없음·대상 오류)가 1분에 10건 이상"
+      + alarm_name                            = "kk-checkin-5xx"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanOrEqualToThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 1
+      + id                                    = (known after apply)
+      + metric_name                           = "HTTPCode_ELB_5XX_Count"
+      + namespace                             = "AWS/ApplicationELB"
+      + period                                = 60
+      + region                                = "ap-southeast-2"
+      + statistic                             = "Sum"
+      + tags_all                              = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + threshold                             = 10
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_cloudwatch_metric_alarm.latency_p95 will be created
+  + resource "aws_cloudwatch_metric_alarm" "latency_p95" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_description                     = "p95 응답시간이 SLO(300ms)를 3분 연속 넘음"
+      + alarm_name                            = "kk-checkin-p95-latency"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 3
+      + extended_statistic                    = "p95"
+      + id                                    = (known after apply)
+      + metric_name                           = "TargetResponseTime"
+      + namespace                             = "AWS/ApplicationELB"
+      + period                                = 60
+      + region                                = "ap-southeast-2"
+      + tags_all                              = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + threshold                             = 0.3
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_cloudwatch_metric_alarm.no_healthy_hosts will be created
+  + resource "aws_cloudwatch_metric_alarm" "no_healthy_hosts" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_description                     = "정상 서버 0대 = 서비스 중단"
+      + alarm_name                            = "kk-checkin-no-healthy-hosts"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "LessThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 1
+      + id                                    = (known after apply)
+      + metric_name                           = "HealthyHostCount"
+      + namespace                             = "AWS/ApplicationELB"
+      + ok_actions                            = (known after apply)
+      + period                                = 60
+      + region                                = "ap-southeast-2"
+      + statistic                             = "Minimum"
+      + tags_all                              = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + threshold                             = 1
+      + treat_missing_data                    = "breaching"
+    }
+
+  # aws_cloudwatch_metric_alarm.unhealthy_hosts will be created
+  + resource "aws_cloudwatch_metric_alarm" "unhealthy_hosts" {
+      + actions_enabled                       = true
+      + alarm_actions                         = (known after apply)
+      + alarm_description                     = "헬스체크 실패 서버가 1대 이상 (S1 감지)"
+      + alarm_name                            = "kk-checkin-unhealthy-hosts"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanOrEqualToThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 1
+      + id                                    = (known after apply)
+      + metric_name                           = "UnHealthyHostCount"
+      + namespace                             = "AWS/ApplicationELB"
+      + ok_actions                            = (known after apply)
+      + period                                = 60
+      + region                                = "ap-southeast-2"
+      + statistic                             = "Maximum"
+      + tags_all                              = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + threshold                             = 1
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # aws_db_instance.main will be created
+  + resource "aws_db_instance" "main" {
+      + address                               = (known after apply)
+      + allocated_storage                     = 20
+      + apply_immediately                     = true
+      + arn                                   = (known after apply)
+      + auto_minor_version_upgrade            = true
+      + availability_zone                     = (known after apply)
+      + backup_retention_period               = 1
+      + backup_target                         = (known after apply)
+      + backup_window                         = "17:00-17:30"
+      + ca_cert_identifier                    = (known after apply)
+      + character_set_name                    = (known after apply)
+      + copy_tags_to_snapshot                 = true
+      + database_insights_mode                = (known after apply)
+      + db_name                               = "checkin"
+      + db_subnet_group_name                  = "kk-checkin-db"
+      + dedicated_log_volume                  = false
+      + delete_automated_backups              = true
+      + deletion_protection                   = false
+      + domain_fqdn                           = (known after apply)
+      + enabled_cloudwatch_logs_exports       = [
+          + "postgresql",
+        ]
+      + endpoint                              = (known after apply)
+      + engine                                = "postgres"
+      + engine_lifecycle_support              = (known after apply)
+      + engine_version                        = "16"
+      + engine_version_actual                 = (known after apply)
+      + hosted_zone_id                        = (known after apply)
+      + id                                    = (known after apply)
+      + identifier                            = "kk-checkin-db"
+      + identifier_prefix                     = (known after apply)
+      + instance_class                        = "db.t4g.micro"
+      + iops                                  = (known after apply)
+      + kms_key_id                            = (known after apply)
+      + latest_restorable_time                = (known after apply)
+      + license_model                         = (known after apply)
+      + listener_endpoint                     = (known after apply)
+      + maintenance_window                    = (known after apply)
+      + manage_master_user_password           = true
+      + master_user_secret                    = (known after apply)
+      + master_user_secret_kms_key_id         = (known after apply)
+      + monitoring_interval                   = 0
+      + monitoring_role_arn                   = (known after apply)
+      + multi_az                              = false
+      + multi_tenant                          = (known after apply)
+      + nchar_character_set_name              = (known after apply)
+      + network_type                          = (known after apply)
+      + option_group_name                     = (known after apply)
+      + parameter_group_name                  = "kk-checkin-pg16"
+      + password_wo                           = (write-only attribute)
+      + performance_insights_enabled          = false
+      + performance_insights_kms_key_id       = (known after apply)
+      + performance_insights_retention_period = (known after apply)
+      + port                                  = (known after apply)
+      + publicly_accessible                   = false
+      + region                                = "ap-southeast-2"
+      + replica_mode                          = (known after apply)
+      + replicas                              = (known after apply)
+      + resource_id                           = (known after apply)
+      + skip_final_snapshot                   = true
+      + snapshot_identifier                   = (known after apply)
+      + status                                = (known after apply)
+      + storage_encrypted                     = true
+      + storage_throughput                    = (known after apply)
+      + storage_type                          = "gp3"
+      + tags_all                              = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + timezone                              = (known after apply)
+      + upgrade_rollout_order                 = (known after apply)
+      + username                              = "checkin_admin"
+      + vpc_security_group_ids                = (known after apply)
+    }
+
+  # aws_db_parameter_group.pg will be created
+  + resource "aws_db_parameter_group" "pg" {
+      + arn          = (known after apply)
+      + description  = "Managed by Terraform"
+      + family       = "postgres16"
+      + id           = (known after apply)
+      + name         = "kk-checkin-pg16"
+      + name_prefix  = (known after apply)
+      + region       = "ap-southeast-2"
+      + skip_destroy = false
+      + tags_all     = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+
+      + parameter {
+          + apply_method = "immediate"
+          + name         = "log_connections"
+          + value        = "1"
+        }
+      + parameter {
+          + apply_method = "immediate"
+          + name         = "rds.force_ssl"
+          + value        = "1"
+        }
+    }
+
+  # aws_db_subnet_group.main will be created
+  + resource "aws_db_subnet_group" "main" {
+      + arn                     = (known after apply)
+      + description             = "Managed by Terraform"
+      + id                      = (known after apply)
+      + name                    = "kk-checkin-db"
+      + name_prefix             = (known after apply)
+      + region                  = "ap-southeast-2"
+      + subnet_ids              = (known after apply)
+      + supported_network_types = (known after apply)
+      + tags_all                = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + vpc_id                  = (known after apply)
+    }
+
+  # aws_eip.nat will be created
+  + resource "aws_eip" "nat" {
+      + allocation_id        = (known after apply)
+      + arn                  = (known after apply)
+      + association_id       = (known after apply)
+      + carrier_ip           = (known after apply)
+      + customer_owned_ip    = (known after apply)
+      + domain               = "vpc"
+      + id                   = (known after apply)
+      + instance             = (known after apply)
+      + ipam_pool_id         = (known after apply)
+      + network_border_group = (known after apply)
+      + network_interface    = (known after apply)
+      + private_dns          = (known after apply)
+      + private_ip           = (known after apply)
+      + ptr_record           = (known after apply)
+      + public_dns           = (known after apply)
+      + public_ip            = (known after apply)
+      + public_ipv4_pool     = (known after apply)
+      + region               = "ap-southeast-2"
+      + tags                 = {
+          + "Name" = "kk-checkin-nat-eip"
+        }
+      + tags_all             = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "kk-checkin-nat-eip"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+    }
+
+  # aws_elasticache_replication_group.main will be created
+  + resource "aws_elasticache_replication_group" "main" {
+      + apply_immediately              = true
+      + arn                            = (known after apply)
+      + at_rest_encryption_enabled     = "true"
+      + auth_token_wo                  = (write-only attribute)
+      + auto_minor_version_upgrade     = (known after apply)
+      + automatic_failover_enabled     = false
+      + cluster_enabled                = (known after apply)
+      + cluster_mode                   = (known after apply)
+      + configuration_endpoint_address = (known after apply)
+      + data_tiering_enabled           = (known after apply)
+      + description                    = "stats cache for kk-checkin"
+      + durability                     = (known after apply)
+      + engine                         = "redis"
+      + engine_version                 = "7.1"
+      + engine_version_actual          = (known after apply)
+      + global_replication_group_id    = (known after apply)
+      + id                             = (known after apply)
+      + ip_discovery                   = (known after apply)
+      + maintenance_window             = (known after apply)
+      + member_clusters                = (known after apply)
+      + multi_az_enabled               = false
+      + network_type                   = (known after apply)
+      + node_type                      = "cache.t4g.micro"
+      + num_cache_clusters             = 1
+      + num_node_groups                = (known after apply)
+      + parameter_group_name           = (known after apply)
+      + port                           = 6379
+      + primary_endpoint_address       = (known after apply)
+      + reader_endpoint_address        = (known after apply)
+      + region                         = "ap-southeast-2"
+      + replicas_per_node_group        = (known after apply)
+      + replication_group_id           = "kk-checkin-cache"
+      + security_group_ids             = (known after apply)
+      + security_group_names           = (known after apply)
+      + snapshot_window                = (known after apply)
+      + subnet_group_name              = "kk-checkin-cache"
+      + tags_all                       = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + transit_encryption_enabled     = true
+      + transit_encryption_mode        = (known after apply)
+
+      + node_group_configuration (known after apply)
+    }
+
+  # aws_elasticache_subnet_group.main will be created
+  + resource "aws_elasticache_subnet_group" "main" {
+      + arn         = (known after apply)
+      + description = "Managed by Terraform"
+      + id          = (known after apply)
+      + name        = "kk-checkin-cache"
+      + region      = "ap-southeast-2"
+      + subnet_ids  = (known after apply)
+      + tags_all    = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + vpc_id      = (known after apply)
+    }
+
+  # aws_flow_log.vpc[0] will be created
+  + resource "aws_flow_log" "vpc" {
+      + arn                      = (known after apply)
+      + iam_role_arn             = (known after apply)
+      + id                       = (known after apply)
+      + log_destination          = (known after apply)
+      + log_destination_type     = "cloud-watch-logs"
+      + log_format               = (known after apply)
+      + max_aggregation_interval = 60
+      + region                   = "ap-southeast-2"
+      + tags_all                 = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + traffic_type             = "ALL"
+      + vpc_id                   = (known after apply)
+    }
+
+  # aws_iam_instance_profile.app will be created
+  + resource "aws_iam_instance_profile" "app" {
+      + arn         = (known after apply)
+      + create_date = (known after apply)
+      + id          = (known after apply)
+      + name        = "kk-checkin-app"
+      + name_prefix = (known after apply)
+      + path        = "/"
+      + role        = "kk-checkin-app"
+      + tags_all    = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + unique_id   = (known after apply)
+    }
+
+  # aws_iam_role.app will be created
+  + resource "aws_iam_role" "app" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "kk-checkin-app"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # aws_iam_role.flow[0] will be created
+  + resource "aws_iam_role" "flow" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "vpc-flow-logs.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "kk-checkin-flow-logs"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # aws_iam_role_policy.app will be created
+  + resource "aws_iam_role_policy" "app" {
+      + id          = (known after apply)
+      + name        = "app-least-privilege"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # aws_iam_role_policy.flow[0] will be created
+  + resource "aws_iam_role_policy" "flow" {
+      + id          = (known after apply)
+      + name        = "write-flow-logs"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = (known after apply)
+    }
+
+  # aws_iam_role_policy_attachment.ssm will be created
+  + resource "aws_iam_role_policy_attachment" "ssm" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+      + role       = "kk-checkin-app"
+    }
+
+  # aws_internet_gateway.main will be created
+  + resource "aws_internet_gateway" "main" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + owner_id = (known after apply)
+      + region   = "ap-southeast-2"
+      + tags     = {
+          + "Name" = "kk-checkin-igw"
+        }
+      + tags_all = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "kk-checkin-igw"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + vpc_id   = (known after apply)
+    }
+
+  # aws_launch_template.app will be created
+  + resource "aws_launch_template" "app" {
+      + arn                    = (known after apply)
+      + default_version        = (known after apply)
+      + id                     = (known after apply)
+      + image_id               = (sensitive value)
+      + instance_type          = "t3.small"
+      + latest_version         = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = "kk-checkin-app-"
+      + region                 = "ap-southeast-2"
+      + tags_all               = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + user_data              = (known after apply)
+      + vpc_security_group_ids = (known after apply)
+
+      + block_device_mappings {
+          + device_name = "/dev/xvda"
+
+          + ebs {
+              + encrypted                  = "true"
+              + iops                       = (known after apply)
+              + throughput                 = (known after apply)
+              + volume_initialization_rate = (known after apply)
+              + volume_size                = 30
+              + volume_type                = "gp3"
+            }
+        }
+
+      + iam_instance_profile {
+          + arn = (known after apply)
+        }
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = (known after apply)
+          + http_put_response_hop_limit = 2
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + monitoring {
+          + enabled = true
+        }
+
+      + tag_specifications {
+          + resource_type = "instance"
+          + tags          = {
+              + "Name" = "kk-checkin-app"
+            }
+        }
+      + tag_specifications {
+          + resource_type = "volume"
+          + tags          = {
+              + "Name" = "kk-checkin-app"
+            }
+        }
+    }
+
+  # aws_lb.app will be created
+  + resource "aws_lb" "app" {
+      + arn                                                          = (known after apply)
+      + arn_suffix                                                   = (known after apply)
+      + client_keep_alive                                            = 3600
+      + desync_mitigation_mode                                       = "defensive"
+      + dns_name                                                     = (known after apply)
+      + drop_invalid_header_fields                                   = true
+      + enable_deletion_protection                                   = false
+      + enable_http2                                                 = true
+      + enable_prefix_for_ipv6_source_nat                            = (known after apply)
+      + enable_tls_version_and_cipher_suite_headers                  = false
+      + enable_waf_fail_open                                         = false
+      + enable_xff_client_port                                       = false
+      + enable_zonal_shift                                           = false
+      + enforce_security_group_inbound_rules_on_private_link_traffic = (known after apply)
+      + id                                                           = (known after apply)
+      + idle_timeout                                                 = 30
+      + internal                                                     = (known after apply)
+      + ip_address_type                                              = (known after apply)
+      + load_balancer_type                                           = "application"
+      + name                                                         = "kk-checkin-alb"
+      + name_prefix                                                  = (known after apply)
+      + preserve_host_header                                         = false
+      + region                                                       = "ap-southeast-2"
+      + secondary_ips_auto_assigned_per_subnet                       = (known after apply)
+      + security_groups                                              = (known after apply)
+      + subnets                                                      = (known after apply)
+      + tags_all                                                     = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + vpc_id                                                       = (known after apply)
+      + xff_header_processing_mode                                   = "append"
+      + zone_id                                                      = (known after apply)
+
+      + access_logs {
+          + bucket  = (known after apply)
+          + enabled = true
+        }
+
+      + subnet_mapping (known after apply)
+    }
+
+  # aws_lb_listener.http will be created
+  + resource "aws_lb_listener" "http" {
+      + arn                                                                   = (known after apply)
+      + id                                                                    = (known after apply)
+      + load_balancer_arn                                                     = (known after apply)
+      + port                                                                  = 80
+      + protocol                                                              = "HTTP"
+      + region                                                                = "ap-southeast-2"
+      + routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = (known after apply)
+      + routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = (known after apply)
+      + routing_http_request_x_amzn_tls_cipher_suite_header_name              = (known after apply)
+      + routing_http_request_x_amzn_tls_version_header_name                   = (known after apply)
+      + routing_http_response_access_control_allow_credentials_header_value   = (known after apply)
+      + routing_http_response_access_control_allow_headers_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_methods_header_value       = (known after apply)
+      + routing_http_response_access_control_allow_origin_header_value        = (known after apply)
+      + routing_http_response_access_control_expose_headers_header_value      = (known after apply)
+      + routing_http_response_access_control_max_age_header_value             = (known after apply)
+      + routing_http_response_content_security_policy_header_value            = (known after apply)
+      + routing_http_response_server_enabled                                  = (known after apply)
+      + routing_http_response_strict_transport_security_header_value          = (known after apply)
+      + routing_http_response_x_content_type_options_header_value             = (known after apply)
+      + routing_http_response_x_frame_options_header_value                    = (known after apply)
+      + ssl_policy                                                            = (known after apply)
+      + tags_all                                                              = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + tcp_idle_timeout_seconds                                              = (known after apply)
+
+      + default_action {
+          + order            = (known after apply)
+          + target_group_arn = (known after apply)
+          + type             = "forward"
+        }
+
+      + mutual_authentication (known after apply)
+    }
+
+  # aws_lb_target_group.app will be created
+  + resource "aws_lb_target_group" "app" {
+      + arn                                = (known after apply)
+      + arn_suffix                         = (known after apply)
+      + connection_termination             = (known after apply)
+      + deregistration_delay               = "10"
+      + id                                 = (known after apply)
+      + ip_address_type                    = (known after apply)
+      + lambda_multi_value_headers_enabled = false
+      + load_balancer_arns                 = (known after apply)
+      + load_balancing_algorithm_type      = (known after apply)
+      + load_balancing_anomaly_mitigation  = (known after apply)
+      + load_balancing_cross_zone_enabled  = (known after apply)
+      + name                               = "kk-checkin-app"
+      + name_prefix                        = (known after apply)
+      + port                               = 8000
+      + preserve_client_ip                 = (known after apply)
+      + protocol                           = "HTTP"
+      + protocol_version                   = (known after apply)
+      + proxy_protocol_v2                  = false
+      + region                             = "ap-southeast-2"
+      + slow_start                         = 0
+      + tags_all                           = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + target_type                        = "instance"
+      + vpc_id                             = (known after apply)
+
+      + health_check {
+          + enabled             = true
+          + healthy_threshold   = 2
+          + interval            = 10
+          + matcher             = "200"
+          + path                = "/healthz"
+          + port                = "traffic-port"
+          + protocol            = "HTTP"
+          + timeout             = 5
+          + unhealthy_threshold = 2
+        }
+
+      + stickiness (known after apply)
+
+      + target_failover (known after apply)
+
+      + target_group_health (known after apply)
+
+      + target_health_state (known after apply)
+    }
+
+  # aws_nat_gateway.main will be created
+  + resource "aws_nat_gateway" "main" {
+      + allocation_id                      = (known after apply)
+      + association_id                     = (known after apply)
+      + auto_provision_zones               = (known after apply)
+      + auto_scaling_ips                   = (known after apply)
+      + availability_mode                  = (known after apply)
+      + connectivity_type                  = "public"
+      + id                                 = (known after apply)
+      + network_interface_id               = (known after apply)
+      + private_ip                         = (known after apply)
+      + public_ip                          = (known after apply)
+      + region                             = "ap-southeast-2"
+      + regional_nat_gateway_address       = (known after apply)
+      + regional_nat_gateway_auto_mode     = (known after apply)
+      + route_table_id                     = (known after apply)
+      + secondary_allocation_ids           = (known after apply)
+      + secondary_private_ip_address_count = (known after apply)
+      + secondary_private_ip_addresses     = (known after apply)
+      + subnet_id                          = (known after apply)
+      + tags                               = {
+          + "Name" = "kk-checkin-nat"
+        }
+      + tags_all                           = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "kk-checkin-nat"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + vpc_id                             = (known after apply)
+    }
+
+  # aws_route_table.app will be created
+  + resource "aws_route_table" "app" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "ap-southeast-2"
+      + route            = [
+          + {
+              + cidr_block                 = "0.0.0.0/0"
+              + nat_gateway_id             = (known after apply)
+                # (12 unchanged attributes hidden)
+            },
+        ]
+      + tags             = {
+          + "Name" = "kk-checkin-rt-app"
+        }
+      + tags_all         = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "kk-checkin-rt-app"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # aws_route_table.db will be created
+  + resource "aws_route_table" "db" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "ap-southeast-2"
+      + route            = (known after apply)
+      + tags             = {
+          + "Name" = "kk-checkin-rt-db"
+        }
+      + tags_all         = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "kk-checkin-rt-db"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # aws_route_table.public will be created
+  + resource "aws_route_table" "public" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + region           = "ap-southeast-2"
+      + route            = [
+          + {
+              + cidr_block                 = "0.0.0.0/0"
+              + gateway_id                 = (known after apply)
+                # (12 unchanged attributes hidden)
+            },
+        ]
+      + tags             = {
+          + "Name" = "kk-checkin-rt-public"
+        }
+      + tags_all         = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "kk-checkin-rt-public"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # aws_route_table_association.app[0] will be created
+  + resource "aws_route_table_association" "app" {
+      + id             = (known after apply)
+      + region         = "ap-southeast-2"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # aws_route_table_association.app[1] will be created
+  + resource "aws_route_table_association" "app" {
+      + id             = (known after apply)
+      + region         = "ap-southeast-2"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # aws_route_table_association.db[0] will be created
+  + resource "aws_route_table_association" "db" {
+      + id             = (known after apply)
+      + region         = "ap-southeast-2"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # aws_route_table_association.db[1] will be created
+  + resource "aws_route_table_association" "db" {
+      + id             = (known after apply)
+      + region         = "ap-southeast-2"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # aws_route_table_association.public[0] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + region         = "ap-southeast-2"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # aws_route_table_association.public[1] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + region         = "ap-southeast-2"
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # aws_s3_bucket.alb_logs will be created
+  + resource "aws_s3_bucket" "alb_logs" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = (known after apply)
+      + bucket_domain_name          = (known after apply)
+      + bucket_namespace            = (known after apply)
+      + bucket_prefix               = "kk-checkin-alb-logs-"
+      + bucket_region               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = true
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = "ap-southeast-2"
+      + request_payer               = (known after apply)
+      + tags_all                    = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # aws_s3_bucket_lifecycle_configuration.alb_logs will be created
+  + resource "aws_s3_bucket_lifecycle_configuration" "alb_logs" {
+      + bucket                                 = (known after apply)
+      + expected_bucket_owner                  = (known after apply)
+      + id                                     = (known after apply)
+      + region                                 = "ap-southeast-2"
+      + transition_default_minimum_object_size = "all_storage_classes_128K"
+
+      + rule {
+          + id     = "expire-30d"
+          + status = "Enabled"
+            # (1 unchanged attribute hidden)
+
+          + expiration {
+              + days                         = 30
+              + expired_object_delete_marker = false
+            }
+
+          + filter {
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # aws_s3_bucket_policy.alb_logs will be created
+  + resource "aws_s3_bucket_policy" "alb_logs" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + policy = (known after apply)
+      + region = "ap-southeast-2"
+    }
+
+  # aws_s3_bucket_public_access_block.alb_logs will be created
+  + resource "aws_s3_bucket_public_access_block" "alb_logs" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + region                  = "ap-southeast-2"
+      + restrict_public_buckets = true
+    }
+
+  # aws_s3_bucket_server_side_encryption_configuration.alb_logs will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "alb_logs" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + region = "ap-southeast-2"
+
+      + rule {
+          + blocked_encryption_types = (known after apply)
+          + bucket_key_enabled       = (known after apply)
+
+          + apply_server_side_encryption_by_default {
+              + kms_master_key_id = (known after apply)
+              + sse_algorithm     = "AES256"
+            }
+        }
+    }
+
+  # aws_security_group.alb will be created
+  + resource "aws_security_group" "alb" {
+      + arn                    = (known after apply)
+      + description            = "ALB: only entry point from users"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "kk-checkin-alb"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "ap-southeast-2"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "kk-checkin-alb-sg"
+        }
+      + tags_all               = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "kk-checkin-alb-sg"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_security_group.app will be created
+  + resource "aws_security_group" "app" {
+      + arn                    = (known after apply)
+      + description            = "App servers: reachable only from ALB"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "kk-checkin-app"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "ap-southeast-2"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "kk-checkin-app-sg"
+        }
+      + tags_all               = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "kk-checkin-app-sg"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_security_group.db will be created
+  + resource "aws_security_group" "db" {
+      + arn                    = (known after apply)
+      + description            = "RDS: reachable only from app servers"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "kk-checkin-db"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "ap-southeast-2"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "kk-checkin-db-sg"
+        }
+      + tags_all               = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "kk-checkin-db-sg"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_security_group.redis will be created
+  + resource "aws_security_group" "redis" {
+      + arn                    = (known after apply)
+      + description            = "ElastiCache: reachable only from app servers"
+      + egress                 = (known after apply)
+      + id                     = (known after apply)
+      + ingress                = (known after apply)
+      + name                   = "kk-checkin-redis"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + region                 = "ap-southeast-2"
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Name" = "kk-checkin-redis-sg"
+        }
+      + tags_all               = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "kk-checkin-redis-sg"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # aws_sns_topic.alerts will be created
+  + resource "aws_sns_topic" "alerts" {
+      + arn                         = (known after apply)
+      + beginning_archive_time      = (known after apply)
+      + content_based_deduplication = false
+      + fifo_throughput_scope       = (known after apply)
+      + fifo_topic                  = false
+      + id                          = (known after apply)
+      + maximum_message_size        = (known after apply)
+      + name                        = "kk-checkin-alerts"
+      + name_prefix                 = (known after apply)
+      + owner                       = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = "ap-southeast-2"
+      + signature_version           = (known after apply)
+      + tags_all                    = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + tracing_config              = (known after apply)
+    }
+
+  # aws_subnet.app[0] will be created
+  + resource "aws_subnet" "app" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-2a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.20.10.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "ap-southeast-2"
+      + tags                                           = {
+          + "Name" = "kk-checkin-app-ap-southeast-2a"
+          + "Tier" = "app"
+        }
+      + tags_all                                       = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "kk-checkin-app-ap-southeast-2a"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+          + "Tier"        = "app"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # aws_subnet.app[1] will be created
+  + resource "aws_subnet" "app" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-2b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.20.11.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "ap-southeast-2"
+      + tags                                           = {
+          + "Name" = "kk-checkin-app-ap-southeast-2b"
+          + "Tier" = "app"
+        }
+      + tags_all                                       = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "kk-checkin-app-ap-southeast-2b"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+          + "Tier"        = "app"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # aws_subnet.db[0] will be created
+  + resource "aws_subnet" "db" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-2a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.20.20.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "ap-southeast-2"
+      + tags                                           = {
+          + "Name" = "kk-checkin-db-ap-southeast-2a"
+          + "Tier" = "db"
+        }
+      + tags_all                                       = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "kk-checkin-db-ap-southeast-2a"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+          + "Tier"        = "db"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # aws_subnet.db[1] will be created
+  + resource "aws_subnet" "db" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-2b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.20.21.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "ap-southeast-2"
+      + tags                                           = {
+          + "Name" = "kk-checkin-db-ap-southeast-2b"
+          + "Tier" = "db"
+        }
+      + tags_all                                       = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "kk-checkin-db-ap-southeast-2b"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+          + "Tier"        = "db"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # aws_subnet.public[0] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-2a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.20.0.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "ap-southeast-2"
+      + tags                                           = {
+          + "Name" = "kk-checkin-public-ap-southeast-2a"
+          + "Tier" = "public"
+        }
+      + tags_all                                       = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "kk-checkin-public-ap-southeast-2a"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+          + "Tier"        = "public"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # aws_subnet.public[1] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "ap-southeast-2b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.20.1.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + network_firewall_connectivity_type             = (known after apply)
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "ap-southeast-2"
+      + tags                                           = {
+          + "Name" = "kk-checkin-public-ap-southeast-2b"
+          + "Tier" = "public"
+        }
+      + tags_all                                       = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "kk-checkin-public-ap-southeast-2b"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+          + "Tier"        = "public"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # aws_vpc.main will be created
+  + resource "aws_vpc" "main" {
+      + arn                                  = (known after apply)
+      + cidr_block                           = "10.20.0.0/16"
+      + default_network_acl_id               = (known after apply)
+      + default_route_table_id               = (known after apply)
+      + default_security_group_id            = (known after apply)
+      + dhcp_options_id                      = (known after apply)
+      + enable_dns_hostnames                 = true
+      + enable_dns_support                   = true
+      + enable_network_address_usage_metrics = (known after apply)
+      + id                                   = (known after apply)
+      + instance_tenancy                     = "default"
+      + ipv6_association_id                  = (known after apply)
+      + ipv6_cidr_block                      = (known after apply)
+      + ipv6_cidr_block_network_border_group = (known after apply)
+      + main_route_table_id                  = (known after apply)
+      + network_firewall_association         = (known after apply)
+      + owner_id                             = (known after apply)
+      + region                               = "ap-southeast-2"
+      + tags                                 = {
+          + "Name" = "kk-checkin-vpc"
+        }
+      + tags_all                             = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "kk-checkin-vpc"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+    }
+
+  # aws_vpc_endpoint.s3 will be created
+  + resource "aws_vpc_endpoint" "s3" {
+      + arn                   = (known after apply)
+      + cidr_blocks           = (known after apply)
+      + dns_entry             = (known after apply)
+      + id                    = (known after apply)
+      + ip_address_type       = (known after apply)
+      + network_interface_ids = (known after apply)
+      + owner_id              = (known after apply)
+      + policy                = (known after apply)
+      + prefix_list_id        = (known after apply)
+      + private_dns_enabled   = (known after apply)
+      + region                = "ap-southeast-2"
+      + requester_managed     = (known after apply)
+      + route_table_ids       = (known after apply)
+      + security_group_ids    = (known after apply)
+      + service_name          = "com.amazonaws.ap-southeast-2.s3"
+      + service_region        = (known after apply)
+      + state                 = (known after apply)
+      + subnet_ids            = (known after apply)
+      + tags                  = {
+          + "Name" = "kk-checkin-s3-endpoint"
+        }
+      + tags_all              = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Name"        = "kk-checkin-s3-endpoint"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + vpc_endpoint_type     = "Gateway"
+      + vpc_id                = (known after apply)
+
+      + dns_options (known after apply)
+
+      + subnet_configuration (known after apply)
+    }
+
+  # aws_vpc_security_group_egress_rule.alb_to_app will be created
+  + resource "aws_vpc_security_group_egress_rule" "alb_to_app" {
+      + arn                          = (known after apply)
+      + description                  = "ALB to app port only"
+      + from_port                    = 8000
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "ap-southeast-2"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + to_port                      = 8000
+    }
+
+  # aws_vpc_security_group_egress_rule.app_all[0] will be created
+  + resource "aws_vpc_security_group_egress_rule" "app_all" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "0.0.0.0/0"
+      + description            = "All outbound (initial default, tightened in S4)"
+      + id                     = (known after apply)
+      + ip_protocol            = "-1"
+      + region                 = "ap-southeast-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+    }
+
+  # aws_vpc_security_group_ingress_rule.alb_http["203.0.113.10/32"] will be created
+  + resource "aws_vpc_security_group_ingress_rule" "alb_http" {
+      + arn                    = (known after apply)
+      + cidr_ipv4              = "203.0.113.10/32"
+      + description            = "HTTP from allowed clients"
+      + from_port              = 80
+      + id                     = (known after apply)
+      + ip_protocol            = "tcp"
+      + region                 = "ap-southeast-2"
+      + security_group_id      = (known after apply)
+      + security_group_rule_id = (known after apply)
+      + tags_all               = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + to_port                = 80
+    }
+
+  # aws_vpc_security_group_ingress_rule.app_from_alb will be created
+  + resource "aws_vpc_security_group_ingress_rule" "app_from_alb" {
+      + arn                          = (known after apply)
+      + description                  = "App port from ALB only"
+      + from_port                    = 8000
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "ap-southeast-2"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + to_port                      = 8000
+    }
+
+  # aws_vpc_security_group_ingress_rule.db_from_app will be created
+  + resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
+      + arn                          = (known after apply)
+      + description                  = "PostgreSQL from app"
+      + from_port                    = 5432
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "ap-southeast-2"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + to_port                      = 5432
+    }
+
+  # aws_vpc_security_group_ingress_rule.redis_from_app will be created
+  + resource "aws_vpc_security_group_ingress_rule" "redis_from_app" {
+      + arn                          = (known after apply)
+      + description                  = "Redis from app"
+      + from_port                    = 6379
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + region                       = "ap-southeast-2"
+      + security_group_id            = (known after apply)
+      + security_group_rule_id       = (known after apply)
+      + tags_all                     = {
+          + "Environment" = "assignment"
+          + "ManagedBy"   = "terraform"
+          + "Owner"       = "student"
+          + "Project"     = "kk-checkin"
+        }
+      + to_port                      = 6379
+    }
+
+Plan: 62 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + asg_name           = "kk-checkin-app"
+  + dashboard_url      = "https://ap-southeast-2.console.aws.amazon.com/cloudwatch/home?region=ap-southeast-2#dashboards/dashboard/kk-checkin"
+  + db_identifier      = "kk-checkin-db"
+  + db_secret_arn      = (known after apply)
+  + service_url        = (known after apply)
+  + target_group_arn   = (known after apply)
+aws_db_parameter_group.pg: Creating...
+aws_sns_topic.alerts: Creating...
+aws_cloudwatch_log_group.flow[0]: Creating...
+aws_eip.nat: Creating...
+aws_iam_role.flow[0]: Creating...
+aws_vpc.main: Creating...
+aws_cloudwatch_log_group.app: Creating...
+aws_iam_role.app: Creating...
+aws_s3_bucket.alb_logs: Creating...
+aws_cloudwatch_log_group.app: Creation complete after 1s [id=/kk-checkin/app]
+aws_cloudwatch_log_group.flow[0]: Creation complete after 1s [id=/kk-checkin/vpc-flow]
+aws_iam_role.flow[0]: Creation complete after 1s [id=kk-checkin-flow-logs]
+aws_iam_role_policy.flow[0]: Creating...
+aws_iam_role.app: Creation complete after 1s [id=kk-checkin-app]
+aws_iam_role_policy_attachment.ssm: Creating...
+aws_iam_instance_profile.app: Creating...
+aws_sns_topic.alerts: Creation complete after 1s [id=arn:aws:sns:ap-southeast-2:************:kk-checkin-alerts]
+aws_db_parameter_group.pg: Creation complete after 2s [id=kk-checkin-pg16]
+aws_iam_role_policy_attachment.ssm: Creation complete after 1s [id=kk-checkin-app/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+aws_eip.nat: Creation complete after 2s [id=eipalloc-056ee8a63e6345723]
+aws_iam_role_policy.flow[0]: Creation complete after 1s [id=kk-checkin-flow-logs:write-flow-logs]
+aws_vpc.main: Creation complete after 3s [id=vpc-04c2c687e557acdfd]
+aws_security_group.redis: Creating...
+aws_security_group.app: Creating...
+aws_route_table.db: Creating...
+aws_subnet.public[0]: Creating...
+aws_security_group.db: Creating...
+aws_subnet.db[1]: Creating...
+aws_internet_gateway.main: Creating...
+aws_security_group.alb: Creating...
+aws_internet_gateway.main: Creation complete after 2s [id=igw-05e9a88d025bd14af]
+aws_subnet.public[1]: Creating...
+aws_subnet.db[1]: Creation complete after 2s [id=subnet-04c4ef20889ae0c9f]
+aws_subnet.public[0]: Creation complete after 2s [id=subnet-02f417424eeaa0069]
+aws_subnet.db[0]: Creating...
+aws_s3_bucket.alb_logs: Creation complete after 5s [id=kk-checkin-alb-logs-f9ee3ba5cd0773d9bfd2c9d8a1]
+aws_lb_target_group.app: Creating...
+aws_flow_log.vpc[0]: Creating...
+aws_route_table.db: Creation complete after 2s [id=rtb-0fb85948d0efe9173]
+aws_subnet.app[1]: Creating...
+aws_flow_log.vpc[0]: Creation complete after 0s [id=fl-0144ef01c2ff6ba4b]
+aws_subnet.app[0]: Creating...
+aws_subnet.public[1]: Creation complete after 1s [id=subnet-08956ac17dd62745d]
+aws_route_table.public: Creating...
+aws_subnet.db[0]: Creation complete after 1s [id=subnet-080e0f2ee19e4acfc]
+aws_subnet.app[1]: Creation complete after 1s [id=subnet-02524008243882153]
+aws_nat_gateway.main: Creating...
+aws_s3_bucket_lifecycle_configuration.alb_logs: Creating...
+aws_security_group.redis: Creation complete after 3s [id=sg-06302653509256b79]
+aws_s3_bucket_policy.alb_logs: Creating...
+aws_security_group.db: Creation complete after 3s [id=sg-0e5c5d18366f11f0c]
+aws_s3_bucket_public_access_block.alb_logs: Creating...
+aws_subnet.app[0]: Creation complete after 1s [id=subnet-0110f169478d6697a]
+aws_s3_bucket_server_side_encryption_configuration.alb_logs: Creating...
+aws_security_group.app: Creation complete after 3s [id=sg-0f54201784b82b025]
+aws_db_subnet_group.main: Creating...
+aws_security_group.alb: Creation complete after 3s [id=sg-04b49ec06ff8f8693]
+aws_route_table_association.db[0]: Creating...
+aws_route_table_association.db[0]: Creation complete after 1s [id=rtbassoc-03cb13ad52f0f67a6]
+aws_route_table_association.db[1]: Creating...
+aws_lb_target_group.app: Creation complete after 2s [id=arn:aws:elasticloadbalancing:ap-southeast-2:************:targetgroup/kk-checkin-app/b987d37516ce0ce0]
+aws_elasticache_subnet_group.main: Creating...
+aws_route_table.public: Creation complete after 1s [id=rtb-0df9c3b1c3bf6a6e9]
+aws_vpc_security_group_ingress_rule.db_from_app: Creating...
+aws_s3_bucket_policy.alb_logs: Creation complete after 1s [id=kk-checkin-alb-logs-f9ee3ba5cd0773d9bfd2c9d8a1]
+aws_vpc_security_group_ingress_rule.redis_from_app: Creating...
+aws_s3_bucket_public_access_block.alb_logs: Creation complete after 1s [id=kk-checkin-alb-logs-f9ee3ba5cd0773d9bfd2c9d8a1]
+aws_vpc_security_group_egress_rule.app_all[0]: Creating...
+aws_s3_bucket_server_side_encryption_configuration.alb_logs: Creation complete after 2s [id=kk-checkin-alb-logs-f9ee3ba5cd0773d9bfd2c9d8a1]
+aws_vpc_security_group_ingress_rule.app_from_alb: Creating...
+aws_vpc_security_group_ingress_rule.db_from_app: Creation complete after 1s [id=sgr-0845b05e55cd2b7d2]
+aws_vpc_security_group_egress_rule.alb_to_app: Creating...
+aws_vpc_security_group_ingress_rule.redis_from_app: Creation complete after 1s [id=sgr-0d66f675fb51b1585]
+aws_vpc_security_group_ingress_rule.alb_http["203.0.113.10/32"]: Creating...
+aws_vpc_security_group_egress_rule.app_all[0]: Creation complete after 1s [id=sgr-0466d915a06699fb1]
+aws_route_table_association.public[1]: Creating...
+aws_route_table_association.db[1]: Creation complete after 1s [id=rtbassoc-05fba3e76b38a601a]
+aws_route_table_association.public[0]: Creating...
+aws_db_subnet_group.main: Creation complete after 2s [id=kk-checkin-db]
+aws_lb.app: Creating...
+aws_vpc_security_group_ingress_rule.app_from_alb: Creation complete after 0s [id=sgr-04456b30fdba98d4e]
+aws_db_instance.main: Creating...
+aws_vpc_security_group_egress_rule.alb_to_app: Creation complete after 0s [id=sgr-08de848f034829aa9]
+aws_vpc_security_group_ingress_rule.alb_http["203.0.113.10/32"]: Creation complete after 0s [id=sgr-007c2fe17cbb06d5a]
+aws_route_table_association.public[1]: Creation complete after 0s [id=rtbassoc-00d16d6ff3f5ebafd]
+aws_route_table_association.public[0]: Creation complete after 1s [id=rtbassoc-0717df6aa6146550d]
+aws_iam_instance_profile.app: Creation complete after 8s [id=kk-checkin-app]
+aws_elasticache_subnet_group.main: Creation complete after 4s [id=kk-checkin-cache]
+aws_elasticache_replication_group.main: Creating...
+aws_nat_gateway.main: Still creating... [00m10s elapsed]
+aws_s3_bucket_lifecycle_configuration.alb_logs: Still creating... [00m10s elapsed]
+aws_lb.app: Still creating... [00m10s elapsed]
+aws_db_instance.main: Still creating... [00m10s elapsed]
+aws_nat_gateway.main: Still creating... [00m20s elapsed]
+aws_s3_bucket_lifecycle_configuration.alb_logs: Still creating... [00m20s elapsed]
+aws_lb.app: Still creating... [00m20s elapsed]
+aws_db_instance.main: Still creating... [00m20s elapsed]
+aws_nat_gateway.main: Still creating... [00m30s elapsed]
+aws_s3_bucket_lifecycle_configuration.alb_logs: Still creating... [00m30s elapsed]
+aws_lb.app: Still creating... [00m30s elapsed]
+aws_db_instance.main: Still creating... [00m30s elapsed]
+aws_nat_gateway.main: Still creating... [00m40s elapsed]
+aws_s3_bucket_lifecycle_configuration.alb_logs: Still creating... [00m40s elapsed]
+aws_lb.app: Still creating... [00m39s elapsed]
+aws_db_instance.main: Still creating... [00m39s elapsed]
+aws_nat_gateway.main: Still creating... [00m49s elapsed]
+aws_s3_bucket_lifecycle_configuration.alb_logs: Still creating... [00m49s elapsed]
+aws_lb.app: Still creating... [00m49s elapsed]
+aws_db_instance.main: Still creating... [00m49s elapsed]
+aws_s3_bucket_lifecycle_configuration.alb_logs: Creation complete after 57s [id=kk-checkin-alb-logs-f9ee3ba5cd0773d9bfd2c9d8a1]
+aws_nat_gateway.main: Still creating... [00m59s elapsed]
+aws_lb.app: Still creating... [00m59s elapsed]
+aws_db_instance.main: Still creating... [00m59s elapsed]
+aws_nat_gateway.main: Still creating... [01m09s elapsed]
+aws_lb.app: Still creating... [01m09s elapsed]
+aws_db_instance.main: Still creating... [01m09s elapsed]
+aws_nat_gateway.main: Still creating... [01m19s elapsed]
+aws_lb.app: Still creating... [01m19s elapsed]
+aws_db_instance.main: Still creating... [01m19s elapsed]
+aws_nat_gateway.main: Creation complete after 1m25s [id=nat-090cff2e6972b75f0]
+aws_route_table.app: Creating...
+aws_route_table.app: Creation complete after 1s [id=rtb-07c8798face353559]
+aws_route_table_association.app[0]: Creating...
+aws_route_table_association.app[1]: Creating...
+aws_vpc_endpoint.s3: Creating...
+aws_route_table_association.app[1]: Creation complete after 1s [id=rtbassoc-01835ca75e3ff64fa]
+aws_route_table_association.app[0]: Creation complete after 1s [id=rtbassoc-02a8cec9a46e21bae]
+aws_lb.app: Still creating... [01m29s elapsed]
+aws_db_instance.main: Still creating... [01m29s elapsed]
+aws_vpc_endpoint.s3: Creation complete after 9s [id=vpce-09e75a367622cf44a]
+aws_lb.app: Still creating... [01m38s elapsed]
+aws_db_instance.main: Still creating... [01m38s elapsed]
+aws_lb.app: Still creating... [01m48s elapsed]
+aws_db_instance.main: Still creating... [01m48s elapsed]
+aws_lb.app: Still creating... [01m58s elapsed]
+aws_db_instance.main: Still creating... [01m58s elapsed]
+aws_lb.app: Still creating... [02m08s elapsed]
+aws_db_instance.main: Still creating... [02m08s elapsed]
+aws_lb.app: Still creating... [02m18s elapsed]
+aws_db_instance.main: Still creating... [02m18s elapsed]
+aws_lb.app: Still creating... [02m28s elapsed]
+aws_db_instance.main: Still creating... [02m28s elapsed]
+aws_lb.app: Creation complete after 2m33s [id=arn:aws:elasticloadbalancing:ap-southeast-2:************:loadbalancer/app/kk-checkin-alb/65940a52a45f2290]
+aws_cloudwatch_metric_alarm.no_healthy_hosts: Creating...
+aws_lb_listener.http: Creating...
+aws_cloudwatch_metric_alarm.latency_p95: Creating...
+aws_cloudwatch_metric_alarm.unhealthy_hosts: Creating...
+aws_cloudwatch_metric_alarm.elb_5xx: Creating...
+aws_lb_listener.http: Creation complete after 1s [id=arn:aws:elasticloadbalancing:ap-southeast-2:************:listener/app/kk-checkin-alb/65940a52a45f2290/29f26a1d05069cbd]
+aws_cloudwatch_metric_alarm.unhealthy_hosts: Creation complete after 1s [id=kk-checkin-unhealthy-hosts]
+aws_cloudwatch_metric_alarm.no_healthy_hosts: Creation complete after 1s [id=kk-checkin-no-healthy-hosts]
+aws_cloudwatch_metric_alarm.elb_5xx: Creation complete after 1s [id=kk-checkin-5xx]
+aws_cloudwatch_metric_alarm.latency_p95: Creation complete after 1s [id=kk-checkin-p95-latency]
+aws_db_instance.main: Still creating... [02m38s elapsed]
+aws_db_instance.main: Still creating... [02m48s elapsed]
+aws_db_instance.main: Still creating... [02m58s elapsed]
+aws_db_instance.main: Still creating... [03m07s elapsed]
+aws_db_instance.main: Still creating... [03m17s elapsed]
+aws_db_instance.main: Still creating... [03m27s elapsed]
+aws_db_instance.main: Still creating... [03m37s elapsed]
+aws_db_instance.main: Still creating... [03m47s elapsed]
+aws_db_instance.main: Still creating... [03m57s elapsed]
+aws_db_instance.main: Still creating... [04m07s elapsed]
+aws_db_instance.main: Still creating... [04m17s elapsed]
+aws_db_instance.main: Still creating... [04m27s elapsed]
+aws_db_instance.main: Still creating... [04m36s elapsed]
+aws_db_instance.main: Still creating... [04m46s elapsed]
+aws_db_instance.main: Still creating... [04m56s elapsed]
+aws_db_instance.main: Still creating... [05m06s elapsed]
+aws_db_instance.main: Still creating... [05m16s elapsed]
+aws_db_instance.main: Still creating... [05m26s elapsed]
+aws_db_instance.main: Still creating... [05m36s elapsed]
+aws_db_instance.main: Still creating... [05m46s elapsed]
+aws_db_instance.main: Still creating... [05m56s elapsed]
+aws_db_instance.main: Still creating... [06m05s elapsed]
+aws_db_instance.main: Still creating... [06m15s elapsed]
+aws_db_instance.main: Still creating... [06m25s elapsed]
+aws_db_instance.main: Still creating... [06m35s elapsed]
+aws_db_instance.main: Still creating... [06m45s elapsed]
+aws_db_instance.main: Still creating... [06m55s elapsed]
+aws_db_instance.main: Still creating... [07m05s elapsed]
+aws_db_instance.main: Still creating... [07m15s elapsed]
+aws_db_instance.main: Still creating... [07m25s elapsed]
+aws_db_instance.main: Still creating... [07m35s elapsed]
+aws_db_instance.main: Still creating... [07m45s elapsed]
+aws_db_instance.main: Still creating... [07m55s elapsed]
+aws_db_instance.main: Still creating... [08m04s elapsed]
+aws_db_instance.main: Still creating... [08m14s elapsed]
+aws_db_instance.main: Still creating... [08m24s elapsed]
+aws_db_instance.main: Still creating... [08m34s elapsed]
+aws_db_instance.main: Still creating... [08m44s elapsed]
+aws_db_instance.main: Still creating... [08m54s elapsed]
+aws_db_instance.main: Still creating... [09m04s elapsed]
+aws_db_instance.main: Still creating... [09m14s elapsed]
+aws_db_instance.main: Still creating... [09m24s elapsed]
+aws_db_instance.main: Still creating... [09m34s elapsed]
+aws_db_instance.main: Still creating... [09m44s elapsed]
+aws_db_instance.main: Still creating... [09m54s elapsed]
+aws_db_instance.main: Still creating... [10m04s elapsed]
+aws_db_instance.main: Still creating... [10m14s elapsed]
+aws_db_instance.main: Creation complete after 10m18s [id=db-SVVLZ5AXQXC27WDBLVU3FVASVI]
+aws_iam_role_policy.app: Creating...
+aws_cloudwatch_metric_alarm.db_cpu: Creating...
+aws_cloudwatch_metric_alarm.db_cpu: Creation complete after 2s [id=kk-checkin-db-cpu]
+aws_iam_role_policy.app: Creation complete after 2s [id=kk-checkin-app:app-least-privilege]
+
+Error: creating ElastiCache Replication Group (kk-checkin-cache): operation error ElastiCache: CreateReplicationGroup, https response error StatusCode: 408, RequestID: 9677ebc2-de43-4433-b298-0923d6ca7bb1, api error InvalidCredentialsException: This action cannot be completed now. Please try again.
+
+  with aws_elasticache_replication_group.main,
+  on data.tf line 51, in resource "aws_elasticache_replication_group" "main":
+  51: resource "aws_elasticache_replication_group" "main" {
+
+rc=1 elapsed=636s

@@ -1,0 +1,33 @@
+#!/bin/bash
+# 앱 서버 부팅 스크립트: Docker 설치 → 앱 컨테이너를 systemd 서비스로 실행 (죽으면 10초 뒤 재시작)
+# 비밀번호는 여기 없다. 앱이 시작할 때 인스턴스 역할로 Secrets Manager에서 직접 읽는다.
+set -euxo pipefail
+dnf install -y docker
+systemctl enable --now docker
+
+cat > /etc/systemd/system/kk-checkin.service <<'UNIT'
+[Unit]
+Description=KK checkin app container
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+Restart=always
+RestartSec=10
+ExecStartPre=-/usr/bin/docker rm -f app
+ExecStartPre=/bin/sh -c 'aws ecr get-login-password --region ${region} | docker login --username AWS --password-stdin ${registry}'
+ExecStartPre=/usr/bin/docker pull ${image}
+ExecStart=/usr/bin/docker run --name app -p 8000:8000 \
+  --log-driver awslogs --log-opt awslogs-region=${region} --log-opt awslogs-group=${log_group} \
+  -e AWS_REGION=${region} -e DB_HOST=${db_host} -e DB_NAME=checkin -e DB_SECRET_ARN=${db_secret_arn} \
+  -e DB_SSLMODE=require -e REDIS_URL=${redis_url} -e CACHE_ENABLED=${cache_enabled} -e DB_POOL_MAX=${db_pool_max} \
+  ${image}
+ExecStop=/usr/bin/docker stop app
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+
+systemctl daemon-reload
+systemctl enable kk-checkin.service
+systemctl start --no-block kk-checkin.service

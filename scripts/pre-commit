@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# S4 개선(Shift Left): 커밋하기 전에 스테이징된 변경에서 비밀값을 찾으면 커밋을 막는다.
+# 설치: ln -sf ../../scripts/pre-commit .git/hooks/pre-commit
+exec gitleaks git --pre-commit --staged --redact --no-banner .

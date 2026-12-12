@@ -1,0 +1,21 @@
+# 로컬 동작 확인용 (AWS 배포에는 쓰지 않음). 비밀번호는 로컬 테스트용 더미 값.
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: checkin, POSTGRES_USER: app, POSTGRES_PASSWORD: local-dev-only }
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "app", "-d", "checkin"], interval: 2s, retries: 30 }
+  redis:
+    image: redis:7-alpine
+  app:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      DB_HOST: db
+      DB_USER: app
+      DB_PASSWORD: local-dev-only
+      DB_SSLMODE: disable
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+    restart: on-failure

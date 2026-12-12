@@ -1,0 +1,10 @@
+T_disaster(KST) 2026-12-12 18:30:29
+T_disaster(UTC) 2026-12-12T09:30:29Z
+LatestRestorableTime 2026-12-12T09:25:19+00:00
+prod 	
+prod(retry 18:30:47) 	
+prod(final) Success (56892, 2026-12-12 09:30:23.693511 UTC)
+restore apply start 2026-12-12 18:31:51
+restore apply end 2026-12-12 18:45:07 rc=0
+restored Success [(8945, datetime.datetime(2026, 12, 12, 9, 24, 0, 217044, tzinfo=datetime.timezone.utc))] 
+drill db destroy 118s

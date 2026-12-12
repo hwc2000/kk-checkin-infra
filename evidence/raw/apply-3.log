@@ -1,0 +1,25 @@
+aws_autoscaling_group.app: Destroying... [id=kk-checkin-app]
+aws_autoscaling_group.app: Still destroying... [id=kk-checkin-app, 00m10s elapsed]
+aws_autoscaling_group.app: Still destroying... [id=kk-checkin-app, 00m20s elapsed]
+aws_autoscaling_group.app: Destruction complete after 20s
+aws_autoscaling_group.app: Creating...
+aws_autoscaling_group.app: Still creating... [00m10s elapsed]
+aws_autoscaling_group.app: Still creating... [00m20s elapsed]
+aws_autoscaling_group.app: Still creating... [00m30s elapsed]
+aws_autoscaling_group.app: Creation complete after 35s [id=kk-checkin-app]
+aws_cloudwatch_dashboard.main: Creating...
+aws_autoscaling_policy.cpu: Creating...
+aws_autoscaling_policy.cpu: Creation complete after 1s [id=kk-checkin-cpu-target]
+aws_cloudwatch_dashboard.main: Creation complete after 3s [id=kk-checkin]
+
+Apply complete! Resources: 3 added, 0 changed, 1 destroyed.
+
+Outputs:
+
+asg_name = "kk-checkin-app"
+dashboard_url = "https://ap-southeast-2.console.aws.amazon.com/cloudwatch/home?region=ap-southeast-2#dashboards/dashboard/kk-checkin"
+db_identifier = "kk-checkin-db"
+db_secret_arn = "arn:aws:secretsmanager:ap-southeast-2:************:secret:rds!db-e7517e94-0e9e-430a-ada1-0eee21f97563-tIPWP5"
+ecr_repository_url = "************.dkr.ecr.ap-southeast-2.amazonaws.com/kk-checkin"
+service_url = "http://kk-checkin-alb-263439934.ap-southeast-2.elb.amazonaws.com"
+target_group_arn = "arn:aws:elasticloadbalancing:ap-southeast-2:************:targetgroup/kk-checkin-app/b987d37516ce0ce0"

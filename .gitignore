@@ -1,0 +1,23 @@
+# Terraform — state와 실제 값은 절대 커밋/제출 금지 (-10점)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan*
+plan.json
+terraform.tfvars
+*.auto.tfvars
+!*.tfvars.example
+crash.log
+# 비밀값
+.env
+.env.*
+*.pem
+*.key
+kubeconfig
+# 기타
+__pycache__/
+.venv/
+node_modules/
+*.zip
+# evidence/raw/ 는 계정번호·IP를 가린 뒤 포함 (제출물 근거)

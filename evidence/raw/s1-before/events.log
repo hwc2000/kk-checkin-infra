@@ -1,0 +1,4 @@
+17:59:56.896 probe start (5Hz, 420s)
+18:00:28.380 INJECT: terminate i-0ce730159f2aa325e (새벽 서버 1대 고장 재현)
+  state: shutting-down
+18:06:57.644 probe end

@@ -1,0 +1,60 @@
+# push/PR마다 인프라 코드를 자동 점검한다. apply는 하지 않는다 (사람이 plan을 확인한 뒤 로컬에서 실행).
+name: iac-checks
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+      - name: fmt
+        run: terraform fmt -check -recursive
+      - name: validate
+        run: |
+          terraform init -backend=false -input=false
+          terraform validate
+      - name: tflint
+        run: |
+          curl -fsSL https://github.com/terraform-linters/tflint/releases/download/v0.66.0/tflint_linux_amd64.zip -o /tmp/tflint.zip
+          unzip -q /tmp/tflint.zip -d /tmp && sudo install /tmp/tflint /usr/local/bin/
+          tflint --init && tflint --format compact
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: checkov (결과 기록, 미조치 항목은 docs의 사유표로 관리)
+        run: |
+          pip install -q checkov==3.4.14
+          checkov -d . --framework terraform --compact --quiet --soft-fail
+      - name: conftest (정책 위반이 있으면 실패)
+        run: |
+          curl -fsSL https://github.com/open-policy-agent/conftest/releases/download/v0.71.1/conftest_0.71.1_Linux_x86_64.tar.gz | tar -xz -C /tmp conftest
+          /tmp/conftest verify -p policy
+          for f in policy/testdata/*.json; do
+            case "$f" in
+              *bad*) ! /tmp/conftest test -p policy "$f" || { echo "위반 예시가 걸러지지 않음: $f"; exit 1; } ;;
+              *)     /tmp/conftest test -p policy "$f" ;;
+            esac
+          done
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks (커밋 이력 전체에서 비밀값 검사)
+        run: |
+          curl -fsSL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz | tar -xz -C /tmp gitleaks
+          /tmp/gitleaks git --redact --verbose .

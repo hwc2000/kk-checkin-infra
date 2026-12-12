@@ -1,0 +1,10 @@
+# 복사해서 terraform.tfvars 로 쓰세요 (terraform.tfvars 는 .gitignore 로 커밋되지 않음)
+region                = "ap-southeast-2"
+allowed_ingress_cidrs = ["203.0.113.10/32"] # 내 공인 IP/32 (예시 주소)
+app_instance_type     = "t3.small"
+app_min_size          = 2
+image_tag             = "v1"
+cache_enabled         = true
+db_multi_az           = false
+app_egress_restricted = false
+alert_email           = "me@example.com"

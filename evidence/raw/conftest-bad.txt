@@ -1,0 +1,8 @@
+FAIL - policy/testdata/plan_bad.json - main - aws_db_instance.main: RDS 저장 암호화(storage_encrypted)가 꺼져 있습니다
+FAIL - policy/testdata/plan_bad.json - main - aws_db_instance.main: RDS를 공개(publicly_accessible)로 만들 수 없습니다
+FAIL - policy/testdata/plan_bad.json - main - aws_launch_template.app: 인스턴스 크기 m5.4xlarge 는 허용 목록 {"t3.medium", "t3.micro", "t3.small"} 밖입니다
+FAIL - policy/testdata/plan_bad.json - main - aws_s3_bucket.alb_logs: 필수 태그 ManagedBy 가 없습니다
+FAIL - policy/testdata/plan_bad.json - main - aws_s3_bucket.alb_logs: 필수 태그 Owner 가 없습니다
+FAIL - policy/testdata/plan_bad.json - main - aws_vpc_security_group_ingress_rule.ssh_bad: 0.0.0.0/0 에 포트 22 를 열 수 없습니다 (허용: 80, 443)
+
+7 tests, 1 passed, 0 warnings, 6 failures, 0 exceptions

@@ -1,0 +1,9 @@
+ALB 응답시간 p95(초, 서버쪽): max=0.016 avg=0.011 n=5
+ALB 요청 수/분:            max=47768.000 avg=25843.200 n=5
+앱 EC2 CPU% (ASG 평균):     max=52.095 avg=27.567 n=5
+앱 EC2 CPU% (ASG 최대):     max=56.023 avg=32.258 n=5
+RDS CPU%:                  max=36.542 avg=24.972 n=5
+RDS 연결 수:               max=16.000 avg=14.400 n=5
+Redis CPU%:                max=0.300 avg=0.290 n=5
+Redis 히트/분:             max=0.000 avg=0.000 n=5
+Redis 미스/분:             max=0.000 avg=0.000 n=5

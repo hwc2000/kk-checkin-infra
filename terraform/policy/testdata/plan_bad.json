@@ -1,0 +1,3966 @@
+{
+ "format_version": "1.2",
+ "resource_changes": [
+  {
+   "address": "aws_autoscaling_group.app",
+   "mode": "managed",
+   "type": "aws_autoscaling_group",
+   "name": "app",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "capacity_rebalance": null,
+     "context": null,
+     "default_instance_warmup": 120,
+     "desired_capacity": 2,
+     "desired_capacity_type": null,
+     "enabled_metrics": [
+      "GroupDesiredCapacity",
+      "GroupInServiceInstances"
+     ],
+     "force_delete": false,
+     "force_delete_warm_pool": false,
+     "health_check_grace_period": 120,
+     "health_check_type": "ELB",
+     "ignore_failed_scaling_activities": false,
+     "initial_lifecycle_hook": [],
+     "instance_maintenance_policy": [],
+     "instance_refresh": [
+      {
+       "preferences": [
+        {
+         "alarm_specification": [],
+         "auto_rollback": null,
+         "checkpoint_delay": null,
+         "checkpoint_percentages": null,
+         "instance_warmup": null,
+         "max_healthy_percentage": 100,
+         "min_healthy_percentage": 50,
+         "scale_in_protected_instances": "Ignore",
+         "skip_matching": false,
+         "standby_instances": "Ignore"
+        }
+       ],
+       "strategy": "Rolling",
+       "triggers": null
+      }
+     ],
+     "launch_configuration": null,
+     "launch_template": [
+      {}
+     ],
+     "max_instance_lifetime": null,
+     "max_size": 4,
+     "metrics_granularity": "1Minute",
+     "min_elb_capacity": null,
+     "min_size": 2,
+     "name": "kk-checkin-app",
+     "placement_group": null,
+     "protect_from_scale_in": false,
+     "region": "ap-southeast-2",
+     "suspended_processes": null,
+     "tag": [
+      {
+       "key": "Name",
+       "propagate_at_launch": true,
+       "value": "kk-checkin-app"
+      }
+     ],
+     "termination_policies": null,
+     "timeouts": null,
+     "wait_for_capacity_timeout": "10m",
+     "wait_for_elb_capacity": null,
+     "warm_pool": []
+    },
+    "after_unknown": {
+     "arn": true,
+     "availability_zone_distribution": true,
+     "availability_zones": true,
+     "capacity_reservation_specification": true,
+     "default_cooldown": true,
+     "enabled_metrics": [
+      false,
+      false
+     ],
+     "id": true,
+     "initial_lifecycle_hook": [],
+     "instance_lifecycle_policy": true,
+     "instance_maintenance_policy": [],
+     "instance_refresh": [
+      {
+       "preferences": [
+        {
+         "alarm_specification": []
+        }
+       ]
+      }
+     ],
+     "launch_template": [
+      {
+       "id": true,
+       "name": true,
+       "version": true
+      }
+     ],
+     "load_balancers": true,
+     "mixed_instances_policy": true,
+     "name_prefix": true,
+     "predicted_capacity": true,
+     "service_linked_role_arn": true,
+     "tag": [
+      {}
+     ],
+     "target_group_arns": true,
+     "traffic_source": true,
+     "vpc_zone_identifier": true,
+     "warm_pool": [],
+     "warm_pool_size": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "availability_zone_distribution": [],
+     "availability_zones": [],
+     "capacity_reservation_specification": [],
+     "enabled_metrics": [
+      false,
+      false
+     ],
+     "initial_lifecycle_hook": [],
+     "instance_lifecycle_policy": [],
+     "instance_maintenance_policy": [],
+     "instance_refresh": [
+      {
+       "preferences": [
+        {
+         "alarm_specification": []
+        }
+       ]
+      }
+     ],
+     "launch_template": [
+      {}
+     ],
+     "load_balancers": [],
+     "mixed_instances_policy": [],
+     "tag": [
+      {}
+     ],
+     "target_group_arns": [],
+     "traffic_source": [],
+     "vpc_zone_identifier": [],
+     "warm_pool": []
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_autoscaling_policy.cpu",
+   "mode": "managed",
+   "type": "aws_autoscaling_policy",
+   "name": "cpu",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "adjustment_type": null,
+     "autoscaling_group_name": "kk-checkin-app",
+     "cooldown": null,
+     "enabled": true,
+     "estimated_instance_warmup": null,
+     "min_adjustment_magnitude": null,
+     "name": "kk-checkin-cpu-target",
+     "policy_type": "TargetTrackingScaling",
+     "predictive_scaling_configuration": [],
+     "region": "ap-southeast-2",
+     "scaling_adjustment": null,
+     "step_adjustment": [],
+     "target_tracking_configuration": [
+      {
+       "customized_metric_specification": [],
+       "disable_scale_in": false,
+       "predefined_metric_specification": [
+        {
+         "predefined_metric_type": "ASGAverageCPUUtilization",
+         "resource_label": null
+        }
+       ],
+       "target_value": 60
+      }
+     ]
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "metric_aggregation_type": true,
+     "predictive_scaling_configuration": [],
+     "step_adjustment": [],
+     "target_tracking_configuration": [
+      {
+       "customized_metric_specification": [],
+       "predefined_metric_specification": [
+        {}
+       ]
+      }
+     ]
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "predictive_scaling_configuration": [],
+     "step_adjustment": [],
+     "target_tracking_configuration": [
+      {
+       "customized_metric_specification": [],
+       "predefined_metric_specification": [
+        {}
+       ]
+      }
+     ]
+    },
+    "after_identity": {
+     "account_id": null,
+     "autoscaling_group_name": null,
+     "name": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_cloudwatch_dashboard.main",
+   "mode": "managed",
+   "type": "aws_cloudwatch_dashboard",
+   "name": "main",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "dashboard_name": "kk-checkin",
+     "region": "ap-southeast-2"
+    },
+    "after_unknown": {
+     "dashboard_arn": true,
+     "dashboard_body": true,
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {},
+    "after_identity": {
+     "account_id": null,
+     "dashboard_name": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_cloudwatch_log_group.app",
+   "mode": "managed",
+   "type": "aws_cloudwatch_log_group",
+   "name": "app",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "kms_key_id": null,
+     "name": "/kk-checkin/app",
+     "region": "ap-southeast-2",
+     "retention_in_days": 14,
+     "skip_destroy": false,
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     }
+    },
+    "after_unknown": {
+     "arn": true,
+     "deletion_protection_enabled": true,
+     "id": true,
+     "log_group_class": true,
+     "name_prefix": true,
+     "tags_all": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_cloudwatch_log_group.flow[0]",
+   "mode": "managed",
+   "type": "aws_cloudwatch_log_group",
+   "name": "flow",
+   "index": 0,
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "kms_key_id": null,
+     "name": "/kk-checkin/vpc-flow",
+     "region": "ap-southeast-2",
+     "retention_in_days": 14,
+     "skip_destroy": false,
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     }
+    },
+    "after_unknown": {
+     "arn": true,
+     "deletion_protection_enabled": true,
+     "id": true,
+     "log_group_class": true,
+     "name_prefix": true,
+     "tags_all": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_cloudwatch_metric_alarm.db_cpu",
+   "mode": "managed",
+   "type": "aws_cloudwatch_metric_alarm",
+   "name": "db_cpu",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "actions_enabled": true,
+     "alarm_description": "DB CPU 80% 초과 (병목 후보)",
+     "alarm_name": "kk-checkin-db-cpu",
+     "comparison_operator": "GreaterThanThreshold",
+     "datapoints_to_alarm": null,
+     "dimensions": {
+      "DBInstanceIdentifier": "kk-checkin-db"
+     },
+     "evaluation_criteria": [],
+     "evaluation_interval": null,
+     "evaluation_periods": 3,
+     "evaluation_window": [],
+     "extended_statistic": null,
+     "insufficient_data_actions": null,
+     "metric_name": "CPUUtilization",
+     "metric_query": [],
+     "namespace": "AWS/RDS",
+     "ok_actions": null,
+     "period": 60,
+     "region": "ap-southeast-2",
+     "statistic": "Average",
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "threshold": 80,
+     "threshold_metric_id": null,
+     "treat_missing_data": "notBreaching",
+     "unit": null,
+     "warm_up_configuration": []
+    },
+    "after_unknown": {
+     "alarm_actions": true,
+     "arn": true,
+     "dimensions": {},
+     "evaluate_low_sample_count_percentiles": true,
+     "evaluation_criteria": [],
+     "evaluation_window": [],
+     "id": true,
+     "metric_query": [],
+     "tags_all": {},
+     "warm_up_configuration": []
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "alarm_actions": [],
+     "dimensions": {},
+     "evaluation_criteria": [],
+     "evaluation_window": [],
+     "metric_query": [],
+     "tags_all": {},
+     "warm_up_configuration": []
+    },
+    "after_identity": {
+     "account_id": null,
+     "alarm_name": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_cloudwatch_metric_alarm.elb_5xx",
+   "mode": "managed",
+   "type": "aws_cloudwatch_metric_alarm",
+   "name": "elb_5xx",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "actions_enabled": true,
+     "alarm_description": "ALB 5xx(대상 없음·대상 오류)가 1분에 10건 이상",
+     "alarm_name": "kk-checkin-5xx",
+     "comparison_operator": "GreaterThanOrEqualToThreshold",
+     "datapoints_to_alarm": null,
+     "evaluation_criteria": [],
+     "evaluation_interval": null,
+     "evaluation_periods": 1,
+     "evaluation_window": [],
+     "extended_statistic": null,
+     "insufficient_data_actions": null,
+     "metric_name": "HTTPCode_ELB_5XX_Count",
+     "metric_query": [],
+     "namespace": "AWS/ApplicationELB",
+     "ok_actions": null,
+     "period": 60,
+     "region": "ap-southeast-2",
+     "statistic": "Sum",
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "threshold": 10,
+     "threshold_metric_id": null,
+     "treat_missing_data": "notBreaching",
+     "unit": null,
+     "warm_up_configuration": []
+    },
+    "after_unknown": {
+     "alarm_actions": true,
+     "arn": true,
+     "dimensions": true,
+     "evaluate_low_sample_count_percentiles": true,
+     "evaluation_criteria": [],
+     "evaluation_window": [],
+     "id": true,
+     "metric_query": [],
+     "tags_all": {},
+     "warm_up_configuration": []
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "alarm_actions": [],
+     "dimensions": {},
+     "evaluation_criteria": [],
+     "evaluation_window": [],
+     "metric_query": [],
+     "tags_all": {},
+     "warm_up_configuration": []
+    },
+    "after_identity": {
+     "account_id": null,
+     "alarm_name": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_cloudwatch_metric_alarm.latency_p95",
+   "mode": "managed",
+   "type": "aws_cloudwatch_metric_alarm",
+   "name": "latency_p95",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "actions_enabled": true,
+     "alarm_description": "p95 응답시간이 SLO(300ms)를 3분 연속 넘음",
+     "alarm_name": "kk-checkin-p95-latency",
+     "comparison_operator": "GreaterThanThreshold",
+     "datapoints_to_alarm": null,
+     "evaluation_criteria": [],
+     "evaluation_interval": null,
+     "evaluation_periods": 3,
+     "evaluation_window": [],
+     "extended_statistic": "p95",
+     "insufficient_data_actions": null,
+     "metric_name": "TargetResponseTime",
+     "metric_query": [],
+     "namespace": "AWS/ApplicationELB",
+     "ok_actions": null,
+     "period": 60,
+     "region": "ap-southeast-2",
+     "statistic": null,
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "threshold": 0.3,
+     "threshold_metric_id": null,
+     "treat_missing_data": "notBreaching",
+     "unit": null,
+     "warm_up_configuration": []
+    },
+    "after_unknown": {
+     "alarm_actions": true,
+     "arn": true,
+     "dimensions": true,
+     "evaluate_low_sample_count_percentiles": true,
+     "evaluation_criteria": [],
+     "evaluation_window": [],
+     "id": true,
+     "metric_query": [],
+     "tags_all": {},
+     "warm_up_configuration": []
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "alarm_actions": [],
+     "dimensions": {},
+     "evaluation_criteria": [],
+     "evaluation_window": [],
+     "metric_query": [],
+     "tags_all": {},
+     "warm_up_configuration": []
+    },
+    "after_identity": {
+     "account_id": null,
+     "alarm_name": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_cloudwatch_metric_alarm.no_healthy_hosts",
+   "mode": "managed",
+   "type": "aws_cloudwatch_metric_alarm",
+   "name": "no_healthy_hosts",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "actions_enabled": true,
+     "alarm_description": "정상 서버 0대 = 서비스 중단",
+     "alarm_name": "kk-checkin-no-healthy-hosts",
+     "comparison_operator": "LessThanThreshold",
+     "datapoints_to_alarm": null,
+     "evaluation_criteria": [],
+     "evaluation_interval": null,
+     "evaluation_periods": 1,
+     "evaluation_window": [],
+     "extended_statistic": null,
+     "insufficient_data_actions": null,
+     "metric_name": "HealthyHostCount",
+     "metric_query": [],
+     "namespace": "AWS/ApplicationELB",
+     "period": 60,
+     "region": "ap-southeast-2",
+     "statistic": "Minimum",
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "threshold": 1,
+     "threshold_metric_id": null,
+     "treat_missing_data": "breaching",
+     "unit": null,
+     "warm_up_configuration": []
+    },
+    "after_unknown": {
+     "alarm_actions": true,
+     "arn": true,
+     "dimensions": true,
+     "evaluate_low_sample_count_percentiles": true,
+     "evaluation_criteria": [],
+     "evaluation_window": [],
+     "id": true,
+     "metric_query": [],
+     "ok_actions": true,
+     "tags_all": {},
+     "warm_up_configuration": []
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "alarm_actions": [],
+     "dimensions": {},
+     "evaluation_criteria": [],
+     "evaluation_window": [],
+     "metric_query": [],
+     "ok_actions": [],
+     "tags_all": {},
+     "warm_up_configuration": []
+    },
+    "after_identity": {
+     "account_id": null,
+     "alarm_name": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_cloudwatch_metric_alarm.unhealthy_hosts",
+   "mode": "managed",
+   "type": "aws_cloudwatch_metric_alarm",
+   "name": "unhealthy_hosts",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "actions_enabled": true,
+     "alarm_description": "헬스체크 실패 서버가 1대 이상 (S1 감지)",
+     "alarm_name": "kk-checkin-unhealthy-hosts",
+     "comparison_operator": "GreaterThanOrEqualToThreshold",
+     "datapoints_to_alarm": null,
+     "evaluation_criteria": [],
+     "evaluation_interval": null,
+     "evaluation_periods": 1,
+     "evaluation_window": [],
+     "extended_statistic": null,
+     "insufficient_data_actions": null,
+     "metric_name": "UnHealthyHostCount",
+     "metric_query": [],
+     "namespace": "AWS/ApplicationELB",
+     "period": 60,
+     "region": "ap-southeast-2",
+     "statistic": "Maximum",
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "threshold": 1,
+     "threshold_metric_id": null,
+     "treat_missing_data": "notBreaching",
+     "unit": null,
+     "warm_up_configuration": []
+    },
+    "after_unknown": {
+     "alarm_actions": true,
+     "arn": true,
+     "dimensions": true,
+     "evaluate_low_sample_count_percentiles": true,
+     "evaluation_criteria": [],
+     "evaluation_window": [],
+     "id": true,
+     "metric_query": [],
+     "ok_actions": true,
+     "tags_all": {},
+     "warm_up_configuration": []
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "alarm_actions": [],
+     "dimensions": {},
+     "evaluation_criteria": [],
+     "evaluation_window": [],
+     "metric_query": [],
+     "ok_actions": [],
+     "tags_all": {},
+     "warm_up_configuration": []
+    },
+    "after_identity": {
+     "account_id": null,
+     "alarm_name": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_db_instance.main",
+   "mode": "managed",
+   "type": "aws_db_instance",
+   "name": "main",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "allocated_storage": 20,
+     "allow_major_version_upgrade": null,
+     "apply_immediately": true,
+     "auto_minor_version_upgrade": true,
+     "backup_retention_period": 1,
+     "backup_window": "17:00-17:30",
+     "blue_green_update": [],
+     "copy_tags_to_snapshot": true,
+     "custom_iam_instance_profile": null,
+     "customer_owned_ip_enabled": null,
+     "db_name": "checkin",
+     "db_subnet_group_name": "kk-checkin-db",
+     "dedicated_log_volume": false,
+     "delete_automated_backups": true,
+     "deletion_protection": false,
+     "domain": null,
+     "domain_auth_secret_arn": null,
+     "domain_dns_ips": null,
+     "domain_iam_role_name": null,
+     "domain_ou": null,
+     "enabled_cloudwatch_logs_exports": [
+      "postgresql"
+     ],
+     "engine": "postgres",
+     "engine_version": "16",
+     "final_snapshot_identifier": null,
+     "iam_database_authentication_enabled": true,
+     "identifier": "kk-checkin-db",
+     "instance_class": "db.t4g.micro",
+     "manage_master_user_password": true,
+     "max_allocated_storage": null,
+     "monitoring_interval": 0,
+     "multi_az": false,
+     "parameter_group_name": "kk-checkin-pg16",
+     "password": null,
+     "password_wo": null,
+     "password_wo_version": null,
+     "performance_insights_enabled": false,
+     "publicly_accessible": true,
+     "region": "ap-southeast-2",
+     "replicate_source_db": null,
+     "replicate_source_db_cluster": null,
+     "restore_to_point_in_time": [],
+     "s3_import": [],
+     "skip_final_snapshot": true,
+     "storage_encrypted": false,
+     "storage_type": "gp3",
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "timeouts": null,
+     "upgrade_storage_config": null,
+     "username": "checkin_admin",
+     "warning_event_categories": null
+    },
+    "after_unknown": {
+     "address": true,
+     "arn": true,
+     "availability_zone": true,
+     "backup_target": true,
+     "blue_green_update": [],
+     "ca_cert_identifier": true,
+     "character_set_name": true,
+     "database_insights_mode": true,
+     "domain_fqdn": true,
+     "enabled_cloudwatch_logs_exports": [
+      false
+     ],
+     "endpoint": true,
+     "engine_lifecycle_support": true,
+     "engine_version_actual": true,
+     "hosted_zone_id": true,
+     "id": true,
+     "identifier_prefix": true,
+     "iops": true,
+     "kms_key_id": true,
+     "latest_restorable_time": true,
+     "license_model": true,
+     "listener_endpoint": true,
+     "maintenance_window": true,
+     "master_user_secret": true,
+     "master_user_secret_kms_key_id": true,
+     "monitoring_role_arn": true,
+     "multi_tenant": true,
+     "nchar_character_set_name": true,
+     "network_type": true,
+     "option_group_name": true,
+     "performance_insights_kms_key_id": true,
+     "performance_insights_retention_period": true,
+     "port": true,
+     "replica_mode": true,
+     "replicas": true,
+     "resource_id": true,
+     "restore_to_point_in_time": [],
+     "s3_import": [],
+     "snapshot_identifier": true,
+     "status": true,
+     "storage_throughput": true,
+     "tags_all": {},
+     "timezone": true,
+     "upgrade_rollout_order": true,
+     "vpc_security_group_ids": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "blue_green_update": [],
+     "enabled_cloudwatch_logs_exports": [
+      false
+     ],
+     "listener_endpoint": [],
+     "master_user_secret": [],
+     "password": true,
+     "password_wo": true,
+     "replicas": [],
+     "restore_to_point_in_time": [],
+     "s3_import": [],
+     "tags_all": {},
+     "vpc_security_group_ids": []
+    },
+    "after_identity": {
+     "account_id": null,
+     "identifier": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_db_parameter_group.pg",
+   "mode": "managed",
+   "type": "aws_db_parameter_group",
+   "name": "pg",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "description": "Managed by Terraform",
+     "family": "postgres16",
+     "name": "kk-checkin-pg16",
+     "parameter": [
+      {
+       "apply_method": "immediate",
+       "name": "log_connections",
+       "value": "1"
+      },
+      {
+       "apply_method": "pending-reboot",
+       "name": "rds.force_ssl",
+       "value": "1"
+      }
+     ],
+     "region": "ap-southeast-2",
+     "skip_destroy": false,
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     }
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "name_prefix": true,
+     "parameter": [
+      {},
+      {}
+     ],
+     "tags_all": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "parameter": [
+      {},
+      {}
+     ],
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_db_subnet_group.main",
+   "mode": "managed",
+   "type": "aws_db_subnet_group",
+   "name": "main",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "description": "Managed by Terraform",
+     "name": "kk-checkin-db",
+     "region": "ap-southeast-2",
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     }
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "name_prefix": true,
+     "subnet_ids": true,
+     "supported_network_types": true,
+     "tags_all": {},
+     "vpc_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "subnet_ids": [],
+     "supported_network_types": [],
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_default_security_group.default",
+   "mode": "managed",
+   "type": "aws_default_security_group",
+   "name": "default",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "region": "ap-southeast-2",
+     "revoke_rules_on_delete": false,
+     "tags": {
+      "Name": "kk-checkin-default-sg-locked"
+     },
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Name": "kk-checkin-default-sg-locked",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     }
+    },
+    "after_unknown": {
+     "arn": true,
+     "description": true,
+     "egress": true,
+     "id": true,
+     "ingress": true,
+     "name": true,
+     "name_prefix": true,
+     "owner_id": true,
+     "tags": {},
+     "tags_all": {},
+     "vpc_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "egress": [],
+     "ingress": [],
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_ecr_repository.app",
+   "mode": "managed",
+   "type": "aws_ecr_repository",
+   "name": "app",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "encryption_configuration": [],
+     "force_delete": true,
+     "image_scanning_configuration": [
+      {
+       "scan_on_push": true
+      }
+     ],
+     "image_tag_mutability": "IMMUTABLE",
+     "image_tag_mutability_exclusion_filter": [],
+     "name": "kk-checkin",
+     "region": "ap-southeast-2",
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "timeouts": null
+    },
+    "after_unknown": {
+     "arn": true,
+     "encryption_configuration": [],
+     "id": true,
+     "image_scanning_configuration": [
+      {}
+     ],
+     "image_tag_mutability_exclusion_filter": [],
+     "registry_id": true,
+     "repository_url": true,
+     "tags_all": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "encryption_configuration": [],
+     "image_scanning_configuration": [
+      {}
+     ],
+     "image_tag_mutability_exclusion_filter": [],
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_eip.nat",
+   "mode": "managed",
+   "type": "aws_eip",
+   "name": "nat",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "address": null,
+     "associate_with_private_ip": null,
+     "customer_owned_ipv4_pool": null,
+     "domain": "vpc",
+     "region": "ap-southeast-2",
+     "tags": {
+      "Name": "kk-checkin-nat-eip"
+     },
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Name": "kk-checkin-nat-eip",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "timeouts": null
+    },
+    "after_unknown": {
+     "allocation_id": true,
+     "arn": true,
+     "association_id": true,
+     "carrier_ip": true,
+     "customer_owned_ip": true,
+     "id": true,
+     "instance": true,
+     "ipam_pool_id": true,
+     "network_border_group": true,
+     "network_interface": true,
+     "private_dns": true,
+     "private_ip": true,
+     "ptr_record": true,
+     "public_dns": true,
+     "public_ip": true,
+     "public_ipv4_pool": true,
+     "tags": {},
+     "tags_all": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_elasticache_replication_group.main",
+   "mode": "managed",
+   "type": "aws_elasticache_replication_group",
+   "name": "main",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "apply_immediately": true,
+     "at_rest_encryption_enabled": "true",
+     "auth_token": null,
+     "auth_token_update_strategy": null,
+     "auth_token_wo": null,
+     "auth_token_wo_version": null,
+     "automatic_failover_enabled": false,
+     "description": "stats cache for kk-checkin",
+     "engine": "redis",
+     "engine_version": "7.1",
+     "final_snapshot_identifier": null,
+     "kms_key_id": null,
+     "log_delivery_configuration": [],
+     "multi_az_enabled": false,
+     "node_type": "cache.t4g.micro",
+     "notification_topic_arn": null,
+     "num_cache_clusters": 1,
+     "port": 6379,
+     "preferred_cache_cluster_azs": null,
+     "region": "ap-southeast-2",
+     "replication_group_id": "kk-checkin-cache",
+     "snapshot_arns": null,
+     "snapshot_name": null,
+     "snapshot_retention_limit": null,
+     "subnet_group_name": "kk-checkin-cache",
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "timeouts": null,
+     "transit_encryption_enabled": true,
+     "user_group_ids": null
+    },
+    "after_unknown": {
+     "arn": true,
+     "auto_minor_version_upgrade": true,
+     "cluster_enabled": true,
+     "cluster_mode": true,
+     "configuration_endpoint_address": true,
+     "data_tiering_enabled": true,
+     "durability": true,
+     "engine_version_actual": true,
+     "global_replication_group_id": true,
+     "id": true,
+     "ip_discovery": true,
+     "log_delivery_configuration": [],
+     "maintenance_window": true,
+     "member_clusters": true,
+     "network_type": true,
+     "node_group_configuration": true,
+     "num_node_groups": true,
+     "parameter_group_name": true,
+     "primary_endpoint_address": true,
+     "reader_endpoint_address": true,
+     "replicas_per_node_group": true,
+     "security_group_ids": true,
+     "security_group_names": true,
+     "snapshot_window": true,
+     "tags_all": {},
+     "transit_encryption_mode": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "auth_token": true,
+     "auth_token_wo": true,
+     "log_delivery_configuration": [],
+     "member_clusters": [],
+     "node_group_configuration": [],
+     "security_group_ids": [],
+     "security_group_names": [],
+     "tags_all": {}
+    }
+   }
+  },
+  {
+   "address": "aws_elasticache_subnet_group.main",
+   "mode": "managed",
+   "type": "aws_elasticache_subnet_group",
+   "name": "main",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "description": "Managed by Terraform",
+     "name": "kk-checkin-cache",
+     "region": "ap-southeast-2",
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     }
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "subnet_ids": true,
+     "tags_all": {},
+     "vpc_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "subnet_ids": [],
+     "tags_all": {}
+    }
+   }
+  },
+  {
+   "address": "aws_flow_log.vpc[0]",
+   "mode": "managed",
+   "type": "aws_flow_log",
+   "name": "vpc",
+   "index": 0,
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "deliver_cross_account_role": null,
+     "destination_options": [],
+     "eni_id": null,
+     "log_destination_type": "cloud-watch-logs",
+     "max_aggregation_interval": 60,
+     "region": "ap-southeast-2",
+     "regional_nat_gateway_id": null,
+     "subnet_id": null,
+     "tag_field_specification": [],
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "traffic_type": "ALL",
+     "transit_gateway_attachment_id": null,
+     "transit_gateway_id": null
+    },
+    "after_unknown": {
+     "arn": true,
+     "destination_options": [],
+     "iam_role_arn": true,
+     "id": true,
+     "log_destination": true,
+     "log_format": true,
+     "tag_field_specification": [],
+     "tags_all": {},
+     "vpc_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "destination_options": [],
+     "tag_field_specification": [],
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_iam_instance_profile.app",
+   "mode": "managed",
+   "type": "aws_iam_instance_profile",
+   "name": "app",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "name": "kk-checkin-app",
+     "path": "/",
+     "role": "kk-checkin-app",
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     }
+    },
+    "after_unknown": {
+     "arn": true,
+     "create_date": true,
+     "id": true,
+     "name_prefix": true,
+     "tags_all": {},
+     "unique_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null
+    }
+   }
+  },
+  {
+   "address": "aws_iam_role.app",
+   "mode": "managed",
+   "type": "aws_iam_role",
+   "name": "app",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+     "description": null,
+     "force_detach_policies": false,
+     "max_session_duration": 3600,
+     "name": "kk-checkin-app",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     }
+    },
+    "after_unknown": {
+     "arn": true,
+     "create_date": true,
+     "id": true,
+     "inline_policy": true,
+     "managed_policy_arns": true,
+     "name_prefix": true,
+     "tags_all": {},
+     "unique_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "inline_policy": [],
+     "managed_policy_arns": [],
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null
+    }
+   }
+  },
+  {
+   "address": "aws_iam_role.flow[0]",
+   "mode": "managed",
+   "type": "aws_iam_role",
+   "name": "flow",
+   "index": 0,
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"vpc-flow-logs.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+     "description": null,
+     "force_detach_policies": false,
+     "max_session_duration": 3600,
+     "name": "kk-checkin-flow-logs",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     }
+    },
+    "after_unknown": {
+     "arn": true,
+     "create_date": true,
+     "id": true,
+     "inline_policy": true,
+     "managed_policy_arns": true,
+     "name_prefix": true,
+     "tags_all": {},
+     "unique_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "inline_policy": [],
+     "managed_policy_arns": [],
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null
+    }
+   }
+  },
+  {
+   "address": "aws_iam_role_policy.app",
+   "mode": "managed",
+   "type": "aws_iam_role_policy",
+   "name": "app",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "name": "app-least-privilege"
+    },
+    "after_unknown": {
+     "id": true,
+     "name_prefix": true,
+     "policy": true,
+     "role": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {},
+    "after_identity": {
+     "account_id": null,
+     "name": null,
+     "role": null
+    }
+   }
+  },
+  {
+   "address": "aws_iam_role_policy.flow[0]",
+   "mode": "managed",
+   "type": "aws_iam_role_policy",
+   "name": "flow",
+   "index": 0,
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "name": "write-flow-logs"
+    },
+    "after_unknown": {
+     "id": true,
+     "name_prefix": true,
+     "policy": true,
+     "role": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {},
+    "after_identity": {
+     "account_id": null,
+     "name": null,
+     "role": null
+    }
+   }
+  },
+  {
+   "address": "aws_iam_role_policy_attachment.ssm",
+   "mode": "managed",
+   "type": "aws_iam_role_policy_attachment",
+   "name": "ssm",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "policy_arn": "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+     "role": "kk-checkin-app"
+    },
+    "after_unknown": {
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {},
+    "after_identity": {
+     "account_id": null,
+     "policy_arn": null,
+     "role": null
+    }
+   }
+  },
+  {
+   "address": "aws_internet_gateway.main",
+   "mode": "managed",
+   "type": "aws_internet_gateway",
+   "name": "main",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "region": "ap-southeast-2",
+     "tags": {
+      "Name": "kk-checkin-igw"
+     },
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Name": "kk-checkin-igw",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "timeouts": null
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "owner_id": true,
+     "tags": {},
+     "tags_all": {},
+     "vpc_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_launch_template.app",
+   "mode": "managed",
+   "type": "aws_launch_template",
+   "name": "app",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "block_device_mappings": [
+      {
+       "device_name": "/dev/xvda",
+       "ebs": [
+        {
+         "delete_on_termination": null,
+         "encrypted": "true",
+         "kms_key_id": null,
+         "snapshot_id": null,
+         "volume_size": 30,
+         "volume_type": "gp3"
+        }
+       ],
+       "no_device": null,
+       "virtual_name": null
+      }
+     ],
+     "capacity_reservation_specification": [],
+     "cpu_options": [],
+     "credit_specification": [],
+     "description": null,
+     "disable_api_stop": null,
+     "disable_api_termination": null,
+     "ebs_optimized": null,
+     "enclave_options": [],
+     "hibernation_options": [],
+     "iam_instance_profile": [
+      {
+       "name": null
+      }
+     ],
+     "image_id": "ami-0956c0e8f810294ef",
+     "instance_initiated_shutdown_behavior": null,
+     "instance_market_options": [],
+     "instance_requirements": [],
+     "instance_type": "m5.4xlarge",
+     "kernel_id": null,
+     "key_name": null,
+     "license_specification": [],
+     "maintenance_options": [],
+     "metadata_options": [
+      {
+       "http_endpoint": "enabled",
+       "http_put_response_hop_limit": 2,
+       "http_tokens": "required"
+      }
+     ],
+     "monitoring": [
+      {
+       "enabled": true
+      }
+     ],
+     "name_prefix": "kk-checkin-app-",
+     "network_interfaces": [],
+     "network_performance_options": [],
+     "placement": [],
+     "private_dns_name_options": [],
+     "ram_disk_id": null,
+     "region": "ap-southeast-2",
+     "secondary_interfaces": [],
+     "security_group_names": null,
+     "tag_specifications": [
+      {
+       "resource_type": "instance",
+       "tags": {
+        "Name": "kk-checkin-app"
+       }
+      },
+      {
+       "resource_type": "volume",
+       "tags": {
+        "Name": "kk-checkin-app"
+       }
+      }
+     ],
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "update_default_version": null
+    },
+    "after_unknown": {
+     "arn": true,
+     "block_device_mappings": [
+      {
+       "ebs": [
+        {
+         "iops": true,
+         "throughput": true,
+         "volume_initialization_rate": true
+        }
+       ]
+      }
+     ],
+     "capacity_reservation_specification": [],
+     "cpu_options": [],
+     "credit_specification": [],
+     "default_version": true,
+     "enclave_options": [],
+     "hibernation_options": [],
+     "iam_instance_profile": [
+      {
+       "arn": true
+      }
+     ],
+     "id": true,
+     "instance_market_options": [],
+     "instance_requirements": [],
+     "latest_version": true,
+     "license_specification": [],
+     "maintenance_options": [],
+     "metadata_options": [
+      {
+       "http_protocol_ipv6": true,
+       "instance_metadata_tags": true
+      }
+     ],
+     "monitoring": [
+      {}
+     ],
+     "name": true,
+     "network_interfaces": [],
+     "network_performance_options": [],
+     "placement": [],
+     "private_dns_name_options": [],
+     "secondary_interfaces": [],
+     "tag_specifications": [
+      {
+       "tags": {}
+      },
+      {
+       "tags": {}
+      }
+     ],
+     "tags_all": {},
+     "user_data": true,
+     "vpc_security_group_ids": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "block_device_mappings": [
+      {
+       "ebs": [
+        {}
+       ]
+      }
+     ],
+     "capacity_reservation_specification": [],
+     "cpu_options": [],
+     "credit_specification": [],
+     "enclave_options": [],
+     "hibernation_options": [],
+     "iam_instance_profile": [
+      {}
+     ],
+     "image_id": true,
+     "instance_market_options": [],
+     "instance_requirements": [],
+     "license_specification": [],
+     "maintenance_options": [],
+     "metadata_options": [
+      {}
+     ],
+     "monitoring": [
+      {}
+     ],
+     "network_interfaces": [],
+     "network_performance_options": [],
+     "placement": [],
+     "private_dns_name_options": [],
+     "secondary_interfaces": [],
+     "tag_specifications": [
+      {
+       "tags": {}
+      },
+      {
+       "tags": {}
+      }
+     ],
+     "tags_all": {},
+     "vpc_security_group_ids": []
+    },
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_lb.app",
+   "mode": "managed",
+   "type": "aws_lb",
+   "name": "app",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "access_logs": [
+      {
+       "enabled": true,
+       "prefix": null
+      }
+     ],
+     "client_keep_alive": 3600,
+     "connection_logs": [],
+     "customer_owned_ipv4_pool": null,
+     "desync_mitigation_mode": "defensive",
+     "dns_record_client_routing_policy": null,
+     "drop_invalid_header_fields": true,
+     "enable_cross_zone_load_balancing": null,
+     "enable_deletion_protection": false,
+     "enable_http2": true,
+     "enable_tls_version_and_cipher_suite_headers": false,
+     "enable_waf_fail_open": false,
+     "enable_xff_client_port": false,
+     "enable_zonal_shift": false,
+     "health_check_logs": [],
+     "idle_timeout": 30,
+     "ipam_pools": [],
+     "load_balancer_type": "application",
+     "minimum_load_balancer_capacity": [],
+     "name": "kk-checkin-alb",
+     "preserve_host_header": false,
+     "region": "ap-southeast-2",
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "timeouts": null,
+     "xff_header_processing_mode": "append"
+    },
+    "after_unknown": {
+     "access_logs": [
+      {
+       "bucket": true
+      }
+     ],
+     "arn": true,
+     "arn_suffix": true,
+     "connection_logs": [],
+     "dns_name": true,
+     "enable_prefix_for_ipv6_source_nat": true,
+     "enforce_security_group_inbound_rules_on_private_link_traffic": true,
+     "health_check_logs": [],
+     "id": true,
+     "internal": true,
+     "ip_address_type": true,
+     "ipam_pools": [],
+     "minimum_load_balancer_capacity": [],
+     "name_prefix": true,
+     "secondary_ips_auto_assigned_per_subnet": true,
+     "security_groups": true,
+     "subnet_mapping": true,
+     "subnets": true,
+     "tags_all": {},
+     "vpc_id": true,
+     "zone_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "access_logs": [
+      {}
+     ],
+     "connection_logs": [],
+     "health_check_logs": [],
+     "ipam_pools": [],
+     "minimum_load_balancer_capacity": [],
+     "security_groups": [],
+     "subnet_mapping": [],
+     "subnets": [],
+     "tags_all": {}
+    },
+    "after_identity": {
+     "arn": null
+    }
+   }
+  },
+  {
+   "address": "aws_lb_listener.http",
+   "mode": "managed",
+   "type": "aws_lb_listener",
+   "name": "http",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "alpn_policy": null,
+     "certificate_arn": null,
+     "default_action": [
+      {
+       "authenticate_cognito": [],
+       "authenticate_oidc": [],
+       "fixed_response": [],
+       "forward": [],
+       "jwt_validation": [],
+       "redirect": [],
+       "type": "forward"
+      }
+     ],
+     "port": 80,
+     "protocol": "HTTP",
+     "region": "ap-southeast-2",
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "timeouts": null
+    },
+    "after_unknown": {
+     "arn": true,
+     "default_action": [
+      {
+       "authenticate_cognito": [],
+       "authenticate_oidc": [],
+       "fixed_response": [],
+       "forward": [],
+       "jwt_validation": [],
+       "order": true,
+       "redirect": [],
+       "target_group_arn": true
+      }
+     ],
+     "id": true,
+     "load_balancer_arn": true,
+     "mutual_authentication": true,
+     "routing_http_request_x_amzn_mtls_clientcert_header_name": true,
+     "routing_http_request_x_amzn_mtls_clientcert_issuer_header_name": true,
+     "routing_http_request_x_amzn_mtls_clientcert_leaf_header_name": true,
+     "routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name": true,
+     "routing_http_request_x_amzn_mtls_clientcert_subject_header_name": true,
+     "routing_http_request_x_amzn_mtls_clientcert_validity_header_name": true,
+     "routing_http_request_x_amzn_tls_cipher_suite_header_name": true,
+     "routing_http_request_x_amzn_tls_version_header_name": true,
+     "routing_http_response_access_control_allow_credentials_header_value": true,
+     "routing_http_response_access_control_allow_headers_header_value": true,
+     "routing_http_response_access_control_allow_methods_header_value": true,
+     "routing_http_response_access_control_allow_origin_header_value": true,
+     "routing_http_response_access_control_expose_headers_header_value": true,
+     "routing_http_response_access_control_max_age_header_value": true,
+     "routing_http_response_content_security_policy_header_value": true,
+     "routing_http_response_server_enabled": true,
+     "routing_http_response_strict_transport_security_header_value": true,
+     "routing_http_response_x_content_type_options_header_value": true,
+     "routing_http_response_x_frame_options_header_value": true,
+     "ssl_policy": true,
+     "tags_all": {},
+     "tcp_idle_timeout_seconds": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "default_action": [
+      {
+       "authenticate_cognito": [],
+       "authenticate_oidc": [],
+       "fixed_response": [],
+       "forward": [],
+       "jwt_validation": [],
+       "redirect": []
+      }
+     ],
+     "mutual_authentication": [],
+     "tags_all": {}
+    },
+    "after_identity": {
+     "arn": null
+    }
+   }
+  },
+  {
+   "address": "aws_lb_target_group.app",
+   "mode": "managed",
+   "type": "aws_lb_target_group",
+   "name": "app",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "deregistration_delay": "10",
+     "health_check": [
+      {
+       "enabled": true,
+       "healthy_threshold": 2,
+       "interval": 10,
+       "matcher": "200",
+       "path": "/healthz",
+       "port": "traffic-port",
+       "protocol": "HTTP",
+       "timeout": 5,
+       "unhealthy_threshold": 2
+      }
+     ],
+     "lambda_multi_value_headers_enabled": false,
+     "name": "kk-checkin-app",
+     "port": 8000,
+     "protocol": "HTTP",
+     "proxy_protocol_v2": false,
+     "region": "ap-southeast-2",
+     "slow_start": 0,
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "target_control_port": null,
+     "target_type": "instance"
+    },
+    "after_unknown": {
+     "arn": true,
+     "arn_suffix": true,
+     "connection_termination": true,
+     "health_check": [
+      {}
+     ],
+     "id": true,
+     "ip_address_type": true,
+     "load_balancer_arns": true,
+     "load_balancing_algorithm_type": true,
+     "load_balancing_anomaly_mitigation": true,
+     "load_balancing_cross_zone_enabled": true,
+     "name_prefix": true,
+     "preserve_client_ip": true,
+     "protocol_version": true,
+     "stickiness": true,
+     "tags_all": {},
+     "target_failover": true,
+     "target_group_health": true,
+     "target_health_state": true,
+     "vpc_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "health_check": [
+      {}
+     ],
+     "load_balancer_arns": [],
+     "stickiness": [],
+     "tags_all": {},
+     "target_failover": [],
+     "target_group_health": [],
+     "target_health_state": []
+    },
+    "after_identity": {
+     "arn": null
+    }
+   }
+  },
+  {
+   "address": "aws_nat_gateway.main",
+   "mode": "managed",
+   "type": "aws_nat_gateway",
+   "name": "main",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "availability_zone_address": [],
+     "connectivity_type": "public",
+     "region": "ap-southeast-2",
+     "tags": {
+      "Name": "kk-checkin-nat"
+     },
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Name": "kk-checkin-nat",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "timeouts": null
+    },
+    "after_unknown": {
+     "allocation_id": true,
+     "association_id": true,
+     "auto_provision_zones": true,
+     "auto_scaling_ips": true,
+     "availability_mode": true,
+     "availability_zone_address": [],
+     "id": true,
+     "network_interface_id": true,
+     "private_ip": true,
+     "public_ip": true,
+     "regional_nat_gateway_address": true,
+     "regional_nat_gateway_auto_mode": true,
+     "route_table_id": true,
+     "secondary_allocation_ids": true,
+     "secondary_private_ip_address_count": true,
+     "secondary_private_ip_addresses": true,
+     "subnet_id": true,
+     "tags": {},
+     "tags_all": {},
+     "vpc_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "availability_zone_address": [],
+     "regional_nat_gateway_address": [],
+     "secondary_allocation_ids": [],
+     "secondary_private_ip_addresses": [],
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_route_table.app",
+   "mode": "managed",
+   "type": "aws_route_table",
+   "name": "app",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "region": "ap-southeast-2",
+     "route": [
+      {
+       "carrier_gateway_id": "",
+       "cidr_block": "0.0.0.0/0",
+       "core_network_arn": "",
+       "destination_prefix_list_id": "",
+       "egress_only_gateway_id": "",
+       "gateway_id": "",
+       "ipv6_cidr_block": "",
+       "local_gateway_id": "",
+       "network_interface_id": "",
+       "odb_network_arn": "",
+       "transit_gateway_id": "",
+       "vpc_endpoint_id": "",
+       "vpc_peering_connection_id": ""
+      }
+     ],
+     "tags": {
+      "Name": "kk-checkin-rt-app"
+     },
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Name": "kk-checkin-rt-app",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "timeouts": null
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "owner_id": true,
+     "propagating_vgws": true,
+     "route": [
+      {
+       "nat_gateway_id": true
+      }
+     ],
+     "tags": {},
+     "tags_all": {},
+     "vpc_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "propagating_vgws": [],
+     "route": [
+      {}
+     ],
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_route_table.db",
+   "mode": "managed",
+   "type": "aws_route_table",
+   "name": "db",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "region": "ap-southeast-2",
+     "tags": {
+      "Name": "kk-checkin-rt-db"
+     },
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Name": "kk-checkin-rt-db",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "timeouts": null
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "owner_id": true,
+     "propagating_vgws": true,
+     "route": true,
+     "tags": {},
+     "tags_all": {},
+     "vpc_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "propagating_vgws": [],
+     "route": [],
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_route_table.public",
+   "mode": "managed",
+   "type": "aws_route_table",
+   "name": "public",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "region": "ap-southeast-2",
+     "route": [
+      {
+       "carrier_gateway_id": "",
+       "cidr_block": "0.0.0.0/0",
+       "core_network_arn": "",
+       "destination_prefix_list_id": "",
+       "egress_only_gateway_id": "",
+       "ipv6_cidr_block": "",
+       "local_gateway_id": "",
+       "nat_gateway_id": "",
+       "network_interface_id": "",
+       "odb_network_arn": "",
+       "transit_gateway_id": "",
+       "vpc_endpoint_id": "",
+       "vpc_peering_connection_id": ""
+      }
+     ],
+     "tags": {
+      "Name": "kk-checkin-rt-public"
+     },
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Name": "kk-checkin-rt-public",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "timeouts": null
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "owner_id": true,
+     "propagating_vgws": true,
+     "route": [
+      {
+       "gateway_id": true
+      }
+     ],
+     "tags": {},
+     "tags_all": {},
+     "vpc_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "propagating_vgws": [],
+     "route": [
+      {}
+     ],
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_route_table_association.app[0]",
+   "mode": "managed",
+   "type": "aws_route_table_association",
+   "name": "app",
+   "index": 0,
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "gateway_id": null,
+     "region": "ap-southeast-2",
+     "timeouts": null
+    },
+    "after_unknown": {
+     "id": true,
+     "route_table_id": true,
+     "subnet_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {},
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_route_table_association.app[1]",
+   "mode": "managed",
+   "type": "aws_route_table_association",
+   "name": "app",
+   "index": 1,
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "gateway_id": null,
+     "region": "ap-southeast-2",
+     "timeouts": null
+    },
+    "after_unknown": {
+     "id": true,
+     "route_table_id": true,
+     "subnet_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {},
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_route_table_association.db[0]",
+   "mode": "managed",
+   "type": "aws_route_table_association",
+   "name": "db",
+   "index": 0,
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "gateway_id": null,
+     "region": "ap-southeast-2",
+     "timeouts": null
+    },
+    "after_unknown": {
+     "id": true,
+     "route_table_id": true,
+     "subnet_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {},
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_route_table_association.db[1]",
+   "mode": "managed",
+   "type": "aws_route_table_association",
+   "name": "db",
+   "index": 1,
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "gateway_id": null,
+     "region": "ap-southeast-2",
+     "timeouts": null
+    },
+    "after_unknown": {
+     "id": true,
+     "route_table_id": true,
+     "subnet_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {},
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_route_table_association.public[0]",
+   "mode": "managed",
+   "type": "aws_route_table_association",
+   "name": "public",
+   "index": 0,
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "gateway_id": null,
+     "region": "ap-southeast-2",
+     "timeouts": null
+    },
+    "after_unknown": {
+     "id": true,
+     "route_table_id": true,
+     "subnet_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {},
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_route_table_association.public[1]",
+   "mode": "managed",
+   "type": "aws_route_table_association",
+   "name": "public",
+   "index": 1,
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "gateway_id": null,
+     "region": "ap-southeast-2",
+     "timeouts": null
+    },
+    "after_unknown": {
+     "id": true,
+     "route_table_id": true,
+     "subnet_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {},
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_s3_bucket.alb_logs",
+   "mode": "managed",
+   "type": "aws_s3_bucket",
+   "name": "alb_logs",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "bucket_prefix": "kk-checkin-alb-logs-",
+     "force_destroy": true,
+     "region": "ap-southeast-2",
+     "tags": null,
+     "tags_all": {
+      "Project": "kk-checkin"
+     },
+     "timeouts": null
+    },
+    "after_unknown": {
+     "acceleration_status": true,
+     "acl": true,
+     "arn": true,
+     "bucket": true,
+     "bucket_domain_name": true,
+     "bucket_namespace": true,
+     "bucket_region": true,
+     "bucket_regional_domain_name": true,
+     "cors_rule": true,
+     "grant": true,
+     "hosted_zone_id": true,
+     "id": true,
+     "lifecycle_rule": true,
+     "logging": true,
+     "object_lock_configuration": true,
+     "object_lock_enabled": true,
+     "policy": true,
+     "replication_configuration": true,
+     "request_payer": true,
+     "server_side_encryption_configuration": true,
+     "tags_all": {},
+     "versioning": true,
+     "website": true,
+     "website_domain": true,
+     "website_endpoint": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "cors_rule": [],
+     "grant": [],
+     "lifecycle_rule": [],
+     "logging": [],
+     "object_lock_configuration": [],
+     "replication_configuration": [],
+     "server_side_encryption_configuration": [],
+     "tags_all": {},
+     "versioning": [],
+     "website": []
+    },
+    "after_identity": {
+     "account_id": null,
+     "bucket": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_s3_bucket_lifecycle_configuration.alb_logs",
+   "mode": "managed",
+   "type": "aws_s3_bucket_lifecycle_configuration",
+   "name": "alb_logs",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "region": "ap-southeast-2",
+     "rule": [
+      {
+       "abort_incomplete_multipart_upload": [
+        {
+         "days_after_initiation": 1
+        }
+       ],
+       "expiration": [
+        {
+         "date": null,
+         "days": 30,
+         "expired_object_delete_marker": false
+        }
+       ],
+       "filter": [
+        {
+         "and": [],
+         "object_size_greater_than": null,
+         "object_size_less_than": null,
+         "prefix": "",
+         "tag": []
+        }
+       ],
+       "id": "expire-30d",
+       "noncurrent_version_expiration": [],
+       "noncurrent_version_transition": [],
+       "prefix": "",
+       "status": "Enabled",
+       "transition": []
+      }
+     ],
+     "timeouts": null,
+     "transition_default_minimum_object_size": "all_storage_classes_128K"
+    },
+    "after_unknown": {
+     "bucket": true,
+     "expected_bucket_owner": true,
+     "id": true,
+     "rule": [
+      {
+       "abort_incomplete_multipart_upload": [
+        {}
+       ],
+       "expiration": [
+        {}
+       ],
+       "filter": [
+        {
+         "and": [],
+         "tag": []
+        }
+       ],
+       "noncurrent_version_expiration": [],
+       "noncurrent_version_transition": [],
+       "transition": []
+      }
+     ]
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "rule": [
+      {
+       "abort_incomplete_multipart_upload": [
+        {}
+       ],
+       "expiration": [
+        {}
+       ],
+       "filter": [
+        {
+         "and": [],
+         "tag": []
+        }
+       ],
+       "noncurrent_version_expiration": [],
+       "noncurrent_version_transition": [],
+       "transition": []
+      }
+     ]
+    }
+   }
+  },
+  {
+   "address": "aws_s3_bucket_policy.alb_logs",
+   "mode": "managed",
+   "type": "aws_s3_bucket_policy",
+   "name": "alb_logs",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "region": "ap-southeast-2"
+    },
+    "after_unknown": {
+     "bucket": true,
+     "id": true,
+     "policy": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {},
+    "after_identity": {
+     "account_id": null,
+     "bucket": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_s3_bucket_public_access_block.alb_logs",
+   "mode": "managed",
+   "type": "aws_s3_bucket_public_access_block",
+   "name": "alb_logs",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "block_public_acls": true,
+     "block_public_policy": true,
+     "ignore_public_acls": true,
+     "region": "ap-southeast-2",
+     "restrict_public_buckets": true,
+     "skip_destroy": null
+    },
+    "after_unknown": {
+     "bucket": true,
+     "id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {},
+    "after_identity": {
+     "account_id": null,
+     "bucket": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_s3_bucket_server_side_encryption_configuration.alb_logs",
+   "mode": "managed",
+   "type": "aws_s3_bucket_server_side_encryption_configuration",
+   "name": "alb_logs",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "expected_bucket_owner": null,
+     "region": "ap-southeast-2",
+     "rule": [
+      {
+       "apply_server_side_encryption_by_default": [
+        {
+         "sse_algorithm": "AES256"
+        }
+       ]
+      }
+     ]
+    },
+    "after_unknown": {
+     "bucket": true,
+     "id": true,
+     "rule": [
+      {
+       "apply_server_side_encryption_by_default": [
+        {
+         "kms_master_key_id": true
+        }
+       ],
+       "blocked_encryption_types": true,
+       "bucket_key_enabled": true
+      }
+     ]
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "rule": [
+      {
+       "apply_server_side_encryption_by_default": [
+        {}
+       ],
+       "blocked_encryption_types": []
+      }
+     ]
+    },
+    "after_identity": {
+     "account_id": null,
+     "bucket": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_security_group.alb",
+   "mode": "managed",
+   "type": "aws_security_group",
+   "name": "alb",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "description": "ALB: only entry point from users",
+     "name": "kk-checkin-alb",
+     "region": "ap-southeast-2",
+     "revoke_rules_on_delete": false,
+     "tags": {
+      "Name": "kk-checkin-alb-sg"
+     },
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Name": "kk-checkin-alb-sg",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "timeouts": null
+    },
+    "after_unknown": {
+     "arn": true,
+     "egress": true,
+     "id": true,
+     "ingress": true,
+     "name_prefix": true,
+     "owner_id": true,
+     "tags": {},
+     "tags_all": {},
+     "vpc_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "egress": [],
+     "ingress": [],
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_security_group.app",
+   "mode": "managed",
+   "type": "aws_security_group",
+   "name": "app",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "description": "App servers: reachable only from ALB",
+     "name": "kk-checkin-app",
+     "region": "ap-southeast-2",
+     "revoke_rules_on_delete": false,
+     "tags": {
+      "Name": "kk-checkin-app-sg"
+     },
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Name": "kk-checkin-app-sg",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "timeouts": null
+    },
+    "after_unknown": {
+     "arn": true,
+     "egress": true,
+     "id": true,
+     "ingress": true,
+     "name_prefix": true,
+     "owner_id": true,
+     "tags": {},
+     "tags_all": {},
+     "vpc_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "egress": [],
+     "ingress": [],
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_security_group.db",
+   "mode": "managed",
+   "type": "aws_security_group",
+   "name": "db",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "description": "RDS: reachable only from app servers",
+     "name": "kk-checkin-db",
+     "region": "ap-southeast-2",
+     "revoke_rules_on_delete": false,
+     "tags": {
+      "Name": "kk-checkin-db-sg"
+     },
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Name": "kk-checkin-db-sg",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "timeouts": null
+    },
+    "after_unknown": {
+     "arn": true,
+     "egress": true,
+     "id": true,
+     "ingress": true,
+     "name_prefix": true,
+     "owner_id": true,
+     "tags": {},
+     "tags_all": {},
+     "vpc_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "egress": [],
+     "ingress": [],
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_security_group.redis",
+   "mode": "managed",
+   "type": "aws_security_group",
+   "name": "redis",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "description": "ElastiCache: reachable only from app servers",
+     "name": "kk-checkin-redis",
+     "region": "ap-southeast-2",
+     "revoke_rules_on_delete": false,
+     "tags": {
+      "Name": "kk-checkin-redis-sg"
+     },
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Name": "kk-checkin-redis-sg",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "timeouts": null
+    },
+    "after_unknown": {
+     "arn": true,
+     "egress": true,
+     "id": true,
+     "ingress": true,
+     "name_prefix": true,
+     "owner_id": true,
+     "tags": {},
+     "tags_all": {},
+     "vpc_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "egress": [],
+     "ingress": [],
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_sns_topic.alerts",
+   "mode": "managed",
+   "type": "aws_sns_topic",
+   "name": "alerts",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "application_failure_feedback_role_arn": null,
+     "application_success_feedback_role_arn": null,
+     "application_success_feedback_sample_rate": null,
+     "archive_policy": null,
+     "content_based_deduplication": false,
+     "delivery_policy": null,
+     "display_name": null,
+     "fifo_topic": false,
+     "firehose_failure_feedback_role_arn": null,
+     "firehose_success_feedback_role_arn": null,
+     "firehose_success_feedback_sample_rate": null,
+     "http_failure_feedback_role_arn": null,
+     "http_success_feedback_role_arn": null,
+     "http_success_feedback_sample_rate": null,
+     "kms_master_key_id": null,
+     "lambda_failure_feedback_role_arn": null,
+     "lambda_success_feedback_role_arn": null,
+     "lambda_success_feedback_sample_rate": null,
+     "name": "kk-checkin-alerts",
+     "region": "ap-southeast-2",
+     "sqs_failure_feedback_role_arn": null,
+     "sqs_success_feedback_role_arn": null,
+     "sqs_success_feedback_sample_rate": null,
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     }
+    },
+    "after_unknown": {
+     "arn": true,
+     "beginning_archive_time": true,
+     "fifo_throughput_scope": true,
+     "id": true,
+     "maximum_message_size": true,
+     "name_prefix": true,
+     "owner": true,
+     "policy": true,
+     "signature_version": true,
+     "tags_all": {},
+     "tracing_config": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "tags_all": {}
+    },
+    "after_identity": {
+     "arn": null
+    }
+   }
+  },
+  {
+   "address": "aws_sns_topic_subscription.email[0]",
+   "mode": "managed",
+   "type": "aws_sns_topic_subscription",
+   "name": "email",
+   "index": 0,
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "confirmation_timeout_in_minutes": 1,
+     "delivery_policy": null,
+     "endpoint": "me@example.com",
+     "endpoint_auto_confirms": false,
+     "filter_policy": null,
+     "protocol": "email",
+     "raw_message_delivery": false,
+     "redrive_policy": null,
+     "region": "ap-southeast-2",
+     "replay_policy": null,
+     "subscription_role_arn": null
+    },
+    "after_unknown": {
+     "arn": true,
+     "confirmation_was_authenticated": true,
+     "filter_policy_scope": true,
+     "id": true,
+     "owner_id": true,
+     "pending_confirmation": true,
+     "topic_arn": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {},
+    "after_identity": {
+     "arn": null
+    }
+   }
+  },
+  {
+   "address": "aws_subnet.app[0]",
+   "mode": "managed",
+   "type": "aws_subnet",
+   "name": "app",
+   "index": 0,
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "assign_ipv6_address_on_creation": false,
+     "availability_zone": "ap-southeast-2a",
+     "cidr_block": "10.20.10.0/24",
+     "customer_owned_ipv4_pool": null,
+     "enable_dns64": false,
+     "enable_lni_at_device_index": null,
+     "enable_resource_name_dns_a_record_on_launch": false,
+     "enable_resource_name_dns_aaaa_record_on_launch": false,
+     "ipv4_ipam_pool_id": null,
+     "ipv4_netmask_length": null,
+     "ipv6_ipam_pool_id": null,
+     "ipv6_native": false,
+     "ipv6_netmask_length": null,
+     "map_customer_owned_ip_on_launch": null,
+     "map_public_ip_on_launch": false,
+     "outpost_arn": null,
+     "region": "ap-southeast-2",
+     "tags": {
+      "Name": "kk-checkin-app-ap-southeast-2a",
+      "Tier": "app"
+     },
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Name": "kk-checkin-app-ap-southeast-2a",
+      "Owner": "student",
+      "Project": "kk-checkin",
+      "Tier": "app"
+     },
+     "timeouts": null
+    },
+    "after_unknown": {
+     "arn": true,
+     "availability_zone_id": true,
+     "id": true,
+     "ipv6_cidr_block": true,
+     "ipv6_cidr_block_association_id": true,
+     "network_firewall_connectivity_type": true,
+     "owner_id": true,
+     "private_dns_hostname_type_on_launch": true,
+     "tags": {},
+     "tags_all": {},
+     "vpc_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_subnet.app[1]",
+   "mode": "managed",
+   "type": "aws_subnet",
+   "name": "app",
+   "index": 1,
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "assign_ipv6_address_on_creation": false,
+     "availability_zone": "ap-southeast-2b",
+     "cidr_block": "10.20.11.0/24",
+     "customer_owned_ipv4_pool": null,
+     "enable_dns64": false,
+     "enable_lni_at_device_index": null,
+     "enable_resource_name_dns_a_record_on_launch": false,
+     "enable_resource_name_dns_aaaa_record_on_launch": false,
+     "ipv4_ipam_pool_id": null,
+     "ipv4_netmask_length": null,
+     "ipv6_ipam_pool_id": null,
+     "ipv6_native": false,
+     "ipv6_netmask_length": null,
+     "map_customer_owned_ip_on_launch": null,
+     "map_public_ip_on_launch": false,
+     "outpost_arn": null,
+     "region": "ap-southeast-2",
+     "tags": {
+      "Name": "kk-checkin-app-ap-southeast-2b",
+      "Tier": "app"
+     },
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Name": "kk-checkin-app-ap-southeast-2b",
+      "Owner": "student",
+      "Project": "kk-checkin",
+      "Tier": "app"
+     },
+     "timeouts": null
+    },
+    "after_unknown": {
+     "arn": true,
+     "availability_zone_id": true,
+     "id": true,
+     "ipv6_cidr_block": true,
+     "ipv6_cidr_block_association_id": true,
+     "network_firewall_connectivity_type": true,
+     "owner_id": true,
+     "private_dns_hostname_type_on_launch": true,
+     "tags": {},
+     "tags_all": {},
+     "vpc_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_subnet.db[0]",
+   "mode": "managed",
+   "type": "aws_subnet",
+   "name": "db",
+   "index": 0,
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "assign_ipv6_address_on_creation": false,
+     "availability_zone": "ap-southeast-2a",
+     "cidr_block": "10.20.20.0/24",
+     "customer_owned_ipv4_pool": null,
+     "enable_dns64": false,
+     "enable_lni_at_device_index": null,
+     "enable_resource_name_dns_a_record_on_launch": false,
+     "enable_resource_name_dns_aaaa_record_on_launch": false,
+     "ipv4_ipam_pool_id": null,
+     "ipv4_netmask_length": null,
+     "ipv6_ipam_pool_id": null,
+     "ipv6_native": false,
+     "ipv6_netmask_length": null,
+     "map_customer_owned_ip_on_launch": null,
+     "map_public_ip_on_launch": false,
+     "outpost_arn": null,
+     "region": "ap-southeast-2",
+     "tags": {
+      "Name": "kk-checkin-db-ap-southeast-2a",
+      "Tier": "db"
+     },
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Name": "kk-checkin-db-ap-southeast-2a",
+      "Owner": "student",
+      "Project": "kk-checkin",
+      "Tier": "db"
+     },
+     "timeouts": null
+    },
+    "after_unknown": {
+     "arn": true,
+     "availability_zone_id": true,
+     "id": true,
+     "ipv6_cidr_block": true,
+     "ipv6_cidr_block_association_id": true,
+     "network_firewall_connectivity_type": true,
+     "owner_id": true,
+     "private_dns_hostname_type_on_launch": true,
+     "tags": {},
+     "tags_all": {},
+     "vpc_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_subnet.db[1]",
+   "mode": "managed",
+   "type": "aws_subnet",
+   "name": "db",
+   "index": 1,
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "assign_ipv6_address_on_creation": false,
+     "availability_zone": "ap-southeast-2b",
+     "cidr_block": "10.20.21.0/24",
+     "customer_owned_ipv4_pool": null,
+     "enable_dns64": false,
+     "enable_lni_at_device_index": null,
+     "enable_resource_name_dns_a_record_on_launch": false,
+     "enable_resource_name_dns_aaaa_record_on_launch": false,
+     "ipv4_ipam_pool_id": null,
+     "ipv4_netmask_length": null,
+     "ipv6_ipam_pool_id": null,
+     "ipv6_native": false,
+     "ipv6_netmask_length": null,
+     "map_customer_owned_ip_on_launch": null,
+     "map_public_ip_on_launch": false,
+     "outpost_arn": null,
+     "region": "ap-southeast-2",
+     "tags": {
+      "Name": "kk-checkin-db-ap-southeast-2b",
+      "Tier": "db"
+     },
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Name": "kk-checkin-db-ap-southeast-2b",
+      "Owner": "student",
+      "Project": "kk-checkin",
+      "Tier": "db"
+     },
+     "timeouts": null
+    },
+    "after_unknown": {
+     "arn": true,
+     "availability_zone_id": true,
+     "id": true,
+     "ipv6_cidr_block": true,
+     "ipv6_cidr_block_association_id": true,
+     "network_firewall_connectivity_type": true,
+     "owner_id": true,
+     "private_dns_hostname_type_on_launch": true,
+     "tags": {},
+     "tags_all": {},
+     "vpc_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_subnet.public[0]",
+   "mode": "managed",
+   "type": "aws_subnet",
+   "name": "public",
+   "index": 0,
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "assign_ipv6_address_on_creation": false,
+     "availability_zone": "ap-southeast-2a",
+     "cidr_block": "10.20.0.0/24",
+     "customer_owned_ipv4_pool": null,
+     "enable_dns64": false,
+     "enable_lni_at_device_index": null,
+     "enable_resource_name_dns_a_record_on_launch": false,
+     "enable_resource_name_dns_aaaa_record_on_launch": false,
+     "ipv4_ipam_pool_id": null,
+     "ipv4_netmask_length": null,
+     "ipv6_ipam_pool_id": null,
+     "ipv6_native": false,
+     "ipv6_netmask_length": null,
+     "map_customer_owned_ip_on_launch": null,
+     "map_public_ip_on_launch": false,
+     "outpost_arn": null,
+     "region": "ap-southeast-2",
+     "tags": {
+      "Name": "kk-checkin-public-ap-southeast-2a",
+      "Tier": "public"
+     },
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Name": "kk-checkin-public-ap-southeast-2a",
+      "Owner": "student",
+      "Project": "kk-checkin",
+      "Tier": "public"
+     },
+     "timeouts": null
+    },
+    "after_unknown": {
+     "arn": true,
+     "availability_zone_id": true,
+     "id": true,
+     "ipv6_cidr_block": true,
+     "ipv6_cidr_block_association_id": true,
+     "network_firewall_connectivity_type": true,
+     "owner_id": true,
+     "private_dns_hostname_type_on_launch": true,
+     "tags": {},
+     "tags_all": {},
+     "vpc_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_subnet.public[1]",
+   "mode": "managed",
+   "type": "aws_subnet",
+   "name": "public",
+   "index": 1,
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "assign_ipv6_address_on_creation": false,
+     "availability_zone": "ap-southeast-2b",
+     "cidr_block": "10.20.1.0/24",
+     "customer_owned_ipv4_pool": null,
+     "enable_dns64": false,
+     "enable_lni_at_device_index": null,
+     "enable_resource_name_dns_a_record_on_launch": false,
+     "enable_resource_name_dns_aaaa_record_on_launch": false,
+     "ipv4_ipam_pool_id": null,
+     "ipv4_netmask_length": null,
+     "ipv6_ipam_pool_id": null,
+     "ipv6_native": false,
+     "ipv6_netmask_length": null,
+     "map_customer_owned_ip_on_launch": null,
+     "map_public_ip_on_launch": false,
+     "outpost_arn": null,
+     "region": "ap-southeast-2",
+     "tags": {
+      "Name": "kk-checkin-public-ap-southeast-2b",
+      "Tier": "public"
+     },
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Name": "kk-checkin-public-ap-southeast-2b",
+      "Owner": "student",
+      "Project": "kk-checkin",
+      "Tier": "public"
+     },
+     "timeouts": null
+    },
+    "after_unknown": {
+     "arn": true,
+     "availability_zone_id": true,
+     "id": true,
+     "ipv6_cidr_block": true,
+     "ipv6_cidr_block_association_id": true,
+     "network_firewall_connectivity_type": true,
+     "owner_id": true,
+     "private_dns_hostname_type_on_launch": true,
+     "tags": {},
+     "tags_all": {},
+     "vpc_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_vpc.main",
+   "mode": "managed",
+   "type": "aws_vpc",
+   "name": "main",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "assign_generated_ipv6_cidr_block": null,
+     "cidr_block": "10.20.0.0/16",
+     "enable_dns_hostnames": true,
+     "enable_dns_support": true,
+     "instance_tenancy": "default",
+     "ipv4_ipam_pool_id": null,
+     "ipv4_netmask_length": null,
+     "ipv6_ipam_pool_id": null,
+     "ipv6_netmask_length": null,
+     "region": "ap-southeast-2",
+     "tags": {
+      "Name": "kk-checkin-vpc"
+     },
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Name": "kk-checkin-vpc",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     }
+    },
+    "after_unknown": {
+     "arn": true,
+     "default_network_acl_id": true,
+     "default_route_table_id": true,
+     "default_security_group_id": true,
+     "dhcp_options_id": true,
+     "enable_network_address_usage_metrics": true,
+     "id": true,
+     "ipv6_association_id": true,
+     "ipv6_cidr_block": true,
+     "ipv6_cidr_block_network_border_group": true,
+     "main_route_table_id": true,
+     "network_firewall_association": true,
+     "owner_id": true,
+     "tags": {},
+     "tags_all": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "network_firewall_association": [],
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_vpc_endpoint.s3",
+   "mode": "managed",
+   "type": "aws_vpc_endpoint",
+   "name": "s3",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "auto_accept": null,
+     "region": "ap-southeast-2",
+     "resource_configuration_arn": null,
+     "service_name": "com.amazonaws.ap-southeast-2.s3",
+     "service_network_arn": null,
+     "tags": {
+      "Name": "kk-checkin-s3-endpoint"
+     },
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Name": "kk-checkin-s3-endpoint",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "timeouts": null,
+     "vpc_endpoint_type": "Gateway"
+    },
+    "after_unknown": {
+     "arn": true,
+     "cidr_blocks": true,
+     "dns_entry": true,
+     "dns_options": true,
+     "id": true,
+     "ip_address_type": true,
+     "network_interface_ids": true,
+     "owner_id": true,
+     "policy": true,
+     "prefix_list_id": true,
+     "private_dns_enabled": true,
+     "requester_managed": true,
+     "route_table_ids": true,
+     "security_group_ids": true,
+     "service_region": true,
+     "state": true,
+     "subnet_configuration": true,
+     "subnet_ids": true,
+     "tags": {},
+     "tags_all": {},
+     "vpc_id": true
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "cidr_blocks": [],
+     "dns_entry": [],
+     "dns_options": [],
+     "network_interface_ids": [],
+     "route_table_ids": [],
+     "security_group_ids": [],
+     "subnet_configuration": [],
+     "subnet_ids": [],
+     "tags": {},
+     "tags_all": {}
+    },
+    "after_identity": {
+     "account_id": null,
+     "id": null,
+     "region": null
+    }
+   }
+  },
+  {
+   "address": "aws_vpc_security_group_egress_rule.alb_to_app",
+   "mode": "managed",
+   "type": "aws_vpc_security_group_egress_rule",
+   "name": "alb_to_app",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "cidr_ipv4": null,
+     "cidr_ipv6": null,
+     "description": "ALB to app port only",
+     "from_port": 8000,
+     "ip_protocol": "tcp",
+     "prefix_list_id": null,
+     "region": "ap-southeast-2",
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "to_port": 8000
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "referenced_security_group_id": true,
+     "security_group_id": true,
+     "security_group_rule_id": true,
+     "tags_all": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "tags_all": {}
+    }
+   }
+  },
+  {
+   "address": "aws_vpc_security_group_egress_rule.app_all[0]",
+   "mode": "managed",
+   "type": "aws_vpc_security_group_egress_rule",
+   "name": "app_all",
+   "index": 0,
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "cidr_ipv4": "0.0.0.0/0",
+     "cidr_ipv6": null,
+     "description": "All outbound (initial default, tightened in S4)",
+     "from_port": null,
+     "ip_protocol": "-1",
+     "prefix_list_id": null,
+     "referenced_security_group_id": null,
+     "region": "ap-southeast-2",
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "to_port": null
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "security_group_id": true,
+     "security_group_rule_id": true,
+     "tags_all": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "tags_all": {}
+    }
+   }
+  },
+  {
+   "address": "aws_vpc_security_group_ingress_rule.alb_http[\"203.0.113.10/32\"]",
+   "mode": "managed",
+   "type": "aws_vpc_security_group_ingress_rule",
+   "name": "alb_http",
+   "index": "203.0.113.10/32",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "cidr_ipv4": "203.0.113.10/32",
+     "cidr_ipv6": null,
+     "description": "HTTP from allowed clients",
+     "from_port": 80,
+     "ip_protocol": "tcp",
+     "prefix_list_id": null,
+     "referenced_security_group_id": null,
+     "region": "ap-southeast-2",
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "to_port": 80
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "security_group_id": true,
+     "security_group_rule_id": true,
+     "tags_all": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "tags_all": {}
+    }
+   }
+  },
+  {
+   "address": "aws_vpc_security_group_ingress_rule.app_from_alb",
+   "mode": "managed",
+   "type": "aws_vpc_security_group_ingress_rule",
+   "name": "app_from_alb",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "cidr_ipv4": null,
+     "cidr_ipv6": null,
+     "description": "App port from ALB only",
+     "from_port": 8000,
+     "ip_protocol": "tcp",
+     "prefix_list_id": null,
+     "region": "ap-southeast-2",
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "to_port": 8000
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "referenced_security_group_id": true,
+     "security_group_id": true,
+     "security_group_rule_id": true,
+     "tags_all": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "tags_all": {}
+    }
+   }
+  },
+  {
+   "address": "aws_vpc_security_group_ingress_rule.db_from_app",
+   "mode": "managed",
+   "type": "aws_vpc_security_group_ingress_rule",
+   "name": "db_from_app",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "cidr_ipv4": null,
+     "cidr_ipv6": null,
+     "description": "PostgreSQL from app",
+     "from_port": 5432,
+     "ip_protocol": "tcp",
+     "prefix_list_id": null,
+     "region": "ap-southeast-2",
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "to_port": 5432
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "referenced_security_group_id": true,
+     "security_group_id": true,
+     "security_group_rule_id": true,
+     "tags_all": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "tags_all": {}
+    }
+   }
+  },
+  {
+   "address": "aws_vpc_security_group_ingress_rule.redis_from_app",
+   "mode": "managed",
+   "type": "aws_vpc_security_group_ingress_rule",
+   "name": "redis_from_app",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "cidr_ipv4": null,
+     "cidr_ipv6": null,
+     "description": "Redis from app",
+     "from_port": 6379,
+     "ip_protocol": "tcp",
+     "prefix_list_id": null,
+     "region": "ap-southeast-2",
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "to_port": 6379
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "referenced_security_group_id": true,
+     "security_group_id": true,
+     "security_group_rule_id": true,
+     "tags_all": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "tags_all": {}
+    }
+   }
+  },
+  {
+   "address": "aws_vpc_security_group_ingress_rule.ssh_bad",
+   "mode": "managed",
+   "type": "aws_vpc_security_group_ingress_rule",
+   "name": "alb_http",
+   "index": "203.0.113.10/32",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "cidr_ipv4": "0.0.0.0/0",
+     "cidr_ipv6": null,
+     "description": "HTTP from allowed clients",
+     "from_port": 22,
+     "ip_protocol": "tcp",
+     "prefix_list_id": null,
+     "referenced_security_group_id": null,
+     "region": "ap-southeast-2",
+     "tags": null,
+     "tags_all": {
+      "Environment": "assignment",
+      "ManagedBy": "terraform",
+      "Owner": "student",
+      "Project": "kk-checkin"
+     },
+     "to_port": 22
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "security_group_id": true,
+     "security_group_rule_id": true,
+     "tags_all": {}
+    },
+    "before_sensitive": false,
+    "after_sensitive": {
+     "tags_all": {}
+    }
+   }
+  }
+ ]
+}
