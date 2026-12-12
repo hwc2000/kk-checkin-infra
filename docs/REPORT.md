@@ -1,6 +1,7 @@
 # KK 체크인 — 가용성 우선 학내 서비스 인프라 설계·구축·검증
 
-인프라 설계 및 구축 (2026-2) 최종 과제 · 32234743 최현우 · AWS ap-southeast-2 · Terraform 1.17.3
+인프라 설계 및 구축 (2026-2) 최종 과제 · 32234743 최현우 · AWS ap-southeast-2 · Terraform 1.17.3  
+**공개 저장소: https://github.com/hwc2000/kk-checkin-infra**
 
 > 이 보고서의 수치는 모두 2026-12-12에 직접 측정한 값이다. 추정값은 "추정"으로 표시했고, 가격에는 조회 날짜를 적었다.
 > 본문에 나오는 파일 경로(예: `evidence/raw/s4/`, `terraform/compute.tf`)는 **제출 압축 파일 안의 폴더 경로**다. 같은 내용이 공개 저장소 https://github.com/hwc2000/kk-checkin-infra 에도 있다. 측정 원본 기록(로그·CSV)은 `evidence/raw/`, 캡처는 `evidence/` 아래 번호 폴더에 있다.
