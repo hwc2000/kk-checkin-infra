@@ -1,0 +1,303 @@
+aws_eip.nat: Creating...
+aws_cloudwatch_log_group.app: Creating...
+aws_vpc.main: Creating...
+aws_iam_role.app: Creating...
+aws_cloudwatch_log_group.flow[0]: Creating...
+aws_db_parameter_group.pg: Creating...
+aws_iam_role.flow[0]: Creating...
+aws_sns_topic.alerts: Creating...
+aws_s3_bucket.alb_logs: Creating...
+aws_cloudwatch_log_group.flow[0]: Creation complete after 1s [id=/kk-checkin/vpc-flow]
+aws_cloudwatch_log_group.app: Creation complete after 1s [id=/kk-checkin/app]
+aws_cloudwatch_log_metric_filter.unexpected_egress[0]: Creating...
+aws_iam_role.flow[0]: Creation complete after 2s [id=kk-checkin-flow-logs]
+aws_iam_role.app: Creation complete after 2s [id=kk-checkin-app]
+aws_iam_role_policy.flow[0]: Creating...
+aws_iam_instance_profile.app: Creating...
+aws_iam_role_policy_attachment.ssm: Creating...
+aws_cloudwatch_log_metric_filter.unexpected_egress[0]: Creation complete after 1s [id=kk-checkin-unexpected-egress]
+aws_eip.nat: Creation complete after 2s [id=eipalloc-0f3241cdfd39ee765]
+aws_sns_topic.alerts: Creation complete after 2s [id=arn:aws:sns:ap-southeast-2:************:kk-checkin-alerts]
+aws_sns_topic_subscription.email[0]: Creating...
+aws_cloudwatch_metric_alarm.unexpected_egress[0]: Creating...
+aws_db_parameter_group.pg: Creation complete after 3s [id=kk-checkin-pg16]
+aws_iam_role_policy_attachment.ssm: Creation complete after 1s [id=kk-checkin-app/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+aws_sns_topic_subscription.email[0]: Creation complete after 1s [id=arn:aws:sns:ap-southeast-2:************:kk-checkin-alerts:261f95a8-c593-489e-9c4a-88a90dc33f52]
+aws_iam_role_policy.flow[0]: Creation complete after 1s [id=kk-checkin-flow-logs:write-flow-logs]
+aws_cloudwatch_metric_alarm.unexpected_egress[0]: Creation complete after 1s [id=kk-checkin-unexpected-egress]
+aws_vpc.main: Creation complete after 3s [id=vpc-0582bf7e247e863f5]
+aws_security_group.redis: Creating...
+aws_subnet.public[1]: Creating...
+aws_lb_target_group.app: Creating...
+aws_security_group.alb: Creating...
+aws_default_security_group.default: Creating...
+aws_internet_gateway.main: Creating...
+aws_subnet.db[0]: Creating...
+aws_subnet.public[0]: Creating...
+aws_s3_bucket.alb_logs: Creation complete after 4s [id=kk-checkin-alb-logs-aec5fa3b87a28adab111c84338]
+aws_flow_log.vpc[0]: Creating...
+aws_subnet.public[1]: Creation complete after 1s [id=subnet-0744fb447bbef3750]
+aws_subnet.app[0]: Creating...
+aws_subnet.public[0]: Creation complete after 1s [id=subnet-03b8d5baf181b25d0]
+aws_subnet.db[1]: Creating...
+aws_internet_gateway.main: Creation complete after 1s [id=igw-02600ebbe447acd49]
+aws_subnet.app[1]: Creating...
+aws_subnet.db[0]: Creation complete after 1s [id=subnet-09fa85ef04d390fe6]
+aws_route_table.db: Creating...
+aws_flow_log.vpc[0]: Creation complete after 1s [id=fl-0bffd9e182529949d]
+aws_security_group.db: Creating...
+aws_subnet.db[1]: Creation complete after 1s [id=subnet-0f391122a9f481835]
+aws_lb_target_group.app: Creation complete after 2s [id=arn:aws:elasticloadbalancing:ap-southeast-2:************:targetgroup/kk-checkin-app/513d64a3a5c95ed1]
+aws_subnet.app[1]: Creation complete after 1s [id=subnet-08265903a074c755a]
+aws_subnet.app[0]: Creation complete after 1s [id=subnet-02ad966ec9322fdc6]
+aws_security_group.app: Creating...
+aws_s3_bucket_server_side_encryption_configuration.alb_logs: Creating...
+aws_s3_bucket_public_access_block.alb_logs: Creating...
+aws_s3_bucket_policy.alb_logs: Creating...
+aws_route_table.db: Creation complete after 1s [id=rtb-0642e044f2ba7300e]
+aws_s3_bucket_lifecycle_configuration.alb_logs: Creating...
+aws_default_security_group.default: Creation complete after 2s [id=sg-07f727754d3dde8b7]
+aws_route_table.public: Creating...
+aws_security_group.redis: Creation complete after 2s [id=sg-0627f8bd5e0cb1d73]
+aws_nat_gateway.main: Creating...
+aws_security_group.alb: Creation complete after 3s [id=sg-0f436f7797d6c754b]
+aws_db_subnet_group.main: Creating...
+aws_s3_bucket_server_side_encryption_configuration.alb_logs: Creation complete after 1s [id=kk-checkin-alb-logs-aec5fa3b87a28adab111c84338]
+aws_elasticache_subnet_group.main: Creating...
+aws_s3_bucket_policy.alb_logs: Creation complete after 1s [id=kk-checkin-alb-logs-aec5fa3b87a28adab111c84338]
+aws_route_table_association.db[1]: Creating...
+aws_s3_bucket_public_access_block.alb_logs: Creation complete after 1s [id=kk-checkin-alb-logs-aec5fa3b87a28adab111c84338]
+aws_route_table_association.db[0]: Creating...
+aws_security_group.db: Creation complete after 2s [id=sg-004630cac7b94de2b]
+aws_vpc_security_group_ingress_rule.alb_http["203.0.113.10/32"]: Creating...
+aws_route_table_association.db[1]: Creation complete after 1s [id=rtbassoc-090b515075fd6fe7f]
+aws_lb.app: Creating...
+aws_vpc_security_group_ingress_rule.alb_http["203.0.113.10/32"]: Creation complete after 1s [id=sgr-0a7a7bad558544295]
+aws_route_table_association.db[0]: Creation complete after 1s [id=rtbassoc-0db93d27f1ebc0ebd]
+aws_route_table.public: Creation complete after 2s [id=rtb-0dd4c82ed96a20195]
+aws_route_table_association.public[0]: Creating...
+aws_route_table_association.public[1]: Creating...
+aws_db_subnet_group.main: Creation complete after 1s [id=kk-checkin-db]
+aws_db_instance.main: Creating...
+aws_security_group.app: Creation complete after 3s [id=sg-0e44180dc68dfd56e]
+aws_vpc_security_group_ingress_rule.db_from_app: Creating...
+aws_vpc_security_group_ingress_rule.app_from_alb: Creating...
+aws_elasticache_subnet_group.main: Creation complete after 2s [id=kk-checkin-cache]
+aws_vpc_security_group_egress_rule.alb_to_app: Creating...
+aws_route_table_association.public[0]: Creation complete after 1s [id=rtbassoc-0a7f14bed810daa63]
+aws_vpc_security_group_egress_rule.app_db[0]: Creating...
+aws_route_table_association.public[1]: Creation complete after 1s [id=rtbassoc-0052af7db8a2c98db]
+aws_vpc_security_group_egress_rule.app_redis[0]: Creating...
+aws_vpc_security_group_ingress_rule.db_from_app: Creation complete after 0s [id=sgr-0110b7ecd6923ce11]
+aws_vpc_security_group_egress_rule.app_https[0]: Creating...
+aws_vpc_security_group_ingress_rule.app_from_alb: Creation complete after 0s [id=sgr-04a889ac781b8767c]
+aws_vpc_security_group_ingress_rule.redis_from_app: Creating...
+aws_vpc_security_group_egress_rule.alb_to_app: Creation complete after 0s [id=sgr-0a982d605498415be]
+aws_elasticache_replication_group.main: Creating...
+aws_vpc_security_group_egress_rule.app_db[0]: Creation complete after 0s [id=sgr-0d7bd642582b79e79]
+aws_vpc_security_group_egress_rule.app_redis[0]: Creation complete after 0s [id=sgr-0d2e50cbbca6d7c2a]
+aws_iam_instance_profile.app: Creation complete after 7s [id=kk-checkin-app]
+aws_vpc_security_group_egress_rule.app_https[0]: Creation complete after 0s [id=sgr-02068f37d466564f8]
+aws_vpc_security_group_ingress_rule.redis_from_app: Creation complete after 0s [id=sgr-0fbd323f2aa7e32fa]
+aws_s3_bucket_lifecycle_configuration.alb_logs: Still creating... [00m10s elapsed]
+aws_nat_gateway.main: Still creating... [00m10s elapsed]
+aws_lb.app: Still creating... [00m10s elapsed]
+aws_db_instance.main: Still creating... [00m10s elapsed]
+aws_elasticache_replication_group.main: Still creating... [00m10s elapsed]
+aws_s3_bucket_lifecycle_configuration.alb_logs: Still creating... [00m20s elapsed]
+aws_nat_gateway.main: Still creating... [00m20s elapsed]
+aws_lb.app: Still creating... [00m20s elapsed]
+aws_db_instance.main: Still creating... [00m20s elapsed]
+aws_elasticache_replication_group.main: Still creating... [00m20s elapsed]
+aws_s3_bucket_lifecycle_configuration.alb_logs: Still creating... [00m30s elapsed]
+aws_nat_gateway.main: Still creating... [00m30s elapsed]
+aws_lb.app: Still creating... [00m30s elapsed]
+aws_db_instance.main: Still creating... [00m30s elapsed]
+aws_elasticache_replication_group.main: Still creating... [00m30s elapsed]
+aws_s3_bucket_lifecycle_configuration.alb_logs: Still creating... [00m40s elapsed]
+aws_nat_gateway.main: Still creating... [00m40s elapsed]
+aws_lb.app: Still creating... [00m40s elapsed]
+aws_db_instance.main: Still creating... [00m40s elapsed]
+aws_elasticache_replication_group.main: Still creating... [00m40s elapsed]
+aws_s3_bucket_lifecycle_configuration.alb_logs: Still creating... [00m50s elapsed]
+aws_nat_gateway.main: Still creating... [00m50s elapsed]
+aws_lb.app: Still creating... [00m50s elapsed]
+aws_db_instance.main: Still creating... [00m50s elapsed]
+aws_elasticache_replication_group.main: Still creating... [00m50s elapsed]
+aws_s3_bucket_lifecycle_configuration.alb_logs: Creation complete after 59s [id=kk-checkin-alb-logs-aec5fa3b87a28adab111c84338]
+aws_nat_gateway.main: Still creating... [01m00s elapsed]
+aws_lb.app: Still creating... [01m00s elapsed]
+aws_db_instance.main: Still creating... [01m00s elapsed]
+aws_elasticache_replication_group.main: Still creating... [01m00s elapsed]
+aws_nat_gateway.main: Still creating... [01m10s elapsed]
+aws_lb.app: Still creating... [01m10s elapsed]
+aws_db_instance.main: Still creating... [01m10s elapsed]
+aws_elasticache_replication_group.main: Still creating... [01m10s elapsed]
+aws_nat_gateway.main: Still creating... [01m20s elapsed]
+aws_lb.app: Still creating... [01m20s elapsed]
+aws_db_instance.main: Still creating... [01m20s elapsed]
+aws_elasticache_replication_group.main: Still creating... [01m20s elapsed]
+aws_nat_gateway.main: Still creating... [01m30s elapsed]
+aws_lb.app: Still creating... [01m30s elapsed]
+aws_db_instance.main: Still creating... [01m30s elapsed]
+aws_elasticache_replication_group.main: Still creating... [01m30s elapsed]
+aws_nat_gateway.main: Still creating... [01m40s elapsed]
+aws_lb.app: Still creating... [01m40s elapsed]
+aws_db_instance.main: Still creating... [01m40s elapsed]
+aws_elasticache_replication_group.main: Still creating... [01m40s elapsed]
+aws_nat_gateway.main: Still creating... [01m50s elapsed]
+aws_lb.app: Still creating... [01m50s elapsed]
+aws_db_instance.main: Still creating... [01m50s elapsed]
+aws_elasticache_replication_group.main: Still creating... [01m50s elapsed]
+aws_nat_gateway.main: Creation complete after 1m58s [id=nat-0c8cd92fab9b68309]
+aws_route_table.app: Creating...
+aws_route_table.app: Creation complete after 2s [id=rtb-06ce00d066e723c7b]
+aws_route_table_association.app[0]: Creating...
+aws_route_table_association.app[1]: Creating...
+aws_vpc_endpoint.s3: Creating...
+aws_route_table_association.app[0]: Creation complete after 1s [id=rtbassoc-098c307aba8b295b8]
+aws_route_table_association.app[1]: Creation complete after 1s [id=rtbassoc-0da1da820da5eba25]
+aws_lb.app: Still creating... [02m00s elapsed]
+aws_db_instance.main: Still creating... [02m00s elapsed]
+aws_elasticache_replication_group.main: Still creating... [02m00s elapsed]
+aws_vpc_endpoint.s3: Creation complete after 9s [id=vpce-0dca5433b4bc65dd3]
+aws_lb.app: Still creating... [02m10s elapsed]
+aws_db_instance.main: Still creating... [02m10s elapsed]
+aws_elasticache_replication_group.main: Still creating... [02m10s elapsed]
+aws_lb.app: Creation complete after 2m15s [id=arn:aws:elasticloadbalancing:ap-southeast-2:************:loadbalancer/app/kk-checkin-alb/8cd78fea52813e7a]
+aws_cloudwatch_metric_alarm.latency_p95: Creating...
+aws_cloudwatch_metric_alarm.redundancy_lost: Creating...
+aws_cloudwatch_metric_alarm.no_healthy_hosts: Creating...
+aws_cloudwatch_metric_alarm.elb_5xx: Creating...
+aws_lb_listener.http: Creating...
+aws_cloudwatch_metric_alarm.unhealthy_hosts: Creating...
+aws_lb_listener.http: Creation complete after 1s [id=arn:aws:elasticloadbalancing:ap-southeast-2:************:listener/app/kk-checkin-alb/8cd78fea52813e7a/6b409c74a9d6f334]
+aws_cloudwatch_metric_alarm.redundancy_lost: Creation complete after 1s [id=kk-checkin-redundancy-lost]
+aws_cloudwatch_metric_alarm.elb_5xx: Creation complete after 1s [id=kk-checkin-5xx]
+aws_cloudwatch_metric_alarm.no_healthy_hosts: Creation complete after 1s [id=kk-checkin-no-healthy-hosts]
+aws_cloudwatch_metric_alarm.unhealthy_hosts: Creation complete after 1s [id=kk-checkin-unhealthy-hosts]
+aws_cloudwatch_metric_alarm.latency_p95: Creation complete after 1s [id=kk-checkin-p95-latency]
+aws_db_instance.main: Still creating... [02m20s elapsed]
+aws_elasticache_replication_group.main: Still creating... [02m20s elapsed]
+aws_db_instance.main: Still creating... [02m30s elapsed]
+aws_elasticache_replication_group.main: Still creating... [02m30s elapsed]
+aws_db_instance.main: Still creating... [02m40s elapsed]
+aws_elasticache_replication_group.main: Still creating... [02m40s elapsed]
+aws_db_instance.main: Still creating... [02m50s elapsed]
+aws_elasticache_replication_group.main: Still creating... [02m50s elapsed]
+aws_db_instance.main: Still creating... [03m00s elapsed]
+aws_elasticache_replication_group.main: Still creating... [03m00s elapsed]
+aws_db_instance.main: Still creating... [03m10s elapsed]
+aws_elasticache_replication_group.main: Still creating... [03m10s elapsed]
+aws_db_instance.main: Still creating... [03m20s elapsed]
+aws_elasticache_replication_group.main: Still creating... [03m20s elapsed]
+aws_db_instance.main: Still creating... [03m30s elapsed]
+aws_elasticache_replication_group.main: Still creating... [03m30s elapsed]
+aws_db_instance.main: Still creating... [03m40s elapsed]
+aws_elasticache_replication_group.main: Still creating... [03m40s elapsed]
+aws_db_instance.main: Still creating... [03m50s elapsed]
+aws_elasticache_replication_group.main: Still creating... [03m50s elapsed]
+aws_db_instance.main: Still creating... [04m00s elapsed]
+aws_elasticache_replication_group.main: Still creating... [04m00s elapsed]
+aws_db_instance.main: Still creating... [04m10s elapsed]
+aws_elasticache_replication_group.main: Still creating... [04m10s elapsed]
+aws_db_instance.main: Still creating... [04m20s elapsed]
+aws_elasticache_replication_group.main: Still creating... [04m20s elapsed]
+aws_db_instance.main: Still creating... [04m30s elapsed]
+aws_elasticache_replication_group.main: Still creating... [04m30s elapsed]
+aws_db_instance.main: Still creating... [04m40s elapsed]
+aws_elasticache_replication_group.main: Still creating... [04m40s elapsed]
+aws_db_instance.main: Still creating... [04m50s elapsed]
+aws_elasticache_replication_group.main: Still creating... [04m50s elapsed]
+aws_db_instance.main: Still creating... [05m00s elapsed]
+aws_elasticache_replication_group.main: Still creating... [05m00s elapsed]
+aws_db_instance.main: Still creating... [05m10s elapsed]
+aws_elasticache_replication_group.main: Still creating... [05m10s elapsed]
+aws_db_instance.main: Still creating... [05m20s elapsed]
+aws_elasticache_replication_group.main: Still creating... [05m20s elapsed]
+aws_db_instance.main: Still creating... [05m30s elapsed]
+aws_elasticache_replication_group.main: Still creating... [05m30s elapsed]
+aws_db_instance.main: Still creating... [05m40s elapsed]
+aws_elasticache_replication_group.main: Still creating... [05m40s elapsed]
+aws_db_instance.main: Still creating... [05m50s elapsed]
+aws_elasticache_replication_group.main: Still creating... [05m50s elapsed]
+aws_db_instance.main: Still creating... [06m00s elapsed]
+aws_elasticache_replication_group.main: Still creating... [06m00s elapsed]
+aws_db_instance.main: Still creating... [06m10s elapsed]
+aws_elasticache_replication_group.main: Still creating... [06m10s elapsed]
+aws_db_instance.main: Still creating... [06m20s elapsed]
+aws_elasticache_replication_group.main: Still creating... [06m20s elapsed]
+aws_db_instance.main: Still creating... [06m30s elapsed]
+aws_elasticache_replication_group.main: Still creating... [06m30s elapsed]
+aws_db_instance.main: Still creating... [06m40s elapsed]
+aws_elasticache_replication_group.main: Still creating... [06m40s elapsed]
+aws_db_instance.main: Still creating... [06m50s elapsed]
+aws_elasticache_replication_group.main: Still creating... [06m50s elapsed]
+aws_db_instance.main: Still creating... [07m00s elapsed]
+aws_elasticache_replication_group.main: Still creating... [07m00s elapsed]
+aws_db_instance.main: Still creating... [07m10s elapsed]
+aws_elasticache_replication_group.main: Still creating... [07m10s elapsed]
+aws_db_instance.main: Still creating... [07m20s elapsed]
+aws_elasticache_replication_group.main: Still creating... [07m20s elapsed]
+aws_db_instance.main: Still creating... [07m30s elapsed]
+aws_elasticache_replication_group.main: Still creating... [07m30s elapsed]
+aws_db_instance.main: Still creating... [07m40s elapsed]
+aws_elasticache_replication_group.main: Still creating... [07m40s elapsed]
+aws_db_instance.main: Still creating... [07m50s elapsed]
+aws_elasticache_replication_group.main: Still creating... [07m50s elapsed]
+aws_db_instance.main: Still creating... [08m00s elapsed]
+aws_elasticache_replication_group.main: Still creating... [08m00s elapsed]
+aws_db_instance.main: Still creating... [08m10s elapsed]
+aws_elasticache_replication_group.main: Still creating... [08m10s elapsed]
+aws_db_instance.main: Still creating... [08m20s elapsed]
+aws_elasticache_replication_group.main: Still creating... [08m20s elapsed]
+aws_db_instance.main: Still creating... [08m30s elapsed]
+aws_elasticache_replication_group.main: Still creating... [08m30s elapsed]
+aws_db_instance.main: Still creating... [08m40s elapsed]
+aws_elasticache_replication_group.main: Still creating... [08m40s elapsed]
+aws_db_instance.main: Still creating... [08m50s elapsed]
+aws_elasticache_replication_group.main: Still creating... [08m50s elapsed]
+aws_db_instance.main: Still creating... [09m00s elapsed]
+aws_elasticache_replication_group.main: Still creating... [09m00s elapsed]
+aws_db_instance.main: Still creating... [09m10s elapsed]
+aws_elasticache_replication_group.main: Still creating... [09m10s elapsed]
+aws_db_instance.main: Still creating... [09m20s elapsed]
+aws_elasticache_replication_group.main: Still creating... [09m20s elapsed]
+aws_db_instance.main: Still creating... [09m30s elapsed]
+aws_elasticache_replication_group.main: Still creating... [09m30s elapsed]
+aws_db_instance.main: Still creating... [09m40s elapsed]
+aws_elasticache_replication_group.main: Still creating... [09m40s elapsed]
+aws_db_instance.main: Still creating... [09m50s elapsed]
+aws_elasticache_replication_group.main: Still creating... [09m50s elapsed]
+aws_db_instance.main: Still creating... [10m00s elapsed]
+aws_elasticache_replication_group.main: Still creating... [10m00s elapsed]
+aws_db_instance.main: Still creating... [10m10s elapsed]
+aws_elasticache_replication_group.main: Still creating... [10m10s elapsed]
+aws_elasticache_replication_group.main: Creation complete after 10m13s [id=kk-checkin-cache]
+aws_db_instance.main: Creation complete after 10m16s [id=db-VUCKJJX2PL6IQ75KWC7BV7HZHQ]
+aws_iam_role_policy.app: Creating...
+aws_cloudwatch_metric_alarm.db_cpu: Creating...
+aws_launch_template.app: Creating...
+aws_cloudwatch_metric_alarm.db_cpu: Creation complete after 2s [id=kk-checkin-db-cpu]
+aws_iam_role_policy.app: Creation complete after 2s [id=kk-checkin-app:app-least-privilege]
+aws_launch_template.app: Creation complete after 8s [id=lt-0f573f8867f3cd6ed]
+aws_autoscaling_group.app: Creating...
+aws_autoscaling_group.app: Still creating... [00m10s elapsed]
+aws_autoscaling_group.app: Creation complete after 14s [id=kk-checkin-app]
+aws_cloudwatch_dashboard.main: Creating...
+aws_autoscaling_policy.cpu: Creating...
+aws_autoscaling_policy.cpu: Creation complete after 2s [id=kk-checkin-cpu-target]
+aws_cloudwatch_dashboard.main: Creation complete after 4s [id=kk-checkin]
+
+Apply complete! Resources: 69 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+asg_name = "kk-checkin-app"
+dashboard_url = "https://ap-southeast-2.console.aws.amazon.com/cloudwatch/home?region=ap-southeast-2#dashboards/dashboard/kk-checkin"
+db_identifier = "kk-checkin-db"
+db_secret_arn = "arn:aws:secretsmanager:ap-southeast-2:************:secret:rds!db-7783d0dc-5503-44b8-8787-326bfed156c9-A8pAAR"
+ecr_repository_url = "************.dkr.ecr.ap-southeast-2.amazonaws.com/kk-checkin"
+restore_drill_endpoint = ""
+service_url = "http://kk-checkin-alb-1963320918.ap-southeast-2.elb.amazonaws.com"
+target_group_arn = "arn:aws:elasticloadbalancing:ap-southeast-2:************:targetgroup/kk-checkin-app/513d64a3a5c95ed1"

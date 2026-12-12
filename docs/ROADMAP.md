@@ -22,6 +22,7 @@
   - 트레이드오프: DB는 단일 AZ + 자동 백업·시점 복구(PITR)로 **"멈추면 몇 분 안에 되살린다"**를 택하고 **"절대 안 멈춘다"**는 양보 (Multi-AZ는 변수 하나로 켤 수 있게만 둠)
 
 ### 수치 목표 (요구사항)
+
 | 항목 | 목표 | 근거 |
 |---|---|---|
 | 가용성 SLO | 월 99.9% (30일 중단 허용 43.2분) | 학내 서비스, 피크 시간 중요 |
@@ -125,7 +126,8 @@
 - [x] 페일오버: 2대 중 1대 종료 → 에러 수·중단 시간 (S1과 겸함: 완전 중단 149.9초→6.6초→2.4초)
 - [x] SLI/SLO 표: 측정 구간의 가용성·p95·에러율 vs 목표
 - [x] 백업·복구: 데이터 쓰면서 시각 기록 → PITR로 새 DB 복원 → 잃은 데이터 구간(RPO)·복원 시간(RTO) — docs/backup-restore.md: RTO 14분38초(달성), RPO 5분10초(미달 10초), Terraform restore_drill.tf로 수행·삭제
-- [ ] destroy → apply 재생성 시간 측정 (③ 5점)
+- [x] destroy → apply 재생성 시간 측정 (③ 5점) — destroy 347초, 재생성 13분 14초 (중간에 지출 한도 $20 발동, 상향 후 재시도)
+- [x] 오토스케일 실측 — 1,300 RPS: 2→4대, p95 1.03→0.08초, 확장까지 약 6분
 
 - [x] 설계 검토(design-review) Q1~Q5 결정 → docs/design-review.md. Q1 풀 10→4, Q2 비밀번호 재읽기(v2 배포, 롤링 320초 실패 0건)
 
@@ -133,7 +135,8 @@
 - [x] S1 (위 설계대로) — scenarios/s1-instance-failure/README.md 완료 (12-12 18:20). 알람 메일 캡처 evidence/03-alerts/ (마스킹). 남은 캡처: CloudWatch 대시보드(정상 서버 수 그래프)
 - [x] S4 (위 설계대로) — scenarios/s4-secret-leak/
 
-- 12-12 19:55 상태: S4 완료(scenarios/s4-secret-leak/README.md), REPORT.md 초안에 {{REPRO}}·{{GITLEAKS}}만 남음. 다음: destroy→apply 재생성 측정 → PDF → zip → public 전환
+- 12-12 20:10 상태: S4 문서·보고서 채움, 구성도 SVG, 부록 캡처, PDF 변환 스크립트(scripts/md2pdf.py, Windows Chrome) 완료. destroy→apply 재현 측정 진행 중(19:57 시작, 로그 evidence/raw/repro/). 남은 것: {{REPRO}} 채우기 → PDF 재생성 → 커밋·push → gitleaks 이력 검사 → public 전환 → `git archive`로 zip(/home/kyung/workspace/hw/submission/32234743_최현우_최종과제.zip) → 최종 destroy
+- (이전) 12-12 19:55 상태: S4 완료(scenarios/s4-secret-leak/README.md), REPORT.md 초안에 {{REPRO}}·{{GITLEAKS}}만 남음. 다음: destroy→apply 재생성 측정 → PDF → zip → public 전환
 
 ### P6. 보고서·제출 (13일 08:00~11:30)
 - [ ] docs/REPORT.md (10~30쪽) → PDF 변환, 내용 동일
@@ -142,7 +145,7 @@
 - [ ] ai-log.md 정리 (틀린 사례 2건+)
 - [ ] gitleaks 전체 이력 스캔, 캡처 속 계정번호·IP 가림 확인
 - [ ] zip 생성(제외: .terraform, tfstate, tfvars, .env, 키) → **11:30까지 LMS 업로드**
-- [ ] `terraform destroy` + 비용 0 확인
+- [x] `terraform destroy` + 비용 0 확인 — 12-12 20:4x 최종 destroy 372초, state 0, EC2·RDS·Redis·NAT·ALB 0개 확인
 
 ---
 

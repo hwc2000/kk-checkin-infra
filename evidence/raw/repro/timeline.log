@@ -1,0 +1,21 @@
+Plan: 0 to add, 0 to change, 70 to destroy.
+19:57:00 DESTROY start
+20:02:47 DESTROY end rc=0 (347s): 
+20:02:47 REBUILD ① ECR
+20:02:55 ① done (8s)
+20:02:57 ② image v3 pushed (2s)
+Plan: 70 to add, 0 to change, 0 to destroy.
+20:04:12 ③ apply rc=1 (70s): Error: creating ECR Repository (kk-checkin): operation error ECR: CreateRepository, https response error StatusCode: 400, RequestID: c3e37282-aa2e-43e8-9384-b2d84d5f4ee6
+Error: creating ELBv2 application Load Balancer (kk-checkin-alb): operation error Elastic Load Balancing v2: CreateLoadBalancer, https response error StatusCode: 403, RequestID: f9c04ce4-3005-43b8-a96
+20:11:42 NOTE: 20:03~ 재생성이 프로젝트 지출 한도($20/월) 예측 초과로 SCP 차단 → 사용자가 한도 상향 → 생성 허용 확인
+20:12:01 부분 생성분 정리 destroy rc=0 (19s), state=0
+20:12:01 REBUILD-2 ① ECR
+20:12:08 ① rc=0 (7s)
+20:12:19 ② push rc=0 (11s) 
+Plan: 69 to add, 0 to change, 0 to destroy.
+20:23:19 ③ apply rc=0 (653s): Apply complete! Resources: 69 added, 0 changed, 0 destroyed.
+20:25:10 targets healthy (109s after apply)
+20:25:13 CHECK healthz: {"status":"ok","instance":"i-0b605789443e14311"}
+20:25:14 CHECK write: {"id":1,"instance":"i-0de804ef02e7f5ad1"}
+20:25:15 CHECK read: x-cache: MISS / {"user_id":1,"days":7,"total_minutes":30,"subjects":[{"subject":"infra","minutes":30,"avg_done":100,
+20:25:15 TOTAL rebuild (① 시작 → 서비스 정상): 794s

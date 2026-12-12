@@ -21,12 +21,12 @@ export const options = {
       startRate: 5,
       timeUnit: '1s',
       preAllocatedVUs: 100,
-      maxVUs: 400,
+      maxVUs: Number(__ENV.MAXVUS || 400),
       stages: [
         { target: Math.round(PEAK * 0.2), duration: '30s' },
         { target: Math.round(PEAK * 0.5), duration: '1m' },
         { target: PEAK, duration: '1m' },
-        { target: PEAK, duration: '2m' }, // 피크 유지
+        { target: PEAK, duration: __ENV.HOLD || '2m' }, // 피크 유지 (HOLD로 조절)
         { target: 0, duration: '20s' },
       ],
     },

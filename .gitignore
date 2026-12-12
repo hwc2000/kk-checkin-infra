@@ -21,3 +21,4 @@ __pycache__/
 node_modules/
 *.zip
 # evidence/raw/ 는 계정번호·IP를 가린 뒤 포함 (제출물 근거)
+docs/REPORT.html

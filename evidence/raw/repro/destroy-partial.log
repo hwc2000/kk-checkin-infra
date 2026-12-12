@@ -1,0 +1,1478 @@
+aws_iam_role.app: Refreshing state... [id=kk-checkin-app]
+aws_vpc.main: Refreshing state... [id=vpc-04a3c6e02b8aeeb3b]
+aws_cloudwatch_log_group.flow[0]: Refreshing state... [id=/kk-checkin/vpc-flow]
+aws_eip.nat: Refreshing state... [id=eipalloc-0b84330789b8e0ada]
+data.aws_elb_service_account.main: Reading...
+data.aws_availability_zones.available: Reading...
+aws_cloudwatch_log_group.app: Refreshing state... [id=/kk-checkin/app]
+aws_iam_role.flow[0]: Refreshing state... [id=kk-checkin-flow-logs]
+data.aws_elb_service_account.main: Read complete after 0s [id=783225319266]
+data.aws_ssm_parameter.al2023: Reading...
+aws_s3_bucket.alb_logs: Refreshing state... [id=kk-checkin-alb-logs-9dc88d60ee41a726512630230d]
+aws_db_parameter_group.pg: Refreshing state... [id=kk-checkin-pg16]
+data.aws_availability_zones.available: Read complete after 1s [id=ap-southeast-2]
+data.aws_caller_identity.current: Reading...
+data.aws_caller_identity.current: Read complete after 1s [id=************]
+data.aws_ssm_parameter.al2023: Read complete after 2s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]
+aws_cloudwatch_log_metric_filter.unexpected_egress[0]: Refreshing state... [id=kk-checkin-unexpected-egress]
+aws_iam_role_policy_attachment.ssm: Refreshing state... [id=kk-checkin-app/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+aws_iam_instance_profile.app: Refreshing state... [id=kk-checkin-app]
+aws_iam_role_policy.flow[0]: Refreshing state... [id=kk-checkin-flow-logs:write-flow-logs]
+aws_security_group.redis: Refreshing state... [id=sg-07d9dd393b6d7704e]
+aws_subnet.public[0]: Refreshing state... [id=subnet-095751dd5a6726035]
+aws_security_group.alb: Refreshing state... [id=sg-014a9a8ce9dc9fa22]
+aws_subnet.public[1]: Refreshing state... [id=subnet-04de593b5801bfdac]
+aws_lb_target_group.app: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-2:************:targetgroup/kk-checkin-app/fd076066e2b048db]
+aws_internet_gateway.main: Refreshing state... [id=igw-00f27d58bc08fdfad]
+aws_default_security_group.default: Refreshing state... [id=sg-02af79dfce9678f1a]
+aws_subnet.db[1]: Refreshing state... [id=subnet-024ba8433d4bc2601]
+aws_subnet.db[0]: Refreshing state... [id=subnet-04aac4752d150cefb]
+aws_route_table.db: Refreshing state... [id=rtb-069b60fb31debc9aa]
+aws_subnet.app[1]: Refreshing state... [id=subnet-042fe4824a5182989]
+aws_security_group.db: Refreshing state... [id=sg-05033b1aa25f0d68b]
+aws_subnet.app[0]: Refreshing state... [id=subnet-0dda32f7384af69ba]
+aws_security_group.app: Refreshing state... [id=sg-096f53d4aa610f675]
+aws_flow_log.vpc[0]: Refreshing state... [id=fl-04488e7e756e9d824]
+aws_route_table.public: Refreshing state... [id=rtb-06d75e1960d349c97]
+aws_vpc_security_group_ingress_rule.alb_http["203.0.113.10/32"]: Refreshing state... [id=sgr-06b3e32a54174bf3e]
+aws_vpc_security_group_egress_rule.alb_to_app: Refreshing state... [id=sgr-08942f12ee69124cb]
+aws_vpc_security_group_ingress_rule.redis_from_app: Refreshing state... [id=sgr-03b12955e316e52a4]
+aws_vpc_security_group_ingress_rule.app_from_alb: Refreshing state... [id=sgr-0832fb6d4f4530669]
+aws_vpc_security_group_egress_rule.app_redis[0]: Refreshing state... [id=sgr-0509b5114df298d6f]
+aws_vpc_security_group_egress_rule.app_https[0]: Refreshing state... [id=sgr-071a73ced76938c82]
+aws_db_subnet_group.main: Refreshing state... [id=kk-checkin-db]
+aws_route_table_association.db[1]: Refreshing state... [id=rtbassoc-07403fde11e202e0a]
+aws_elasticache_subnet_group.main: Refreshing state... [id=kk-checkin-cache]
+aws_route_table_association.db[0]: Refreshing state... [id=rtbassoc-0a9c42240cd5cf9da]
+aws_vpc_security_group_ingress_rule.db_from_app: Refreshing state... [id=sgr-0116b4171e6d7b882]
+aws_vpc_security_group_egress_rule.app_db[0]: Refreshing state... [id=sgr-01d4a1a46f360f140]
+aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-0d3288cc3dcf45a3e]
+aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-095dc511a1b4b81f0]
+aws_s3_bucket_public_access_block.alb_logs: Refreshing state... [id=kk-checkin-alb-logs-9dc88d60ee41a726512630230d]
+aws_s3_bucket_policy.alb_logs: Refreshing state... [id=kk-checkin-alb-logs-9dc88d60ee41a726512630230d]
+aws_s3_bucket_server_side_encryption_configuration.alb_logs: Refreshing state... [id=kk-checkin-alb-logs-9dc88d60ee41a726512630230d]
+aws_s3_bucket_lifecycle_configuration.alb_logs: Refreshing state... [id=kk-checkin-alb-logs-9dc88d60ee41a726512630230d]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_cloudwatch_log_group.app will be destroyed
+  - resource "aws_cloudwatch_log_group" "app" {
+      - arn                         = "arn:aws:logs:ap-southeast-2:************:log-group:/kk-checkin/app" -> null
+      - deletion_protection_enabled = false -> null
+      - id                          = "/kk-checkin/app" -> null
+      - log_group_class             = "STANDARD" -> null
+      - name                        = "/kk-checkin/app" -> null
+      - region                      = "ap-southeast-2" -> null
+      - retention_in_days           = 14 -> null
+      - skip_destroy                = false -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_log_group.flow[0] will be destroyed
+  - resource "aws_cloudwatch_log_group" "flow" {
+      - arn                         = "arn:aws:logs:ap-southeast-2:************:log-group:/kk-checkin/vpc-flow" -> null
+      - deletion_protection_enabled = false -> null
+      - id                          = "/kk-checkin/vpc-flow" -> null
+      - log_group_class             = "STANDARD" -> null
+      - name                        = "/kk-checkin/vpc-flow" -> null
+      - region                      = "ap-southeast-2" -> null
+      - retention_in_days           = 14 -> null
+      - skip_destroy                = false -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_log_metric_filter.unexpected_egress[0] will be destroyed
+  - resource "aws_cloudwatch_log_metric_filter" "unexpected_egress" {
+      - apply_on_transformed_logs = false -> null
+      - id                        = "kk-checkin-unexpected-egress" -> null
+      - log_group_name            = "/kk-checkin/vpc-flow" -> null
+      - name                      = "kk-checkin-unexpected-egress" -> null
+      - pattern                   = "[version, account, eni, srcaddr=\"10.20.1*\", dstaddr!=\"10.20.*\", srcport!=80 && srcport!=8000, dstport!=443, protocol=6, packets, bytes, start, end, action, status]" -> null
+      - region                    = "ap-southeast-2" -> null
+
+      - metric_transformation {
+          - default_value = "0" -> null
+          - dimensions    = {} -> null
+          - name          = "UnexpectedEgressFlows" -> null
+          - namespace     = "KKCheckin/Security" -> null
+          - unit          = "None" -> null
+          - value         = "1" -> null
+        }
+    }
+
+  # aws_db_parameter_group.pg will be destroyed
+  - resource "aws_db_parameter_group" "pg" {
+      - arn          = "arn:aws:rds:ap-southeast-2:************:pg:kk-checkin-pg16" -> null
+      - description  = "Managed by Terraform" -> null
+      - family       = "postgres16" -> null
+      - id           = "kk-checkin-pg16" -> null
+      - name         = "kk-checkin-pg16" -> null
+      - region       = "ap-southeast-2" -> null
+      - skip_destroy = false -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+        # (1 unchanged attribute hidden)
+
+      - parameter {
+          - apply_method = "immediate" -> null
+          - name         = "log_connections" -> null
+          - value        = "1" -> null
+        }
+      - parameter {
+          - apply_method = "pending-reboot" -> null
+          - name         = "rds.force_ssl" -> null
+          - value        = "1" -> null
+        }
+    }
+
+  # aws_db_subnet_group.main will be destroyed
+  - resource "aws_db_subnet_group" "main" {
+      - arn                     = "arn:aws:rds:ap-southeast-2:************:subgrp:kk-checkin-db" -> null
+      - description             = "Managed by Terraform" -> null
+      - id                      = "kk-checkin-db" -> null
+      - name                    = "kk-checkin-db" -> null
+      - region                  = "ap-southeast-2" -> null
+      - subnet_ids              = [
+          - "subnet-024ba8433d4bc2601",
+          - "subnet-04aac4752d150cefb",
+        ] -> null
+      - supported_network_types = [
+          - "IPV4",
+        ] -> null
+      - tags                    = {} -> null
+      - tags_all                = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - vpc_id                  = "vpc-04a3c6e02b8aeeb3b" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_default_security_group.default will be destroyed
+  - resource "aws_default_security_group" "default" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:************:security-group/sg-02af79dfce9678f1a" -> null
+      - description            = "default VPC security group" -> null
+      - egress                 = [] -> null
+      - id                     = "sg-02af79dfce9678f1a" -> null
+      - ingress                = [] -> null
+      - name                   = "default" -> null
+      - owner_id               = "************" -> null
+      - region                 = "ap-southeast-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "kk-checkin-default-sg-locked"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "kk-checkin-default-sg-locked"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - vpc_id                 = "vpc-04a3c6e02b8aeeb3b" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_eip.nat will be destroyed
+  - resource "aws_eip" "nat" {
+      - allocation_id            = "eipalloc-0b84330789b8e0ada" -> null
+      - arn                      = "arn:aws:ec2:ap-southeast-2:************:elastic-ip/eipalloc-0b84330789b8e0ada" -> null
+      - domain                   = "vpc" -> null
+      - id                       = "eipalloc-0b84330789b8e0ada" -> null
+      - network_border_group     = "ap-southeast-2" -> null
+      - public_dns               = "ec2-52-64-47-162.ap-southeast-2.compute.amazonaws.com" -> null
+      - public_ip                = "<aws-public-ip>" -> null
+      - public_ipv4_pool         = "amazon" -> null
+      - region                   = "ap-southeast-2" -> null
+      - tags                     = {
+          - "Name" = "kk-checkin-nat-eip"
+        } -> null
+      - tags_all                 = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "kk-checkin-nat-eip"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+        # (10 unchanged attributes hidden)
+    }
+
+  # aws_elasticache_subnet_group.main will be destroyed
+  - resource "aws_elasticache_subnet_group" "main" {
+      - arn         = "arn:aws:elasticache:ap-southeast-2:************:subnetgroup:kk-checkin-cache" -> null
+      - description = "Managed by Terraform" -> null
+      - id          = "kk-checkin-cache" -> null
+      - name        = "kk-checkin-cache" -> null
+      - region      = "ap-southeast-2" -> null
+      - subnet_ids  = [
+          - "subnet-042fe4824a5182989",
+          - "subnet-0dda32f7384af69ba",
+        ] -> null
+      - tags        = {} -> null
+      - tags_all    = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - vpc_id      = "vpc-04a3c6e02b8aeeb3b" -> null
+    }
+
+  # aws_flow_log.vpc[0] will be destroyed
+  - resource "aws_flow_log" "vpc" {
+      - arn                        = "arn:aws:ec2:ap-southeast-2:************:vpc-flow-log/fl-04488e7e756e9d824" -> null
+      - iam_role_arn               = "arn:aws:iam::************:role/kk-checkin-flow-logs" -> null
+      - id                         = "fl-04488e7e756e9d824" -> null
+      - log_destination            = "arn:aws:logs:ap-southeast-2:************:log-group:/kk-checkin/vpc-flow" -> null
+      - log_destination_type       = "cloud-watch-logs" -> null
+      - log_format                 = "${version} ${account-id} ${interface-id} ${srcaddr} ${dstaddr} ${srcport} ${dstport} ${protocol} ${packets} ${bytes} ${start} ${end} ${action} ${log-status}" -> null
+      - max_aggregation_interval   = 60 -> null
+      - region                     = "ap-southeast-2" -> null
+      - tags                       = {} -> null
+      - tags_all                   = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - traffic_type               = "ALL" -> null
+      - vpc_id                     = "vpc-04a3c6e02b8aeeb3b" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_instance_profile.app will be destroyed
+  - resource "aws_iam_instance_profile" "app" {
+      - arn         = "arn:aws:iam::************:instance-profile/kk-checkin-app" -> null
+      - create_date = "2026-12-12T11:03:08Z" -> null
+      - id          = "kk-checkin-app" -> null
+      - name        = "kk-checkin-app" -> null
+      - path        = "/" -> null
+      - role        = "kk-checkin-app" -> null
+      - tags        = {} -> null
+      - tags_all    = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - unique_id   = "AIPAZX7IBWSS6MKYWFATG" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role.app will be destroyed
+  - resource "aws_iam_role" "app" {
+      - arn                   = "arn:aws:iam::************:role/kk-checkin-app" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-12T11:03:07Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "kk-checkin-app" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "kk-checkin-app" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - unique_id             = "AROAZX7IBWSS6QJK24SF6" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_iam_role.flow[0] will be destroyed
+  - resource "aws_iam_role" "flow" {
+      - arn                   = "arn:aws:iam::************:role/kk-checkin-flow-logs" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "vpc-flow-logs.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-12T11:03:07Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "kk-checkin-flow-logs" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "kk-checkin-flow-logs" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - unique_id             = "AROAZX7IBWSSTMMMG2ZFP" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "write-flow-logs" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = [
+                              - "logs:CreateLogStream",
+                              - "logs:PutLogEvents",
+                              - "logs:DescribeLogStreams",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:logs:ap-southeast-2:************:log-group:/kk-checkin/vpc-flow:*"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role_policy.flow[0] will be destroyed
+  - resource "aws_iam_role_policy" "flow" {
+      - id          = "kk-checkin-flow-logs:write-flow-logs" -> null
+      - name        = "write-flow-logs" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "logs:CreateLogStream",
+                          - "logs:PutLogEvents",
+                          - "logs:DescribeLogStreams",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:logs:ap-southeast-2:************:log-group:/kk-checkin/vpc-flow:*"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "kk-checkin-flow-logs" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy_attachment.ssm will be destroyed
+  - resource "aws_iam_role_policy_attachment" "ssm" {
+      - id         = "kk-checkin-app/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" -> null
+      - role       = "kk-checkin-app" -> null
+    }
+
+  # aws_internet_gateway.main will be destroyed
+  - resource "aws_internet_gateway" "main" {
+      - arn      = "arn:aws:ec2:ap-southeast-2:************:internet-gateway/igw-00f27d58bc08fdfad" -> null
+      - id       = "igw-00f27d58bc08fdfad" -> null
+      - owner_id = "************" -> null
+      - region   = "ap-southeast-2" -> null
+      - tags     = {
+          - "Name" = "kk-checkin-igw"
+        } -> null
+      - tags_all = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "kk-checkin-igw"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - vpc_id   = "vpc-04a3c6e02b8aeeb3b" -> null
+    }
+
+  # aws_lb_target_group.app will be destroyed
+  - resource "aws_lb_target_group" "app" {
+      - arn                                = "arn:aws:elasticloadbalancing:ap-southeast-2:************:targetgroup/kk-checkin-app/fd076066e2b048db" -> null
+      - arn_suffix                         = "targetgroup/kk-checkin-app/fd076066e2b048db" -> null
+      - deregistration_delay               = "10" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:ap-southeast-2:************:targetgroup/kk-checkin-app/fd076066e2b048db" -> null
+      - ip_address_type                    = "ipv4" -> null
+      - lambda_multi_value_headers_enabled = false -> null
+      - load_balancer_arns                 = [] -> null
+      - load_balancing_algorithm_type      = "round_robin" -> null
+      - load_balancing_anomaly_mitigation  = "off" -> null
+      - load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> null
+      - name                               = "kk-checkin-app" -> null
+      - port                               = 8000 -> null
+      - protocol                           = "HTTP" -> null
+      - protocol_version                   = "HTTP1" -> null
+      - proxy_protocol_v2                  = false -> null
+      - region                             = "ap-southeast-2" -> null
+      - slow_start                         = 0 -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - target_control_port                = 0 -> null
+      - target_type                        = "instance" -> null
+      - vpc_id                             = "vpc-04a3c6e02b8aeeb3b" -> null
+        # (1 unchanged attribute hidden)
+
+      - health_check {
+          - enabled             = true -> null
+          - healthy_threshold   = 2 -> null
+          - interval            = 5 -> null
+          - matcher             = "200" -> null
+          - path                = "/healthz" -> null
+          - port                = "traffic-port" -> null
+          - protocol            = "HTTP" -> null
+          - timeout             = 3 -> null
+          - unhealthy_threshold = 2 -> null
+        }
+
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - target_failover {}
+
+      - target_group_health {
+          - dns_failover {
+              - minimum_healthy_targets_count      = "1" -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+          - unhealthy_state_routing {
+              - minimum_healthy_targets_count      = 1 -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+        }
+
+      - target_health_state {}
+    }
+
+  # aws_route_table.db will be destroyed
+  - resource "aws_route_table" "db" {
+      - arn              = "arn:aws:ec2:ap-southeast-2:************:route-table/rtb-069b60fb31debc9aa" -> null
+      - id               = "rtb-069b60fb31debc9aa" -> null
+      - owner_id         = "************" -> null
+      - propagating_vgws = [] -> null
+      - region           = "ap-southeast-2" -> null
+      - route            = [] -> null
+      - tags             = {
+          - "Name" = "kk-checkin-rt-db"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "kk-checkin-rt-db"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - vpc_id           = "vpc-04a3c6e02b8aeeb3b" -> null
+    }
+
+  # aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:ap-southeast-2:************:route-table/rtb-06d75e1960d349c97" -> null
+      - id               = "rtb-06d75e1960d349c97" -> null
+      - owner_id         = "************" -> null
+      - propagating_vgws = [] -> null
+      - region           = "ap-southeast-2" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-00f27d58bc08fdfad"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "kk-checkin-rt-public"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "kk-checkin-rt-public"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - vpc_id           = "vpc-04a3c6e02b8aeeb3b" -> null
+    }
+
+  # aws_route_table_association.db[0] will be destroyed
+  - resource "aws_route_table_association" "db" {
+      - id             = "rtbassoc-0a9c42240cd5cf9da" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-069b60fb31debc9aa" -> null
+      - subnet_id      = "subnet-04aac4752d150cefb" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.db[1] will be destroyed
+  - resource "aws_route_table_association" "db" {
+      - id             = "rtbassoc-07403fde11e202e0a" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-069b60fb31debc9aa" -> null
+      - subnet_id      = "subnet-024ba8433d4bc2601" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.public[0] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0d3288cc3dcf45a3e" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-06d75e1960d349c97" -> null
+      - subnet_id      = "subnet-095751dd5a6726035" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.public[1] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-095dc511a1b4b81f0" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-06d75e1960d349c97" -> null
+      - subnet_id      = "subnet-04de593b5801bfdac" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_s3_bucket.alb_logs will be destroyed
+  - resource "aws_s3_bucket" "alb_logs" {
+      - arn                         = "arn:aws:s3:::kk-checkin-alb-logs-9dc88d60ee41a726512630230d" -> null
+      - bucket                      = "kk-checkin-alb-logs-9dc88d60ee41a726512630230d" -> null
+      - bucket_domain_name          = "kk-checkin-alb-logs-9dc88d60ee41a726512630230d.s3.amazonaws.com" -> null
+      - bucket_namespace            = "global" -> null
+      - bucket_prefix               = "kk-checkin-alb-logs-" -> null
+      - bucket_region               = "ap-southeast-2" -> null
+      - bucket_regional_domain_name = "kk-checkin-alb-logs-9dc88d60ee41a726512630230d.s3.ap-southeast-2.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z1WCIGYICN2BYD" -> null
+      - id                          = "kk-checkin-alb-logs-9dc88d60ee41a726512630230d" -> null
+      - object_lock_enabled         = false -> null
+      - policy                      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "s3:PutObject"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - AWS = "arn:aws:iam::783225319266:root"
+                        }
+                      - Resource  = "arn:aws:s3:::kk-checkin-alb-logs-9dc88d60ee41a726512630230d/AWSLogs/************/*"
+                      - Sid       = "AlbLogDelivery"
+                    },
+                  - {
+                      - Action    = "s3:*"
+                      - Condition = {
+                          - Bool = {
+                              - "aws:SecureTransport" = "false"
+                            }
+                        }
+                      - Effect    = "Deny"
+                      - Principal = "*"
+                      - Resource  = [
+                          - "arn:aws:s3:::kk-checkin-alb-logs-9dc88d60ee41a726512630230d",
+                          - "arn:aws:s3:::kk-checkin-alb-logs-9dc88d60ee41a726512630230d/*",
+                        ]
+                      - Sid       = "DenyInsecureTransport"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - region                      = "ap-southeast-2" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+        # (1 unchanged attribute hidden)
+
+      - grant {
+          - id          = "dbed999b72a00e4012f9a841fe9b25488c3f2517a5ef4244fe720ed73340cb26" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - lifecycle_rule {
+          - abort_incomplete_multipart_upload_days = 1 -> null
+          - enabled                                = true -> null
+          - id                                     = "expire-30d" -> null
+          - tags                                   = {} -> null
+            # (1 unchanged attribute hidden)
+
+          - expiration {
+              - days                         = 30 -> null
+              - expired_object_delete_marker = false -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_s3_bucket_lifecycle_configuration.alb_logs will be destroyed
+  - resource "aws_s3_bucket_lifecycle_configuration" "alb_logs" {
+      - bucket                                 = "kk-checkin-alb-logs-9dc88d60ee41a726512630230d" -> null
+      - id                                     = "kk-checkin-alb-logs-9dc88d60ee41a726512630230d" -> null
+      - region                                 = "ap-southeast-2" -> null
+      - transition_default_minimum_object_size = "all_storage_classes_128K" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - id     = "expire-30d" -> null
+          - status = "Enabled" -> null
+            # (1 unchanged attribute hidden)
+
+          - abort_incomplete_multipart_upload {
+              - days_after_initiation = 1 -> null
+            }
+
+          - expiration {
+              - days                         = 30 -> null
+              - expired_object_delete_marker = false -> null
+            }
+
+          - filter {
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # aws_s3_bucket_policy.alb_logs will be destroyed
+  - resource "aws_s3_bucket_policy" "alb_logs" {
+      - bucket = "kk-checkin-alb-logs-9dc88d60ee41a726512630230d" -> null
+      - id     = "kk-checkin-alb-logs-9dc88d60ee41a726512630230d" -> null
+      - policy = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "s3:PutObject"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - AWS = "arn:aws:iam::783225319266:root"
+                        }
+                      - Resource  = "arn:aws:s3:::kk-checkin-alb-logs-9dc88d60ee41a726512630230d/AWSLogs/************/*"
+                      - Sid       = "AlbLogDelivery"
+                    },
+                  - {
+                      - Action    = "s3:*"
+                      - Condition = {
+                          - Bool = {
+                              - "aws:SecureTransport" = "false"
+                            }
+                        }
+                      - Effect    = "Deny"
+                      - Principal = "*"
+                      - Resource  = [
+                          - "arn:aws:s3:::kk-checkin-alb-logs-9dc88d60ee41a726512630230d",
+                          - "arn:aws:s3:::kk-checkin-alb-logs-9dc88d60ee41a726512630230d/*",
+                        ]
+                      - Sid       = "DenyInsecureTransport"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - region = "ap-southeast-2" -> null
+    }
+
+  # aws_s3_bucket_public_access_block.alb_logs will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "alb_logs" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "kk-checkin-alb-logs-9dc88d60ee41a726512630230d" -> null
+      - id                      = "kk-checkin-alb-logs-9dc88d60ee41a726512630230d" -> null
+      - ignore_public_acls      = true -> null
+      - region                  = "ap-southeast-2" -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # aws_s3_bucket_server_side_encryption_configuration.alb_logs will be destroyed
+  - resource "aws_s3_bucket_server_side_encryption_configuration" "alb_logs" {
+      - bucket                = "kk-checkin-alb-logs-9dc88d60ee41a726512630230d" -> null
+      - id                    = "kk-checkin-alb-logs-9dc88d60ee41a726512630230d" -> null
+      - region                = "ap-southeast-2" -> null
+        # (1 unchanged attribute hidden)
+
+      - rule {
+          - blocked_encryption_types = [
+              - "SSE-C",
+            ] -> null
+          - bucket_key_enabled       = false -> null
+
+          - apply_server_side_encryption_by_default {
+              - sse_algorithm     = "AES256" -> null
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # aws_security_group.alb will be destroyed
+  - resource "aws_security_group" "alb" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:************:security-group/sg-014a9a8ce9dc9fa22" -> null
+      - description            = "ALB: only entry point from users" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = []
+              - description      = "ALB to app port only"
+              - from_port        = 8000
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-096f53d4aa610f675",
+                ]
+              - self             = false
+              - to_port          = 8000
+            },
+        ] -> null
+      - id                     = "sg-014a9a8ce9dc9fa22" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "203.0.113.10/32",
+                ]
+              - description      = "HTTP from allowed clients"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - name                   = "kk-checkin-alb" -> null
+      - owner_id               = "************" -> null
+      - region                 = "ap-southeast-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "kk-checkin-alb-sg"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "kk-checkin-alb-sg"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - vpc_id                 = "vpc-04a3c6e02b8aeeb3b" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.app will be destroyed
+  - resource "aws_security_group" "app" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:************:security-group/sg-096f53d4aa610f675" -> null
+      - description            = "App servers: reachable only from ALB" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "HTTPS for ECR, Secrets Manager, CloudWatch, SSM"
+              - from_port        = 443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 443
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "PostgreSQL"
+              - from_port        = 5432
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-05033b1aa25f0d68b",
+                ]
+              - self             = false
+              - to_port          = 5432
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "Redis"
+              - from_port        = 6379
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-07d9dd393b6d7704e",
+                ]
+              - self             = false
+              - to_port          = 6379
+            },
+        ] -> null
+      - id                     = "sg-096f53d4aa610f675" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "App port from ALB only"
+              - from_port        = 8000
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-014a9a8ce9dc9fa22",
+                ]
+              - self             = false
+              - to_port          = 8000
+            },
+        ] -> null
+      - name                   = "kk-checkin-app" -> null
+      - owner_id               = "************" -> null
+      - region                 = "ap-southeast-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "kk-checkin-app-sg"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "kk-checkin-app-sg"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - vpc_id                 = "vpc-04a3c6e02b8aeeb3b" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.db will be destroyed
+  - resource "aws_security_group" "db" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:************:security-group/sg-05033b1aa25f0d68b" -> null
+      - description            = "RDS: reachable only from app servers" -> null
+      - egress                 = [] -> null
+      - id                     = "sg-05033b1aa25f0d68b" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "PostgreSQL from app"
+              - from_port        = 5432
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-096f53d4aa610f675",
+                ]
+              - self             = false
+              - to_port          = 5432
+            },
+        ] -> null
+      - name                   = "kk-checkin-db" -> null
+      - owner_id               = "************" -> null
+      - region                 = "ap-southeast-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "kk-checkin-db-sg"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "kk-checkin-db-sg"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - vpc_id                 = "vpc-04a3c6e02b8aeeb3b" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.redis will be destroyed
+  - resource "aws_security_group" "redis" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:************:security-group/sg-07d9dd393b6d7704e" -> null
+      - description            = "ElastiCache: reachable only from app servers" -> null
+      - egress                 = [] -> null
+      - id                     = "sg-07d9dd393b6d7704e" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - description      = "Redis from app"
+              - from_port        = 6379
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-096f53d4aa610f675",
+                ]
+              - self             = false
+              - to_port          = 6379
+            },
+        ] -> null
+      - name                   = "kk-checkin-redis" -> null
+      - owner_id               = "************" -> null
+      - region                 = "ap-southeast-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "kk-checkin-redis-sg"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "kk-checkin-redis-sg"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - vpc_id                 = "vpc-04a3c6e02b8aeeb3b" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_subnet.app[0] will be destroyed
+  - resource "aws_subnet" "app" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:************:subnet/subnet-0dda32f7384af69ba" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2a" -> null
+      - availability_zone_id                           = "apse2-az1" -> null
+      - cidr_block                                     = "10.20.10.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0dda32f7384af69ba" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "************" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Name" = "kk-checkin-app-ap-southeast-2a"
+          - "Tier" = "app"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "kk-checkin-app-ap-southeast-2a"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+          - "Tier"        = "app"
+        } -> null
+      - vpc_id                                         = "vpc-04a3c6e02b8aeeb3b" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_subnet.app[1] will be destroyed
+  - resource "aws_subnet" "app" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:************:subnet/subnet-042fe4824a5182989" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2b" -> null
+      - availability_zone_id                           = "apse2-az3" -> null
+      - cidr_block                                     = "10.20.11.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-042fe4824a5182989" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "************" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Name" = "kk-checkin-app-ap-southeast-2b"
+          - "Tier" = "app"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "kk-checkin-app-ap-southeast-2b"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+          - "Tier"        = "app"
+        } -> null
+      - vpc_id                                         = "vpc-04a3c6e02b8aeeb3b" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_subnet.db[0] will be destroyed
+  - resource "aws_subnet" "db" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:************:subnet/subnet-04aac4752d150cefb" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2a" -> null
+      - availability_zone_id                           = "apse2-az1" -> null
+      - cidr_block                                     = "10.20.20.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-04aac4752d150cefb" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "************" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Name" = "kk-checkin-db-ap-southeast-2a"
+          - "Tier" = "db"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "kk-checkin-db-ap-southeast-2a"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+          - "Tier"        = "db"
+        } -> null
+      - vpc_id                                         = "vpc-04a3c6e02b8aeeb3b" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_subnet.db[1] will be destroyed
+  - resource "aws_subnet" "db" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:************:subnet/subnet-024ba8433d4bc2601" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2b" -> null
+      - availability_zone_id                           = "apse2-az3" -> null
+      - cidr_block                                     = "10.20.21.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-024ba8433d4bc2601" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "************" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Name" = "kk-checkin-db-ap-southeast-2b"
+          - "Tier" = "db"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "kk-checkin-db-ap-southeast-2b"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+          - "Tier"        = "db"
+        } -> null
+      - vpc_id                                         = "vpc-04a3c6e02b8aeeb3b" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_subnet.public[0] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:************:subnet/subnet-095751dd5a6726035" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2a" -> null
+      - availability_zone_id                           = "apse2-az1" -> null
+      - cidr_block                                     = "10.20.0.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-095751dd5a6726035" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "************" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Name" = "kk-checkin-public-ap-southeast-2a"
+          - "Tier" = "public"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "kk-checkin-public-ap-southeast-2a"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+          - "Tier"        = "public"
+        } -> null
+      - vpc_id                                         = "vpc-04a3c6e02b8aeeb3b" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_subnet.public[1] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:************:subnet/subnet-04de593b5801bfdac" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2b" -> null
+      - availability_zone_id                           = "apse2-az3" -> null
+      - cidr_block                                     = "10.20.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-04de593b5801bfdac" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "************" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Name" = "kk-checkin-public-ap-southeast-2b"
+          - "Tier" = "public"
+        } -> null
+      - tags_all                                       = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "kk-checkin-public-ap-southeast-2b"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+          - "Tier"        = "public"
+        } -> null
+      - vpc_id                                         = "vpc-04a3c6e02b8aeeb3b" -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_vpc.main will be destroyed
+  - resource "aws_vpc" "main" {
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:************:vpc/vpc-04a3c6e02b8aeeb3b" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.20.0.0/16" -> null
+      - default_network_acl_id               = "acl-0200c1cf203f31650" -> null
+      - default_route_table_id               = "rtb-0df40492b06e3db38" -> null
+      - default_security_group_id            = "sg-02af79dfce9678f1a" -> null
+      - dhcp_options_id                      = "dopt-062cab649523a84fa" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-04a3c6e02b8aeeb3b" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-0df40492b06e3db38" -> null
+      - network_firewall_association         = [] -> null
+      - owner_id                             = "************" -> null
+      - region                               = "ap-southeast-2" -> null
+      - tags                                 = {
+          - "Name" = "kk-checkin-vpc"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Name"        = "kk-checkin-vpc"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_vpc_security_group_egress_rule.alb_to_app will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "alb_to_app" {
+      - arn                          = "arn:aws:ec2:ap-southeast-2:************:security-group-rule/sgr-08942f12ee69124cb" -> null
+      - description                  = "ALB to app port only" -> null
+      - from_port                    = 8000 -> null
+      - id                           = "sgr-08942f12ee69124cb" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-096f53d4aa610f675" -> null
+      - region                       = "ap-southeast-2" -> null
+      - security_group_id            = "sg-014a9a8ce9dc9fa22" -> null
+      - security_group_rule_id       = "sgr-08942f12ee69124cb" -> null
+      - tags_all                     = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - to_port                      = 8000 -> null
+    }
+
+  # aws_vpc_security_group_egress_rule.app_db[0] will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "app_db" {
+      - arn                          = "arn:aws:ec2:ap-southeast-2:************:security-group-rule/sgr-01d4a1a46f360f140" -> null
+      - description                  = "PostgreSQL" -> null
+      - from_port                    = 5432 -> null
+      - id                           = "sgr-01d4a1a46f360f140" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-05033b1aa25f0d68b" -> null
+      - region                       = "ap-southeast-2" -> null
+      - security_group_id            = "sg-096f53d4aa610f675" -> null
+      - security_group_rule_id       = "sgr-01d4a1a46f360f140" -> null
+      - tags_all                     = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - to_port                      = 5432 -> null
+    }
+
+  # aws_vpc_security_group_egress_rule.app_https[0] will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "app_https" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:************:security-group-rule/sgr-071a73ced76938c82" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "HTTPS for ECR, Secrets Manager, CloudWatch, SSM" -> null
+      - from_port              = 443 -> null
+      - id                     = "sgr-071a73ced76938c82" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "ap-southeast-2" -> null
+      - security_group_id      = "sg-096f53d4aa610f675" -> null
+      - security_group_rule_id = "sgr-071a73ced76938c82" -> null
+      - tags_all               = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - to_port                = 443 -> null
+    }
+
+  # aws_vpc_security_group_egress_rule.app_redis[0] will be destroyed
+  - resource "aws_vpc_security_group_egress_rule" "app_redis" {
+      - arn                          = "arn:aws:ec2:ap-southeast-2:************:security-group-rule/sgr-0509b5114df298d6f" -> null
+      - description                  = "Redis" -> null
+      - from_port                    = 6379 -> null
+      - id                           = "sgr-0509b5114df298d6f" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-07d9dd393b6d7704e" -> null
+      - region                       = "ap-southeast-2" -> null
+      - security_group_id            = "sg-096f53d4aa610f675" -> null
+      - security_group_rule_id       = "sgr-0509b5114df298d6f" -> null
+      - tags_all                     = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - to_port                      = 6379 -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.alb_http["203.0.113.10/32"] will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "alb_http" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:************:security-group-rule/sgr-06b3e32a54174bf3e" -> null
+      - cidr_ipv4              = "203.0.113.10/32" -> null
+      - description            = "HTTP from allowed clients" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-06b3e32a54174bf3e" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "ap-southeast-2" -> null
+      - security_group_id      = "sg-014a9a8ce9dc9fa22" -> null
+      - security_group_rule_id = "sgr-06b3e32a54174bf3e" -> null
+      - tags_all               = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.app_from_alb will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "app_from_alb" {
+      - arn                          = "arn:aws:ec2:ap-southeast-2:************:security-group-rule/sgr-0832fb6d4f4530669" -> null
+      - description                  = "App port from ALB only" -> null
+      - from_port                    = 8000 -> null
+      - id                           = "sgr-0832fb6d4f4530669" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-014a9a8ce9dc9fa22" -> null
+      - region                       = "ap-southeast-2" -> null
+      - security_group_id            = "sg-096f53d4aa610f675" -> null
+      - security_group_rule_id       = "sgr-0832fb6d4f4530669" -> null
+      - tags_all                     = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - to_port                      = 8000 -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.db_from_app will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
+      - arn                          = "arn:aws:ec2:ap-southeast-2:************:security-group-rule/sgr-0116b4171e6d7b882" -> null
+      - description                  = "PostgreSQL from app" -> null
+      - from_port                    = 5432 -> null
+      - id                           = "sgr-0116b4171e6d7b882" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-096f53d4aa610f675" -> null
+      - region                       = "ap-southeast-2" -> null
+      - security_group_id            = "sg-05033b1aa25f0d68b" -> null
+      - security_group_rule_id       = "sgr-0116b4171e6d7b882" -> null
+      - tags_all                     = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - to_port                      = 5432 -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.redis_from_app will be destroyed
+  - resource "aws_vpc_security_group_ingress_rule" "redis_from_app" {
+      - arn                          = "arn:aws:ec2:ap-southeast-2:************:security-group-rule/sgr-03b12955e316e52a4" -> null
+      - description                  = "Redis from app" -> null
+      - from_port                    = 6379 -> null
+      - id                           = "sgr-03b12955e316e52a4" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-096f53d4aa610f675" -> null
+      - region                       = "ap-southeast-2" -> null
+      - security_group_id            = "sg-07d9dd393b6d7704e" -> null
+      - security_group_rule_id       = "sgr-03b12955e316e52a4" -> null
+      - tags_all                     = {
+          - "Environment" = "assignment"
+          - "ManagedBy"   = "terraform"
+          - "Owner"       = "student"
+          - "Project"     = "kk-checkin"
+        } -> null
+      - to_port                      = 6379 -> null
+    }
+
+Plan: 0 to add, 0 to change, 46 to destroy.
+
+Changes to Outputs:
+  - asg_name               = "kk-checkin-app" -> null
+  - dashboard_url          = "https://ap-southeast-2.console.aws.amazon.com/cloudwatch/home?region=ap-southeast-2#dashboards/dashboard/kk-checkin" -> null
+  - db_identifier          = "kk-checkin-db" -> null
+  - restore_drill_endpoint = "" -> null
+  - target_group_arn       = "arn:aws:elasticloadbalancing:ap-southeast-2:************:targetgroup/kk-checkin-app/fd076066e2b048db" -> null
+aws_iam_instance_profile.app: Destroying... [id=kk-checkin-app]
+aws_vpc_security_group_egress_rule.alb_to_app: Destroying... [id=sgr-08942f12ee69124cb]
+aws_s3_bucket_policy.alb_logs: Destroying... [id=kk-checkin-alb-logs-9dc88d60ee41a726512630230d]
+aws_default_security_group.default: Destroying... [id=sg-02af79dfce9678f1a]
+aws_route_table_association.db[1]: Destroying... [id=rtbassoc-07403fde11e202e0a]
+aws_s3_bucket_server_side_encryption_configuration.alb_logs: Destroying... [id=kk-checkin-alb-logs-9dc88d60ee41a726512630230d]
+aws_route_table_association.public[0]: Destroying... [id=rtbassoc-0d3288cc3dcf45a3e]
+aws_vpc_security_group_ingress_rule.redis_from_app: Destroying... [id=sgr-03b12955e316e52a4]
+aws_vpc_security_group_egress_rule.app_db[0]: Destroying... [id=sgr-01d4a1a46f360f140]
+aws_iam_role_policy_attachment.ssm: Destroying... [id=kk-checkin-app/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore]
+aws_default_security_group.default: Destruction complete after 0s
+aws_vpc_security_group_egress_rule.app_redis[0]: Destroying... [id=sgr-0509b5114df298d6f]
+aws_vpc_security_group_egress_rule.app_db[0]: Destruction complete after 1s
+aws_s3_bucket_server_side_encryption_configuration.alb_logs: Destruction complete after 1s
+aws_vpc_security_group_ingress_rule.alb_http["203.0.113.10/32"]: Destroying... [id=sgr-06b3e32a54174bf3e]
+aws_vpc_security_group_egress_rule.alb_to_app: Destruction complete after 1s
+aws_vpc_security_group_egress_rule.app_redis[0]: Destruction complete after 1s
+aws_s3_bucket_public_access_block.alb_logs: Destroying... [id=kk-checkin-alb-logs-9dc88d60ee41a726512630230d]
+aws_vpc_security_group_ingress_rule.redis_from_app: Destruction complete after 1s
+aws_route_table_association.public[1]: Destroying... [id=rtbassoc-095dc511a1b4b81f0]
+aws_s3_bucket_lifecycle_configuration.alb_logs: Destroying... [id=kk-checkin-alb-logs-9dc88d60ee41a726512630230d]
+aws_vpc_security_group_egress_rule.app_https[0]: Destroying... [id=sgr-071a73ced76938c82]
+aws_iam_role_policy_attachment.ssm: Destruction complete after 1s
+aws_db_parameter_group.pg: Destroying... [id=kk-checkin-pg16]
+aws_route_table_association.public[0]: Destruction complete after 1s
+aws_eip.nat: Destroying... [id=eipalloc-0b84330789b8e0ada]
+aws_route_table_association.db[1]: Destruction complete after 1s
+aws_db_subnet_group.main: Destroying... [id=kk-checkin-db]
+aws_vpc_security_group_ingress_rule.alb_http["203.0.113.10/32"]: Destruction complete after 1s
+aws_vpc_security_group_ingress_rule.app_from_alb: Destroying... [id=sgr-0832fb6d4f4530669]
+aws_vpc_security_group_egress_rule.app_https[0]: Destruction complete after 1s
+aws_route_table_association.db[0]: Destroying... [id=rtbassoc-0a9c42240cd5cf9da]
+aws_iam_instance_profile.app: Destruction complete after 2s
+aws_elasticache_subnet_group.main: Destroying... [id=kk-checkin-cache]
+aws_s3_bucket_policy.alb_logs: Destruction complete after 2s
+aws_vpc_security_group_ingress_rule.db_from_app: Destroying... [id=sgr-0116b4171e6d7b882]
+aws_route_table_association.public[1]: Destruction complete after 1s
+aws_cloudwatch_log_group.app: Destroying... [id=/kk-checkin/app]
+aws_s3_bucket_public_access_block.alb_logs: Destruction complete after 1s
+aws_eip.nat: Destruction complete after 1s
+aws_lb_target_group.app: Destroying... [id=arn:aws:elasticloadbalancing:ap-southeast-2:************:targetgroup/kk-checkin-app/fd076066e2b048db]
+aws_iam_role_policy.flow[0]: Destroying... [id=kk-checkin-flow-logs:write-flow-logs]
+aws_db_parameter_group.pg: Destruction complete after 1s
+aws_flow_log.vpc[0]: Destroying... [id=fl-04488e7e756e9d824]
+aws_vpc_security_group_ingress_rule.app_from_alb: Destruction complete after 0s
+aws_cloudwatch_log_metric_filter.unexpected_egress[0]: Destroying... [id=kk-checkin-unexpected-egress]
+aws_vpc_security_group_ingress_rule.db_from_app: Destruction complete after 0s
+aws_security_group.redis: Destroying... [id=sg-07d9dd393b6d7704e]
+aws_db_subnet_group.main: Destruction complete after 1s
+aws_iam_role.app: Destroying... [id=kk-checkin-app]
+aws_iam_role_policy.flow[0]: Destruction complete after 0s
+aws_route_table_association.db[0]: Destruction complete after 0s
+aws_subnet.public[0]: Destroying... [id=subnet-095751dd5a6726035]
+aws_subnet.public[1]: Destroying... [id=subnet-04de593b5801bfdac]
+aws_s3_bucket_lifecycle_configuration.alb_logs: Destruction complete after 1s
+aws_route_table.public: Destroying... [id=rtb-06d75e1960d349c97]
+aws_flow_log.vpc[0]: Destruction complete after 0s
+aws_security_group.alb: Destroying... [id=sg-014a9a8ce9dc9fa22]
+aws_cloudwatch_log_group.app: Destruction complete after 0s
+aws_security_group.db: Destroying... [id=sg-05033b1aa25f0d68b]
+aws_elasticache_subnet_group.main: Destruction complete after 0s
+aws_security_group.app: Destroying... [id=sg-096f53d4aa610f675]
+aws_lb_target_group.app: Destruction complete after 0s
+aws_route_table.db: Destroying... [id=rtb-069b60fb31debc9aa]
+aws_cloudwatch_log_metric_filter.unexpected_egress[0]: Destruction complete after 1s
+aws_subnet.db[1]: Destroying... [id=subnet-024ba8433d4bc2601]
+aws_subnet.public[1]: Destruction complete after 1s
+aws_subnet.db[0]: Destroying... [id=subnet-04aac4752d150cefb]
+aws_iam_role.app: Destruction complete after 1s
+aws_s3_bucket.alb_logs: Destroying... [id=kk-checkin-alb-logs-9dc88d60ee41a726512630230d]
+aws_subnet.public[0]: Destruction complete after 1s
+aws_iam_role.flow[0]: Destroying... [id=kk-checkin-flow-logs]
+aws_security_group.redis: Destruction complete after 1s
+aws_subnet.app[1]: Destroying... [id=subnet-042fe4824a5182989]
+aws_route_table.public: Destruction complete after 1s
+aws_security_group.alb: Destruction complete after 1s
+aws_subnet.app[0]: Destroying... [id=subnet-0dda32f7384af69ba]
+aws_security_group.db: Destruction complete after 1s
+aws_cloudwatch_log_group.flow[0]: Destroying... [id=/kk-checkin/vpc-flow]
+aws_internet_gateway.main: Destroying... [id=igw-00f27d58bc08fdfad]
+aws_security_group.app: Destruction complete after 1s
+aws_subnet.db[1]: Destruction complete after 0s
+aws_cloudwatch_log_group.flow[0]: Destruction complete after 1s
+aws_s3_bucket.alb_logs: Destruction complete after 1s
+aws_route_table.db: Destruction complete after 1s
+aws_iam_role.flow[0]: Destruction complete after 1s
+aws_subnet.db[0]: Destruction complete after 1s
+aws_subnet.app[1]: Destruction complete after 1s
+aws_subnet.app[0]: Destruction complete after 1s
+aws_internet_gateway.main: Destruction complete after 1s
+aws_vpc.main: Destroying... [id=vpc-04a3c6e02b8aeeb3b]
+aws_vpc.main: Destruction complete after 1s
+
+Destroy complete! Resources: 46 destroyed.

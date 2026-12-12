@@ -1,0 +1,3 @@
+
+aws: [ERROR]: Invalid endpoint: https://api.ecr..amazonaws.com
+error: cannot perform an interactive login from a non-TTY device

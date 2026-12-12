@@ -13,6 +13,10 @@ resource "aws_db_instance" "restore_drill" {
   skip_final_snapshot    = true
   deletion_protection    = false
   apply_immediately      = true
+  # 운영 DB와 같은 기본 보호 설정 (Checkov CKV2_AWS_60, CKV_AWS_226, CKV_AWS_129)
+  copy_tags_to_snapshot           = true
+  auto_minor_version_upgrade      = true
+  enabled_cloudwatch_logs_exports = ["postgresql"]
   # 비밀번호는 복원된 데이터 안의 것을 그대로 쓴다 (운영 DB와 같은 Secrets Manager 값으로 접속)
 
   restore_to_point_in_time {

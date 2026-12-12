@@ -1,20 +1,33 @@
 # 정적 분석 결과와 조치 (Checkov 3.4.14, tflint 0.66.0 + aws ruleset 0.50.0)
 
 ## 요약
+
 | 회차 | 도구 | 통과 | 실패 | 비고 |
 |---|---|---|---|---|
 | 1차 (12-12) | Checkov | 142 | 29 | 원본 `evidence/raw/checkov-1.txt` |
 | 2차 (12-12, 3건 조치 후) | Checkov | 145 | 26 | 원본 `evidence/raw/checkov-2.txt` |
-| 1차 | tflint (recommended + aws) | 경고 0 | | |
+| 3차 (12-12 20:00, S4·복구 훈련 코드 추가 후) | Checkov | 161 | 30 | 원본 `evidence/raw/checkov-3.txt`. 늘어난 검사는 복구 훈련 DB 블록 몫이며, 그중 3건은 바로 조치 |
+| 1차·3차 | tflint (recommended + aws) | 경고 0 | | |
 
 ## 조치한 항목 (3건)
+
 | 체크 | 내용 | 조치 |
 |---|---|---|
 | CKV2_AWS_12 | VPC 기본 보안 그룹이 트래픽을 허용 | `aws_default_security_group`으로 규칙을 모두 비움 |
 | CKV_AWS_300 | S3 수명주기에 실패한 업로드 정리 없음 | `abort_incomplete_multipart_upload` 1일 추가 |
 | CKV_AWS_161 | RDS IAM 인증 꺼짐 | `iam_database_authentication_enabled = true` |
 
-## 조치하지 않은 항목과 사유 (26건)
+## 3차에 추가로 조치한 항목 (복구 훈련 DB, 3건)
+
+| 체크 | 조치 |
+|---|---|
+| CKV2_AWS_60 | `copy_tags_to_snapshot = true` |
+| CKV_AWS_226 | `auto_minor_version_upgrade = true` |
+| CKV_AWS_129 | `enabled_cloudwatch_logs_exports = ["postgresql"]` |
+
+복구 훈련 DB에 남은 4건(CKV_AWS_157 Multi-AZ, CKV_AWS_293 삭제 보호, CKV_AWS_353·CKV_AWS_118 모니터링)은 운영 DB와 같은 사유다. 측정 동안만 만들었다가 지우는 자원이라 더욱 해당된다. 그래서 아래 표의 26건 + 4건 = 30건이다.
+
+## 조치하지 않은 항목과 사유 (26건 + 복구 훈련 DB 4건)
 분류: **A 과제 제약**(도메인·기간) / **B 비용 트레이드오프**(우선순위 2: 비용 효율) / **C 설계상 의도** / **D 과제 수명에 맞지 않음**
 
 | 체크 | 내용 | 분류 | 사유 / 상용화 시 조치 |
